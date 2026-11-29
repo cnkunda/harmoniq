@@ -1,4 +1,4 @@
-import { Audio } from 'expo-av'
+import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio'
 import * as FileSystem from 'expo-file-system/legacy'
 import { useCallback, useRef, useState } from 'react'
 import { Platform, Text, View } from 'react-native'
@@ -13,13 +13,14 @@ type Props = {
 
 /** Plays stored WAV from file URI (preferred) or base64 data URI. */
 export function WaveformPlaybackActions({ userWavBase64, referenceWavBase64, userFileUri, referenceFileUri }: Props) {
-  const soundRef = useRef<Audio.Sound | null>(null)
+  const soundRef = useRef<AudioPlayer | null>(null)
   const [label, setLabel] = useState<string | null>(null)
 
   const stop = useCallback(async () => {
     const s = soundRef.current
     if (s) {
-      await s.unloadAsync()
+      s.pause()
+      s.remove()
       soundRef.current = null
     }
   }, [])
@@ -28,17 +29,17 @@ export function WaveformPlaybackActions({ userWavBase64, referenceWavBase64, use
     async (uri: string, name: string) => {
       try {
         await stop()
-        await Audio.setAudioModeAsync({ playsInSilentModeIOS: true })
-        const { sound } = await Audio.Sound.createAsync({ uri })
+        await setAudioModeAsync({ playsInSilentMode: true })
+        const sound = createAudioPlayer({ uri })
         soundRef.current = sound
         setLabel(`Playing ${name}…`)
-        sound.setOnPlaybackStatusUpdate((st) => {
+        sound.addListener('playbackStatusUpdate', (st) => {
           if (st.isLoaded && st.didJustFinish) {
             void stop()
             setLabel(null)
           }
         })
-        await sound.playAsync()
+        sound.play()
       } catch (e) {
         setLabel(e instanceof Error ? e.message : 'Playback failed')
       }

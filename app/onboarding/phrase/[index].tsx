@@ -1,4 +1,4 @@
-import { Audio } from 'expo-av'
+import { createAudioPlayer, type AudioPlayer } from 'expo-audio'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, Platform, Text, View } from 'react-native'
@@ -50,7 +50,7 @@ export default function OnboardingPhraseScreen() {
   const totalSteps = hasQuiz ? ONBOARDING_WITH_QUIZ_TOTAL : ONBOARDING_WITHOUT_QUIZ_TOTAL
 
   const recorderRef = useRef(createSessionRecorder())
-  const soundRef = useRef<Audio.Sound | null>(null)
+  const playerRef = useRef<AudioPlayer | null>(null)
   const soundInstanceId = useRef(`onboarding-ref-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`)
   const lastScorableTakeRef = useRef<RecordedTake | null>(null)
   const onboardingRefAudioLoggedRef = useRef(false)
@@ -74,28 +74,28 @@ export default function OnboardingPhraseScreen() {
     void (async () => {
       try {
         await globalAudioManager.setRecordingMode()
-        const { sound } = await Audio.Sound.createAsync(PLACEMENT_REFERENCE_SOURCE, { shouldPlay: false })
+        const player = createAudioPlayer(PLACEMENT_REFERENCE_SOURCE)
         if (mounted) {
-          soundRef.current = sound
-          
+          playerRef.current = player
+
           // Register sound with GlobalAudioManager
           globalAudioManager.registerInstance(
             soundInstanceId.current,
             'expo-sound',
-            sound,
+            player,
             async () => {
-              if (soundRef.current) {
-                await soundRef.current.unloadAsync().catch(() => {})
-                soundRef.current = null
+              if (playerRef.current) {
+                playerRef.current.remove()
+                playerRef.current = null
               }
             },
           )
-          
-          sound.setOnPlaybackStatusUpdate((st) => {
-            if (st.isLoaded && !st.isPlaying) setRefPlaying(false)
+
+          player.addListener('playbackStatusUpdate', (st) => {
+            if (st.isLoaded && !st.playing) setRefPlaying(false)
           })
           setSoundReady(true)
-        } else void sound.unloadAsync()
+        } else player.remove()
       } catch {
         /* reference optional */
       }
@@ -103,23 +103,22 @@ export default function OnboardingPhraseScreen() {
     return () => {
       mounted = false
       setSoundReady(false)
-      void soundRef.current?.unloadAsync()
-      soundRef.current = null
+      playerRef.current?.remove()
+      playerRef.current = null
       void globalAudioManager.unregisterInstance(soundInstanceId.current)
     }
   }, [])
 
   const toggleReference = useCallback(async () => {
-    const s = soundRef.current
+    const s = playerRef.current
     if (!s) return
-    const st = await s.getStatusAsync()
-    if (!st.isLoaded) return
-    if (st.isPlaying) {
-      await s.pauseAsync()
+    if (!s.isLoaded) return
+    if (s.playing) {
+      s.pause()
       setRefPlaying(false)
     } else {
-      await s.setPositionAsync(0)
-      await s.playAsync()
+      await s.seekTo(0)
+      s.play()
       setRefPlaying(true)
       if (!onboardingRefAudioLoggedRef.current) {
         onboardingRefAudioLoggedRef.current = true
@@ -131,9 +130,9 @@ export default function OnboardingPhraseScreen() {
   const startRecord = useCallback(async () => {
     setPhraseError(null)
     try {
-      const snd = soundRef.current
+      const snd = playerRef.current
       if (snd) {
-        await snd.stopAsync().catch(() => {})
+        snd.pause()
         setRefPlaying(false)
       }
       await recorderRef.current.start()

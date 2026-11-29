@@ -1,10 +1,11 @@
-import { Audio } from 'expo-av'
+import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio'
 import { File, Paths, Directory } from 'expo-file-system'
 
 const SAMPLE_RATE = 44100
 const NOTE_DURATION_SEC = 0.5
+const FINISH_FALLBACK_MS = (NOTE_DURATION_SEC + 1.5) * 1000
 
-let activeSound: Audio.Sound | null = null
+let activePlayer: AudioPlayer | null = null
 let stopFlag = false
 
 function midiToFrequency(midi: number): number {
@@ -74,41 +75,52 @@ async function writeNoteWav(midiNote: number): Promise<File> {
 }
 
 async function playWavFile(file: File): Promise<void> {
-  await Audio.setAudioModeAsync({
-    playsInSilentModeIOS: true,
-    staysActiveInBackground: false,
-    allowsRecordingIOS: false,
+  await setAudioModeAsync({
+    playsInSilentMode: true,
+    shouldPlayInBackground: false,
+    allowsRecording: false,
   })
 
-  const { sound } = await Audio.Sound.createAsync(
-    { uri: file.uri },
-    { shouldPlay: true, volume: 0.5 },
-  )
-  activeSound = sound
+  const player = createAudioPlayer({ uri: file.uri })
+  player.volume = 0.5
+  activePlayer = player
   return new Promise<void>((resolve) => {
-    sound.setOnPlaybackStatusUpdate((status) => {
-      if (!status || stopFlag) {
-        if (stopFlag) {
-          void sound.unloadAsync().catch(() => {})
-          activeSound = null
-        }
-        resolve()
-        return
+    let settled = false
+    let timeout: ReturnType<typeof setTimeout> | null = null
+    let subscription: { remove: () => void } | null = null
+
+    const finish = () => {
+      if (settled) return
+      settled = true
+      if (timeout) clearTimeout(timeout)
+      subscription?.remove()
+      try {
+        player.remove()
+      } catch (e) {
+        console.warn('[scaleAudition] player.remove failed:', e)
       }
-      if ('didJustFinish' in status && status.didJustFinish) {
-        void sound.unloadAsync().catch(() => {})
-        activeSound = null
-        resolve()
-      }
+      if (activePlayer === player) activePlayer = null
+      resolve()
+    }
+
+    subscription = player.addListener('playbackStatusUpdate', (status) => {
+      if (stopFlag || status.didJustFinish) finish()
     })
+
+    timeout = setTimeout(finish, FINISH_FALLBACK_MS)
+    player.play()
   })
 }
 
 export async function playNote(midiNote: number): Promise<void> {
-  if (activeSound) {
-    await activeSound.stopAsync().catch(() => {})
-    await activeSound.unloadAsync().catch(() => {})
-    activeSound = null
+  if (activePlayer) {
+    try {
+      activePlayer.pause()
+      activePlayer.remove()
+    } catch (e) {
+      console.warn('[scaleAudition] player stop failed:', e)
+    }
+    activePlayer = null
   }
 
   const file = await writeNoteWav(midiNote)
@@ -156,9 +168,13 @@ export async function playScale(
 
 export function stopPlayback(): void {
   stopFlag = true
-  if (activeSound) {
-    void activeSound.stopAsync().catch((e) => console.warn('[scaleAudition] stop failed:', e))
-    void activeSound.unloadAsync().catch((e) => console.warn('[scaleAudition] unload failed:', e))
-    activeSound = null
+  if (activePlayer) {
+    try {
+      activePlayer.pause()
+      activePlayer.remove()
+    } catch (e) {
+      console.warn('[scaleAudition] stop failed:', e)
+    }
+    activePlayer = null
   }
 }

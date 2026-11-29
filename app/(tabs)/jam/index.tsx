@@ -1,5 +1,5 @@
 import { Asset } from 'expo-asset'
-import { Audio, type AVPlaybackStatus } from 'expo-av'
+import { createAudioPlayer, setAudioModeAsync, type AudioPlayer, type AudioStatus } from 'expo-audio'
 import { useLocalSearchParams, useRouter, type Href } from 'expo-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, Platform, ScrollView, Text, TextInput, View } from 'react-native'
@@ -144,7 +144,7 @@ export default function JamScreen() {
     opacity: 0.5 + (pulse.value - 1) * 3,
   }))
 
-  const soundRef = useRef<Audio.Sound | null>(null)
+  const soundRef = useRef<AudioPlayer | null>(null)
   const jamAiPlaybackReleaseRef = useRef<(() => void) | null>(null)
   const jamBackingJobRef = useRef<string | null>(null)
   const aiBackingMetaRef = useRef<{
@@ -330,9 +330,12 @@ export default function JamScreen() {
       void stopPitch()
       const s = soundRef.current
       if (s) {
-        s.setOnPlaybackStatusUpdate(null)
-        void s.stopAsync().catch(() => {})
-        void s.unloadAsync().catch(() => {})
+        try {
+          s.pause()
+          s.remove()
+        } catch (e) {
+          console.warn('[Jam] player cleanup failed:', e)
+        }
         soundRef.current = null
       }
       jamAiPlaybackReleaseRef.current?.()
@@ -354,11 +357,11 @@ export default function JamScreen() {
     }
   }, [isJamming, jamTabReady, scaleUiGeneration])
 
-  const syncJamTabFromPlaybackStatus = useCallback((status: AVPlaybackStatus) => {
+  const syncJamTabFromPlaybackStatus = useCallback((status: AudioStatus) => {
     if (!status.isLoaded) return
     const tab = jamStemTabRef.current
-    tab?.syncPlaybackTimelineMs((status.positionMillis ?? 0) + 50)
-    const playing = Boolean(status.isPlaying)
+    tab?.syncPlaybackTimelineMs(status.currentTime * 1000 + 50)
+    const playing = Boolean(status.playing)
     if (playing !== jamLastStemPlayingRef.current) {
       jamLastStemPlayingRef.current = playing
       tab?.setStemPlaybackActive(playing)
@@ -366,9 +369,9 @@ export default function JamScreen() {
   }, [])
 
   const handleJamPlaybackStatus = useCallback(
-    (status: AVPlaybackStatus) => {
+    (status: AudioStatus) => {
       if (status.isLoaded) {
-        jamBackingPositionRef.current = status.positionMillis ?? 0
+        jamBackingPositionRef.current = status.currentTime * 1000
       }
       syncJamTabFromPlaybackStatus(status)
     },
@@ -382,12 +385,15 @@ export default function JamScreen() {
   const onJamTabReady = useCallback(() => {
     setJamTabReady(true)
     const snd = soundRef.current
-    if (!snd) return
-    void snd.getStatusAsync().then((st) => {
-      if (!st.isLoaded) return
-      syncJamTabFromPlaybackStatus(st)
-    })
-  }, [syncJamTabFromPlaybackStatus])
+    if (!snd || !snd.isLoaded) return
+    const tab = jamStemTabRef.current
+    tab?.syncPlaybackTimelineMs(snd.currentTime * 1000 + 50)
+    const playing = snd.playing
+    if (playing !== jamLastStemPlayingRef.current) {
+      jamLastStemPlayingRef.current = playing
+      tab?.setStemPlaybackActive(playing)
+    }
+  }, [])
 
   const cancelJamBackingPolling = useCallback(() => {
     jamBackingJobRef.current = null
@@ -402,28 +408,30 @@ export default function JamScreen() {
       const prepared = await prepareJamBackingPlayable(res.audio_base64, res.mime_type)
       const old = soundRef.current
       const oldPos = jamBackingPositionRef.current
-      const { sound: next } = await Audio.Sound.createAsync(
-        { uri: prepared.uri },
-        { isLooping: true, shouldPlay: false, volume: 0 },
-      )
-      next.setOnPlaybackStatusUpdate(handleJamPlaybackStatus)
+      const next = createAudioPlayer({ uri: prepared.uri })
+      next.loop = true
+      next.volume = 0
+      next.addListener('playbackStatusUpdate', handleJamPlaybackStatus)
       try {
         const cap = typeof res.duration_ms === 'number' && res.duration_ms > 0 ? res.duration_ms : oldPos
-        await next.setPositionAsync(Math.max(0, Math.min(oldPos, cap)))
+        await next.seekTo(Math.max(0, Math.min(oldPos, cap)) / 1000)
       } catch {
         /* start from 0 when position restore is unavailable */
       }
-      await next.playAsync()
+      next.play()
       if (old) {
         for (let i = 1; i <= 6; i += 1) {
           const v = i / 6
-          await old.setVolumeAsync(1 - v).catch(() => {})
-          await next.setVolumeAsync(v).catch(() => {})
+          old.volume = 1 - v
+          next.volume = v
           await new Promise((resolve) => setTimeout(resolve, 100))
         }
-        old.setOnPlaybackStatusUpdate(null)
-        await old.stopAsync().catch(() => {})
-        await old.unloadAsync().catch(() => {})
+        try {
+          old.pause()
+          old.remove()
+        } catch (e) {
+          console.warn('[Jam] old backing cleanup failed:', e)
+        }
       }
       jamAiPlaybackReleaseRef.current?.()
       jamAiPlaybackReleaseRef.current = prepared.release
@@ -494,12 +502,11 @@ export default function JamScreen() {
   }, [cancelJamBackingPolling, isJamming])
 
   const beginJamAfterMic = useCallback(async () => {
-    await Audio.setAudioModeAsync({
-      allowsRecordingIOS: true,
-      playsInSilentModeIOS: true,
-      staysActiveInBackground: false,
-      shouldDuckAndroid: true,
-      playThroughEarpieceAndroid: false,
+    await setAudioModeAsync({
+      allowsRecording: true,
+      playsInSilentMode: true,
+      shouldPlayInBackground: false,
+      interruptionMode: 'duckOthers',
     })
 
     const pendingUriCleanup: (() => void)[] = []
@@ -555,14 +562,15 @@ export default function JamScreen() {
     }
 
     try {
-      const { sound } = await Audio.Sound.createAsync(source, { isLooping: true, shouldPlay: false })
+      const sound = createAudioPlayer(source)
+      sound.loop = true
       jamAiPlaybackReleaseRef.current = pendingUriCleanup.length > 0 ? pendingUriCleanup[0]! : null
       pendingUriCleanup.length = 0
       soundRef.current = sound
       jamLastStemPlayingRef.current = false
-      sound.setOnPlaybackStatusUpdate(handleJamPlaybackStatus)
-      await sound.setVolumeAsync(1)
-      await sound.playAsync()
+      sound.addListener('playbackStatusUpdate', handleJamPlaybackStatus)
+      sound.volume = 1
+      sound.play()
       jamStartedAtRef.current = Date.now()
       setIsJamming(true)
       startPulse()
@@ -716,9 +724,8 @@ export default function JamScreen() {
     soundRef.current = null
     if (snd) {
       try {
-        snd.setOnPlaybackStatusUpdate(null)
-        await snd.stopAsync()
-        await snd.unloadAsync()
+        snd.pause()
+        snd.remove()
       } catch (e) {
         console.warn('[Jam] stem stop failed:', e)
       }

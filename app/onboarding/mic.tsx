@@ -1,4 +1,4 @@
-import { Audio } from 'expo-av'
+import { getRecordingPermissionsAsync, requestRecordingPermissionsAsync } from 'expo-audio'
 import * as Linking from 'expo-linking'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useCallback, useEffect, useState } from 'react'
@@ -22,7 +22,7 @@ export default function OnboardingMicScreen() {
       setStatus('granted')
       return
     }
-    const existing = await Audio.getPermissionsAsync()
+    const existing = await getRecordingPermissionsAsync()
     if (existing.granted) {
       setStatus('granted')
       return
@@ -41,7 +41,7 @@ export default function OnboardingMicScreen() {
         setStatus('granted')
         return
       }
-      const res = await Audio.requestPermissionsAsync()
+      const res = await requestRecordingPermissionsAsync()
       setStatus(res.granted ? 'granted' : 'denied')
     } finally {
       setBusy(false)

@@ -174,10 +174,8 @@ class PitchStreamNative implements PitchStream {
       return
     }
 
-    AudioManager.setAudioSessionOptions({
-      iosCategory: 'record',
-      iosMode: 'default',
-      iosOptions: [],
+    AudioManager.setSystemOptions({
+      ios: { category: 'record', mode: 'default', options: [] },
     })
 
     log.debug('requesting microphone permission')
@@ -188,10 +186,12 @@ class PitchStreamNative implements PitchStream {
       throw new Error('MIC_PERMISSION_DENIED')
     }
 
-    const sessionOk = await AudioManager.setAudioSessionActivity(true)
-    log.debug('audio session activation result:', sessionOk)
-    if (!sessionOk) {
-      throw new Error('[PitchStream.native] Could not activate audio session')
+    try {
+      await AudioManager.setAudioSessionActivity(true)
+    } catch (e) {
+      throw new Error(
+        `[PitchStream.native] Could not activate audio session: ${e instanceof Error ? e.message : String(e)}`,
+      )
     }
 
     this.onPitchUser = onPitch
@@ -282,17 +282,21 @@ class PitchStreamNative implements PitchStream {
     if (ready.status === 'error') {
       this.detector?.stop()
       this.detector = null
-      await AudioManager.setAudioSessionActivity(false)
+      await AudioManager.setAudioSessionActivity(false).catch((e) => {
+        log.warn('failed to deactivate audio session:', e)
+      })
       throw new Error(`[PitchStream.native] onAudioReady failed: ${ready.message}`)
     }
     log.debug('onAudioReady registered')
 
-    const started = this.recorder.start()
+    const started = await this.recorder.start()
     if (started.status === 'error') {
       this.detector?.stop()
       this.detector = null
       this.recorder.clearOnAudioReady()
-      await AudioManager.setAudioSessionActivity(false)
+      await AudioManager.setAudioSessionActivity(false).catch((e) => {
+        log.warn('failed to deactivate audio session:', e)
+      })
       throw new Error(`[PitchStream.native] start failed: ${started.message}`)
     }
 
@@ -324,14 +328,16 @@ class PitchStreamNative implements PitchStream {
     this.lastPitchEmitMs = 0
 
     if (this.recorder.isRecording()) {
-      const result = this.recorder.stop()
+      const result = await this.recorder.stop()
       if (result.status === 'error') {
         log.error('stop result error:', result.message)
       }
     }
 
     this.recorder.clearOnAudioReady()
-    await AudioManager.setAudioSessionActivity(false)
+    await AudioManager.setAudioSessionActivity(false).catch((e) => {
+      log.warn('failed to deactivate audio session:', e)
+    })
     log.debug('resources released')
 
     // Unregister from GlobalAudioManager

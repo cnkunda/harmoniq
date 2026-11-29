@@ -1,10 +1,23 @@
-import { Audio } from 'expo-av'
+import { File } from 'expo-file-system'
+import {
+  AudioManager,
+  AudioRecorder,
+  FileDirectory,
+  FileFormat,
+} from 'react-native-audio-api'
 
 import type { RecordedTake, SessionRecorder } from '@/src/audio/recordSession.types'
 import { globalAudioManager } from './GlobalAudioManager'
 
+const MIME_TYPE = 'audio/m4a'
+
+function toFileUri(path: string): string {
+  if (path.startsWith('file://')) return path
+  return `file://${path.startsWith('/') ? '' : '/'}${path}`
+}
+
 class NativeSessionRecorder implements SessionRecorder {
-  private recording: Audio.Recording | null = null
+  private recorder: AudioRecorder | null = null
   private startedAtMs = 0
   private active = false
   private recorderInstanceId = `session-recorder-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`
@@ -15,23 +28,41 @@ class NativeSessionRecorder implements SessionRecorder {
 
   async start(): Promise<void> {
     if (this.active) return
-    const perm = await Audio.requestPermissionsAsync()
-    if (!perm.granted) throw new Error('MIC_PERMISSION_DENIED')
-    await globalAudioManager.setRecordingMode()
-    const rec = new Audio.Recording()
-    await rec.prepareToRecordAsync(Audio.RecordingOptionsPresets.HIGH_QUALITY)
-    await rec.startAsync()
-    this.recording = rec
+
+    const perm = await AudioManager.requestRecordingPermissions()
+    if (perm !== 'Granted') throw new Error('MIC_PERMISSION_DENIED')
+
+    AudioManager.setSystemOptions({
+      ios: { category: 'playAndRecord', mode: 'default', options: ['defaultToSpeaker'] },
+    })
+    await AudioManager.setAudioSessionActivity(true)
+
+    const recorder = new AudioRecorder()
+    recorder.enableFileOutput({
+      channelCount: 1,
+      format: FileFormat.M4A,
+      directory: FileDirectory.Cache,
+      fileName: `take-${Date.now()}`,
+    })
+
+    const result = await recorder.start()
+    if (result.status === 'error') {
+      await AudioManager.setAudioSessionActivity(false).catch((e) => {
+        console.warn('[recordSession] failed to deactivate audio session after start error:', e)
+      })
+      throw new Error(`[recordSession] start failed: ${result.message}`)
+    }
+
+    this.recorder = recorder
     this.startedAtMs = Date.now()
     this.active = true
 
-    // Register recorder with GlobalAudioManager
     globalAudioManager.registerInstance(
       this.recorderInstanceId,
-      'expo-recording',
-      this.recording,
+      'audio-api-recorder',
+      recorder,
       async () => {
-        if (this.recording && this.active) {
+        if (this.active) {
           await this.stop()
         }
       },
@@ -39,30 +70,35 @@ class NativeSessionRecorder implements SessionRecorder {
   }
 
   async stop(): Promise<RecordedTake> {
-    const rec = this.recording
-    if (!rec || !this.active) {
-      return { durationMs: 0, audioBytes: new Uint8Array(0), mimeType: 'audio/m4a' }
+    const recorder = this.recorder
+    if (!recorder || !this.active) {
+      return { durationMs: 0, audioBytes: new Uint8Array(0), mimeType: MIME_TYPE }
     }
-    await rec.stopAndUnloadAsync()
-    const uri = rec.getURI()
-    this.recording = null
-    const durationMs = Math.max(0, Date.now() - this.startedAtMs)
-    this.startedAtMs = 0
+
+    this.recorder = null
     this.active = false
-    await globalAudioManager.resetToPlaybackMode()
 
-    // Unregister from GlobalAudioManager
-    void globalAudioManager.unregisterInstance(this.recorderInstanceId)
+    try {
+      const result = await recorder.stop()
+      if (result.status === 'error') {
+        throw new Error(`[recordSession] stop failed: ${result.message}`)
+      }
 
-    if (!uri) {
-      return { durationMs, audioBytes: new Uint8Array(0), mimeType: 'audio/m4a' }
-    }
-    const res = await fetch(uri)
-    const bytes = new Uint8Array(await res.arrayBuffer())
-    return {
-      durationMs,
-      audioBytes: bytes,
-      mimeType: 'audio/m4a',
+      const durationMs =
+        result.duration > 0 ? result.duration * 1000 : Math.max(0, Date.now() - this.startedAtMs)
+      const path = result.paths[0]
+      if (!path) {
+        return { durationMs, audioBytes: new Uint8Array(0), mimeType: MIME_TYPE }
+      }
+
+      const bytes = await new File(toFileUri(path)).bytes()
+      return { durationMs, audioBytes: bytes, mimeType: MIME_TYPE }
+    } finally {
+      this.startedAtMs = 0
+      await AudioManager.setAudioSessionActivity(false).catch((e) => {
+        console.warn('[recordSession] failed to deactivate audio session:', e)
+      })
+      void globalAudioManager.unregisterInstance(this.recorderInstanceId)
     }
   }
 }

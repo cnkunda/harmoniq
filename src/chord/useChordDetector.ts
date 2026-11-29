@@ -199,7 +199,7 @@ export function useChordDetector() {
     const recorder = recorderRef.current
     if (recorder) {
       if ('isRecording' in recorder && typeof recorder.isRecording === 'function' && recorder.isRecording()) {
-        recorder.stop()
+        await recorder.stop()
       }
       recorder.clearOnAudioReady()
       recorderRef.current = null
@@ -268,10 +268,8 @@ export function useChordDetector() {
       } else {
         const { AudioManager, AudioRecorder } = await import('react-native-audio-api')
 
-        AudioManager.setAudioSessionOptions({
-          iosCategory: 'record',
-          iosMode: 'default',
-          iosOptions: [],
+        AudioManager.setSystemOptions({
+          ios: { category: 'record', mode: 'default', options: [] },
         })
 
         const perm = await AudioManager.requestRecordingPermissions()
@@ -279,9 +277,12 @@ export function useChordDetector() {
           throw new Error('MIC_PERMISSION_DENIED')
         }
 
-        const sessionOk = await AudioManager.setAudioSessionActivity(true)
-        if (!sessionOk) {
-          throw new Error('Could not activate audio session')
+        try {
+          await AudioManager.setAudioSessionActivity(true)
+        } catch (e) {
+          throw new Error(
+            `Could not activate audio session: ${e instanceof Error ? e.message : String(e)}`,
+          )
         }
 
         const recorder = new AudioRecorder()
@@ -297,14 +298,18 @@ export function useChordDetector() {
         )
 
         if (ready.status === 'error') {
-          await AudioManager.setAudioSessionActivity(false)
+          await AudioManager.setAudioSessionActivity(false).catch((e) => {
+            console.warn('[useChordDetector] failed to deactivate audio session:', e)
+          })
           throw new Error(`onAudioReady failed: ${ready.message}`)
         }
 
-        const started = recorder.start()
+        const started = await recorder.start()
         if (started.status === 'error') {
           recorder.clearOnAudioReady()
-          await AudioManager.setAudioSessionActivity(false)
+          await AudioManager.setAudioSessionActivity(false).catch((e) => {
+            console.warn('[useChordDetector] failed to deactivate audio session:', e)
+          })
           throw new Error(`start failed: ${started.message}`)
         }
       }

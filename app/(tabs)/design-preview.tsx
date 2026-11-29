@@ -1,4 +1,4 @@
-import { Audio } from 'expo-av'
+import { createAudioPlayer, setAudioModeAsync } from 'expo-audio'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Platform, ScrollView, Switch, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
@@ -164,7 +164,7 @@ function AlphaTabRuntimeDiagDevSection() {
   )
 }
 
-/** Phase 0 — sequential `expo-av` load/play for every bundled backing track */
+/** Phase 0 — sequential `expo-audio` load/play for every bundled backing track */
 function BackingTrackDevSection() {
   const [status, setStatus] = useState<string>('Idle')
   const [busy, setBusy] = useState(false)
@@ -177,16 +177,16 @@ function BackingTrackDevSection() {
     setBusy(true)
     setStatus('Running…')
     try {
-      await Audio.setAudioModeAsync({
-        playsInSilentModeIOS: true,
-        allowsRecordingIOS: false,
+      await setAudioModeAsync({
+        playsInSilentMode: true,
+        allowsRecording: false,
       })
       for (const t of BACKING_TRACKS) {
-        const { sound } = await Audio.Sound.createAsync(t.source, { shouldPlay: false })
-        await sound.playAsync()
+        const player = createAudioPlayer(t.source)
+        player.play()
         await new Promise((r) => setTimeout(r, 450))
-        await sound.stopAsync()
-        await sound.unloadAsync()
+        player.pause()
+        player.remove()
       }
       setStatus(`OK — played ${BACKING_TRACKS.length} tracks`)
     } catch (e) {
@@ -214,7 +214,7 @@ function BackingTrackDevSection() {
         className={`items-center rounded-lg py-3 ${busy ? 'bg-wood-700' : 'bg-amber-accent/90'}`}
       >
         <Text className={`font-sans-medium text-sm ${busy ? 'text-muted-light' : 'text-wood-900'}`}>
-          {busy ? 'Playing test sequence…' : 'Smoke-test all 5 backing tracks (expo-av)'}
+          {busy ? 'Playing test sequence…' : 'Smoke-test all 5 backing tracks (expo-audio)'}
         </Text>
       </AnimatedPressable>
       <Text className="mt-2 font-mono text-[11px] text-cream/80">{status}</Text>

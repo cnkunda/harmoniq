@@ -1,4 +1,4 @@
-import { Audio } from 'expo-av'
+import { createAudioPlayer, type AudioPlayer } from 'expo-audio'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Modal, ScrollView, Text, View } from 'react-native'
@@ -87,7 +87,7 @@ function ListenScreenInner() {
   const [orientModalVisible, setOrientModalVisible] = useState(false)
   const [orientIsLoading, setOrientIsLoading] = useState(false)
   const [orientError, setOrientError] = useState<string | null>(null)
-  const orientSoundRef = useRef<Audio.Sound | null>(null)
+  const orientSoundRef = useRef<AudioPlayer | null>(null)
 
   // Commit 110: chord correction state
   const [chordModalVisible, setChordModalVisible] = useState(false)
@@ -171,9 +171,8 @@ function ListenScreenInner() {
   // Cleanup orient sound on unmount
   useEffect(() => {
     return () => {
-      if (orientSoundRef.current) {
-        orientSoundRef.current.unloadAsync()
-      }
+      orientSoundRef.current?.remove()
+      orientSoundRef.current = null
     }
   }, [])
 
@@ -183,25 +182,23 @@ function ListenScreenInner() {
       if (orientIsPlaying) {
         const sound = orientSoundRef.current
         if (sound) {
-          await sound.pauseAsync()
+          sound.pause()
           setOrientIsPlaying(false)
         }
       } else {
         if (orientSoundRef.current) {
-          await orientSoundRef.current.playAsync()
+          orientSoundRef.current.play()
           setOrientIsPlaying(true)
         } else {
-          const { sound } = await Audio.Sound.createAsync(
-            { uri: orientClipUrl },
-            { shouldPlay: true },
-          )
+          const sound = createAudioPlayer({ uri: orientClipUrl })
           orientSoundRef.current = sound
           setOrientIsPlaying(true)
-          sound.setOnPlaybackStatusUpdate((status) => {
+          sound.addListener('playbackStatusUpdate', (status) => {
             if (status.isLoaded && status.didJustFinish) {
               setOrientIsPlaying(false)
             }
           })
+          sound.play()
         }
       }
     } catch (e) {
@@ -217,8 +214,8 @@ function ListenScreenInner() {
   const closeOrientModal = useCallback(() => {
     setOrientModalVisible(false)
     if (orientSoundRef.current) {
-      orientSoundRef.current.stopAsync().catch(() => {})
-      orientSoundRef.current.unloadAsync().catch(() => {})
+      orientSoundRef.current.pause()
+      orientSoundRef.current.remove()
       orientSoundRef.current = null
     }
     setOrientIsPlaying(false)

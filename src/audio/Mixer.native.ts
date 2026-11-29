@@ -1,4 +1,4 @@
-import { Audio } from 'expo-av'
+import { createAudioPlayer, type AudioPlayer } from 'expo-audio'
 
 import { createLogger } from '@/src/utils/logger'
 import { globalAudioManager } from './GlobalAudioManager'
@@ -7,6 +7,8 @@ import { assertStemDefinitions } from './mixerTypes'
 
 const LOG = '[StemMixer.native]'
 const log = createLogger(LOG)
+const LOAD_TIMEOUT_MS = 5000
+const LOAD_POLL_MS = 25
 
 function clampGain(g: number): number {
   if (Number.isNaN(g)) {
@@ -17,12 +19,22 @@ function clampGain(g: number): number {
 
 function clampRate(r: number): number {
   if (Number.isNaN(r)) return 1
-  /** expo-av typically supports ~0.01–32; keep listen step conservative */
+  /** Keep the listen step conservative for both platform players. */
   return Math.min(2, Math.max(0.25, r))
 }
 
+async function waitForPlayerLoaded(player: AudioPlayer, label: string): Promise<void> {
+  const deadline = Date.now() + LOAD_TIMEOUT_MS
+  while (!player.isLoaded) {
+    if (Date.now() > deadline) {
+      throw new Error(`${LOG} ${label} failed to load within ${LOAD_TIMEOUT_MS}ms`)
+    }
+    await new Promise((resolve) => setTimeout(resolve, LOAD_POLL_MS))
+  }
+}
+
 class ExpoParallelStemMixer implements StemMixer {
-  private stems = new Map<string, { sound: Audio.Sound; gain: number }>()
+  private stems = new Map<string, { player: AudioPlayer; gain: number }>()
   private durationSec = 0
   private playbackRate = 1
   /** Best-effort sync sample for `getPositionSecondsNow` (extrapolated between polls). */
@@ -45,28 +57,23 @@ class ExpoParallelStemMixer implements StemMixer {
 
     log.info(`loading ${stems.length} stem(s):`, stems.map((s) => s.id).join(', '))
 
-    const created: { id: string; sound: Audio.Sound }[] = []
+    const created: { id: string; player: AudioPlayer }[] = []
 
     try {
       for (const def of stems) {
-        const source =
-          def.uri != null
-            ? { uri: def.uri }
-            : (def.source as number)
-        const { sound } = await Audio.Sound.createAsync(source, {
-          shouldPlay: false,
-          isLooping: true,
-          volume: 1,
-        })
-        created.push({ id: def.id, sound })
-        this.stems.set(def.id, { sound, gain: 1 })
+        const source = def.uri != null ? { uri: def.uri } : (def.source as number)
+        const player = createAudioPlayer(source)
+        player.loop = true
+        player.volume = 1
+        await waitForPlayerLoaded(player, def.id)
+        created.push({ id: def.id, player })
+        this.stems.set(def.id, { player, gain: 1 })
       }
 
       let maxDur = 0
-      for (const { sound } of created) {
-        const st = await sound.getStatusAsync()
-        if (st.isLoaded && st.durationMillis != null) {
-          maxDur = Math.max(maxDur, st.durationMillis / 1000)
+      for (const { player } of created) {
+        if (player.duration > 0) {
+          maxDur = Math.max(maxDur, player.duration)
         }
       }
       this.durationSec = maxDur
@@ -88,8 +95,8 @@ class ExpoParallelStemMixer implements StemMixer {
       log.info(`load OK duration≈${this.durationSec.toFixed(2)}s`)
     } catch (e) {
       log.error(`load failed, unloading partial`, e)
-      for (const { sound } of created) {
-        await sound.unloadAsync().catch(() => {})
+      for (const { player } of created) {
+        player.remove()
       }
       this.stems.clear()
       throw e
@@ -120,9 +127,8 @@ class ExpoParallelStemMixer implements StemMixer {
     const first = [...this.stems.values()][0]
     if (!first) return
     try {
-      const st = await first.sound.getStatusAsync()
-      if (!st.isLoaded || st.positionMillis == null) return
-      this.applySample(st.positionMillis / 1000, st.isPlaying === true)
+      if (!first.player.isLoaded) return
+      this.applySample(first.player.currentTime, first.player.playing === true)
     } catch {
       /* ignore */
     }
@@ -133,13 +139,12 @@ class ExpoParallelStemMixer implements StemMixer {
       throw new Error(`${LOG} play() called before load()`)
     }
     log.info(`play`)
-    await Promise.all(
-      [...this.stems.values()].map(async ({ sound, gain }) => {
-        await sound.setVolumeAsync(gain)
-        await sound.setRateAsync(this.playbackRate, true, Audio.PitchCorrectionQuality.Medium)
-        await sound.playAsync()
-      }),
-    )
+    for (const { player, gain } of this.stems.values()) {
+      player.volume = gain
+      player.shouldCorrectPitch = true
+      player.playbackRate = this.playbackRate
+      player.play()
+    }
     await this.refreshSampleFromNative()
     this.startSampleLoop()
   }
@@ -150,7 +155,9 @@ class ExpoParallelStemMixer implements StemMixer {
     }
     log.info(`pause`)
     this.stopSampleLoop()
-    await Promise.all([...this.stems.values()].map(({ sound }) => sound.pauseAsync()))
+    for (const { player } of this.stems.values()) {
+      player.pause()
+    }
     await this.refreshSampleFromNative()
   }
 
@@ -158,20 +165,18 @@ class ExpoParallelStemMixer implements StemMixer {
     if (this.stems.size === 0) return
     const d = this.durationSec || 0
     const wrapped = d > 0 ? ((positionSeconds % d) + d) % d : Math.max(0, positionSeconds)
-    const ms = wrapped * 1000
     await Promise.all(
-      [...this.stems.values()].map(({ sound }) => sound.setPositionAsync(ms)),
+      [...this.stems.values()].map(({ player }) => player.seekTo(wrapped)),
     )
     this.applySample(wrapped, false)
   }
 
   async setPlaybackRate(rate: number): Promise<void> {
     this.playbackRate = clampRate(rate)
-    await Promise.all(
-      [...this.stems.values()].map(({ sound }) =>
-        sound.setRateAsync(this.playbackRate, true, Audio.PitchCorrectionQuality.Medium),
-      ),
-    )
+    for (const { player } of this.stems.values()) {
+      player.shouldCorrectPitch = true
+      player.playbackRate = this.playbackRate
+    }
     void this.refreshSampleFromNative()
   }
 
@@ -190,11 +195,9 @@ class ExpoParallelStemMixer implements StemMixer {
 
   async getPositionSeconds(): Promise<number> {
     const first = [...this.stems.values()][0]
-    if (!first) return 0
-    const st = await first.sound.getStatusAsync()
-    if (!st.isLoaded || st.positionMillis == null) return 0
-    const p = st.positionMillis / 1000
-    this.applySample(p, st.isPlaying === true)
+    if (!first || !first.player.isLoaded) return 0
+    const p = first.player.currentTime
+    this.applySample(p, first.player.playing === true)
     return p
   }
 
@@ -210,7 +213,7 @@ class ExpoParallelStemMixer implements StemMixer {
     const g = clampGain(linearGain)
     entry.gain = g
     log.info(`setStemGain ${stemId} -> ${g}`)
-    await entry.sound.setVolumeAsync(g)
+    entry.player.volume = g
   }
 
   async unload(): Promise<void> {
@@ -219,14 +222,14 @@ class ExpoParallelStemMixer implements StemMixer {
       log.info(`unload (no-op, empty)`)
       return
     }
-    log.info(`unload ${this.stems.size} sound(s)`)
-    await Promise.all(
-      [...this.stems.values()].map(({ sound }) =>
-        sound.unloadAsync().catch((err) => {
-          log.error(`unloadAsync error`, err)
-        }),
-      ),
-    )
+    log.info(`unload ${this.stems.size} player(s)`)
+    for (const { player } of this.stems.values()) {
+      try {
+        player.remove()
+      } catch (err) {
+        log.error(`player.remove() error`, err)
+      }
+    }
     this.stems.clear()
     this.durationSec = 0
     this.lastSampleSec = 0

@@ -2,12 +2,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { Platform } from 'react-native'
 
-const expoAv = vi.hoisted(() => ({
+const expoAudio = vi.hoisted(() => ({
   setAudioModeAsync: vi.fn(),
 }))
 
-vi.mock('expo-av', () => ({
-  Audio: { setAudioModeAsync: expoAv.setAudioModeAsync },
+vi.mock('expo-audio', () => ({
+  setAudioModeAsync: expoAudio.setAudioModeAsync,
 }))
 
 type AudioManager = typeof import('@/src/audio/GlobalAudioManager')['globalAudioManager']
@@ -21,7 +21,7 @@ async function loadManager(): Promise<AudioManager> {
 }
 
 beforeEach(() => {
-  expoAv.setAudioModeAsync.mockReset()
+  expoAudio.setAudioModeAsync.mockReset()
   Platform.OS = originalPlatformOS
   vi.spyOn(console, 'info').mockImplementation(() => {})
   vi.spyOn(console, 'debug').mockImplementation(() => {})
@@ -120,39 +120,39 @@ describe('GlobalAudioManager', () => {
       Platform.OS = 'web'
       const manager = await loadManager()
 
-      await manager.setAudioMode({ allowsRecordingIOS: true })
+      await manager.setAudioMode({ allowsRecording: true })
 
-      expect(expoAv.setAudioModeAsync).not.toHaveBeenCalled()
+      expect(expoAudio.setAudioModeAsync).not.toHaveBeenCalled()
       expect(manager.getDiagnosticInfo().currentAudioMode).toBeNull()
     })
 
     it('applies the mode once and skips an identical mode', async () => {
       const manager = await loadManager()
-      const mode = { playsInSilentModeIOS: true, allowsRecordingIOS: true }
+      const mode = { playsInSilentMode: true, allowsRecording: true }
 
       await manager.setAudioMode(mode)
       await manager.setAudioMode({ ...mode })
 
-      expect(expoAv.setAudioModeAsync).toHaveBeenCalledTimes(1)
-      expect(expoAv.setAudioModeAsync).toHaveBeenCalledWith(mode)
+      expect(expoAudio.setAudioModeAsync).toHaveBeenCalledTimes(1)
+      expect(expoAudio.setAudioModeAsync).toHaveBeenCalledWith(mode)
       expect(manager.getDiagnosticInfo().currentAudioMode).toEqual(mode)
     })
 
     it('applies a changed mode again', async () => {
       const manager = await loadManager()
 
-      await manager.setAudioMode({ playsInSilentModeIOS: true })
-      await manager.setAudioMode({ playsInSilentModeIOS: true, allowsRecordingIOS: true })
+      await manager.setAudioMode({ playsInSilentMode: true })
+      await manager.setAudioMode({ playsInSilentMode: true, allowsRecording: true })
 
-      expect(expoAv.setAudioModeAsync).toHaveBeenCalledTimes(2)
+      expect(expoAudio.setAudioModeAsync).toHaveBeenCalledTimes(2)
     })
 
-    it('rethrows when expo-av rejects', async () => {
+    it('rethrows when expo-audio rejects', async () => {
       const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
-      expoAv.setAudioModeAsync.mockRejectedValueOnce(new Error('mode boom'))
+      expoAudio.setAudioModeAsync.mockRejectedValueOnce(new Error('mode boom'))
       const manager = await loadManager()
 
-      await expect(manager.setAudioMode({ playsInSilentModeIOS: true })).rejects.toThrow('mode boom')
+      await expect(manager.setAudioMode({ playsInSilentMode: true })).rejects.toThrow('mode boom')
       expect(errorSpy).toHaveBeenCalledTimes(1)
       expect(manager.getDiagnosticInfo().currentAudioMode).toBeNull()
     })
@@ -238,10 +238,10 @@ describe('GlobalAudioManager', () => {
 
       await manager.resetToPlaybackMode()
 
-      expect(expoAv.setAudioModeAsync).toHaveBeenCalledWith({
-        playsInSilentModeIOS: true,
-        allowsRecordingIOS: false,
-        staysActiveInBackground: false,
+      expect(expoAudio.setAudioModeAsync).toHaveBeenCalledWith({
+        playsInSilentMode: true,
+        allowsRecording: false,
+        shouldPlayInBackground: false,
       })
     })
 
@@ -250,10 +250,10 @@ describe('GlobalAudioManager', () => {
 
       await manager.setRecordingMode()
 
-      expect(expoAv.setAudioModeAsync).toHaveBeenCalledWith({
-        playsInSilentModeIOS: true,
-        allowsRecordingIOS: true,
-        staysActiveInBackground: false,
+      expect(expoAudio.setAudioModeAsync).toHaveBeenCalledWith({
+        playsInSilentMode: true,
+        allowsRecording: true,
+        shouldPlayInBackground: false,
       })
     })
 
@@ -263,7 +263,7 @@ describe('GlobalAudioManager', () => {
       await manager.setRecordingMode()
       await manager.setRecordingMode()
 
-      expect(expoAv.setAudioModeAsync).toHaveBeenCalledTimes(1)
+      expect(expoAudio.setAudioModeAsync).toHaveBeenCalledTimes(1)
     })
   })
 })

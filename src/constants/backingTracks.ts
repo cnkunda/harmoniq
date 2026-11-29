@@ -13,7 +13,7 @@ export type BackingTrackDefinition = {
   bpm: number | null
   /** Musical key hint for Jam Mode copy */
   key: string
-  /** Bundled asset for `expo-av` / `Audio.Sound.createAsync` */
+  /** Bundled asset for `expo-audio` playback */
   source: number
   /** Filename stem for docs / debugging */
   fileName: string

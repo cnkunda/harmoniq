@@ -1,4 +1,4 @@
-import { Audio } from 'expo-av'
+import { createAudioPlayer, type AudioPlayer } from 'expo-audio'
 import { useEffect, useRef } from 'react'
 import { Platform } from 'react-native'
 
@@ -19,7 +19,7 @@ export function useGhostStemSidecar(opts: {
   playbackRate: number
   mixerReady: boolean
 }): void {
-  const soundRef = useRef<Audio.Sound | null>(null)
+  const playerRef = useRef<AudioPlayer | null>(null)
   const ghostInstanceId = useRef<string | null>(null)
 
   useEffect(() => {
@@ -29,23 +29,22 @@ export function useGhostStemSidecar(opts: {
 
     const uri = opts.ghostFileUri
     if (!uri || !opts.mixerReady) {
-      void soundRef.current?.unloadAsync().catch(() => {})
-      soundRef.current = null
+      playerRef.current?.remove()
+      playerRef.current = null
       return
     }
 
     const boot = async () => {
       try {
         await globalAudioManager.resetToPlaybackMode()
-        const { sound } = await Audio.Sound.createAsync(
-          { uri },
-          { shouldPlay: false, isLooping: false, volume: GHOST_MIX_LINEAR },
-        )
+        const player = createAudioPlayer({ uri })
+        player.loop = false
+        player.volume = GHOST_MIX_LINEAR
         if (cancelled) {
-          await sound.unloadAsync().catch(() => {})
+          player.remove()
           return
         }
-        soundRef.current = sound
+        playerRef.current = player
 
         // Register ghost sound with GlobalAudioManager
         const instanceId = `ghost-stem-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`
@@ -53,9 +52,9 @@ export function useGhostStemSidecar(opts: {
         globalAudioManager.registerInstance(
           instanceId,
           'expo-sound',
-          sound,
+          player,
           async () => {
-            await sound.unloadAsync().catch(() => {})
+            player.remove()
           },
         )
       } catch (e) {
@@ -67,8 +66,8 @@ export function useGhostStemSidecar(opts: {
 
     return () => {
       cancelled = true
-      void soundRef.current?.unloadAsync().catch(() => {})
-      soundRef.current = null
+      playerRef.current?.remove()
+      playerRef.current = null
 
       // Unregister from GlobalAudioManager
       if (ghostInstanceId.current) {
@@ -85,25 +84,24 @@ export function useGhostStemSidecar(opts: {
     if (!uri || !opts.mixerReady) return
 
     const tick = async () => {
-      const s = soundRef.current
+      const s = playerRef.current
       if (!s) return
       try {
-        const st = await s.getStatusAsync()
-        if (!st.isLoaded) return
-        const durMs = st.durationMillis ?? 0
-        const d = opts.masterDurationSec > 0 ? opts.masterDurationSec : durMs / 1000
+        if (!s.isLoaded) return
+        const durSec = s.duration
+        const d = opts.masterDurationSec > 0 ? opts.masterDurationSec : durSec
         const songPos = ((opts.getMixerPositionSec() % d) + d) % d
         const rel = songPos - opts.anchorSec
-        if (!opts.ghostAudible || !opts.mixerPlaying || rel < 0 || rel * 1000 >= durMs) {
-          await s.setVolumeAsync(0)
-          await s.pauseAsync().catch(() => {})
+        if (!opts.ghostAudible || !opts.mixerPlaying || rel < 0 || rel >= durSec) {
+          s.volume = 0
+          s.pause()
           return
         }
-        await s.setVolumeAsync(GHOST_MIX_LINEAR)
-        await s.setRateAsync(opts.playbackRate, true, Audio.PitchCorrectionQuality.Medium)
-        const posMs = Math.min(rel * 1000, Math.max(0, durMs - 1))
-        await s.setPositionAsync(posMs)
-        await s.playAsync()
+        s.volume = GHOST_MIX_LINEAR
+        s.shouldCorrectPitch = true
+        s.playbackRate = opts.playbackRate
+        await s.seekTo(Math.min(rel, Math.max(0, durSec - 0.001)))
+        s.play()
       } catch (e) {
         console.warn('[ghost] native sidecar tick failed', e)
       }

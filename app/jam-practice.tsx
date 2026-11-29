@@ -1,4 +1,4 @@
-import { Audio, type AVPlaybackStatus } from 'expo-av'
+import { createAudioPlayer, type AudioPlayer, type AudioStatus } from 'expo-audio'
 import { useLocalSearchParams, useRouter } from 'expo-router'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, Text, View } from 'react-native'
@@ -122,7 +122,7 @@ export default function JamPracticeScreen() {
   const phraseIndex = Number(readParam(params.phraseIndex))
   const phraseLabel = Number.isFinite(phraseIndex) ? `Phrase ${Math.round(phraseIndex) + 1}` : 'Phrase'
 
-  const soundRef = useRef<Audio.Sound | null>(null)
+  const soundRef = useRef<AudioPlayer | null>(null)
   const wrapInFlightRef = useRef(false)
   const mountedRef = useRef(true)
   const [phase, setPhase] = useState<PlaybackPhase>('idle')
@@ -132,27 +132,26 @@ export default function JamPracticeScreen() {
     const sound = soundRef.current
     soundRef.current = null
     if (!sound) return
-    sound.setOnPlaybackStatusUpdate(null)
     await globalAudioManager.unregisterInstance('jam-practice-audio')
     try {
-      await sound.stopAsync()
-      await sound.unloadAsync()
+      sound.pause()
+      sound.remove()
     } catch (e) {
       console.warn('[JamPractice] cleanup failed', e)
     }
   }, [])
 
   const onStatus = useCallback(
-    (status: AVPlaybackStatus) => {
+    (status: AudioStatus) => {
       if (!status.isLoaded || !region) return
       if (mountedRef.current) {
-        setPhase(status.isPlaying ? 'playing' : 'paused')
+        setPhase(status.playing ? 'playing' : 'paused')
       }
-      if (!status.isPlaying || status.positionMillis < region.endMs - 15) return
+      if (!status.playing || status.currentTime * 1000 < region.endMs - 15) return
       if (wrapInFlightRef.current) return
       wrapInFlightRef.current = true
       void soundRef.current
-        ?.setPositionAsync(region.startMs)
+        ?.seekTo(region.startMs / 1000)
         .catch((e) => console.warn('[JamPractice] loop seek failed', e))
         .finally(() => {
           wrapInFlightRef.current = false
@@ -167,7 +166,7 @@ export default function JamPracticeScreen() {
     setError(null)
     if (soundRef.current) {
       try {
-        await soundRef.current.playAsync()
+        soundRef.current.play()
         setPhase('playing')
       } catch (e) {
         const message = e instanceof Error ? e.message : 'Could not resume playback'
@@ -179,26 +178,23 @@ export default function JamPracticeScreen() {
     setPhase('loading')
     try {
       await globalAudioManager.resetToPlaybackMode()
-      const { sound } = await Audio.Sound.createAsync(
-        source,
-        {
-          shouldPlay: true,
-          isLooping: false,
-          positionMillis: region.startMs,
-          volume: 1,
-        },
-      )
+      const sound = createAudioPlayer(source)
+      sound.loop = false
+      sound.volume = 1
+      await sound.seekTo(region.startMs / 1000)
       soundRef.current = sound
-      sound.setOnPlaybackStatusUpdate(onStatus)
+      sound.addListener('playbackStatusUpdate', onStatus)
       globalAudioManager.registerInstance('jam-practice-audio', 'expo-sound', sound, async () => {
-        sound.setOnPlaybackStatusUpdate(null)
-        await sound.unloadAsync()
+        sound.pause()
+        sound.remove()
       })
       try {
-        await sound.setRateAsync(PRACTICE_RATE, true)
+        sound.shouldCorrectPitch = true
+        sound.playbackRate = PRACTICE_RATE
       } catch (e) {
         console.warn('[JamPractice] slow rate unavailable, continuing at normal speed', e)
       }
+      sound.play()
       if (mountedRef.current) setPhase('playing')
     } catch (e) {
       const message = e instanceof Error ? e.message : 'Could not start the practice loop'
@@ -214,19 +210,19 @@ export default function JamPracticeScreen() {
       void startPlayback()
       return
     }
-    sound
-      .getStatusAsync()
-      .then((status) => {
-        if (!status.isLoaded) return
-        if (status.isPlaying) {
-          return sound.pauseAsync().then(() => setPhase('paused'))
-        }
-        return sound.playAsync().then(() => setPhase('playing'))
-      })
-      .catch((e) => {
-        const message = e instanceof Error ? e.message : 'Could not control playback'
-        setError(message)
-      })
+    try {
+      if (!sound.isLoaded) return
+      if (sound.playing) {
+        sound.pause()
+        setPhase('paused')
+      } else {
+        sound.play()
+        setPhase('playing')
+      }
+    } catch (e) {
+      const message = e instanceof Error ? e.message : 'Could not control playback'
+      setError(message)
+    }
   }, [startPlayback])
 
   const restart = useCallback(() => {
@@ -237,9 +233,11 @@ export default function JamPracticeScreen() {
       return
     }
     void sound
-      .setPositionAsync(region.startMs)
-      .then(() => sound.playAsync())
-      .then(() => setPhase('playing'))
+      .seekTo(region.startMs / 1000)
+      .then(() => {
+        sound.play()
+        setPhase('playing')
+      })
       .catch((e) => {
         const message = e instanceof Error ? e.message : 'Could not restart the loop'
         setError(message)

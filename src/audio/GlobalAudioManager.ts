@@ -1,4 +1,4 @@
-import { Audio } from 'expo-av'
+import { setAudioModeAsync, type AudioMode } from 'expo-audio'
 import { Platform } from 'react-native'
 
 import { createLogger } from '@/src/utils/logger'
@@ -16,9 +16,10 @@ interface AudioInstance {
 }
 
 interface AudioModeConfig {
-  playsInSilentModeIOS?: boolean
-  allowsRecordingIOS?: boolean
-  staysActiveInBackground?: boolean
+  playsInSilentMode?: boolean
+  allowsRecording?: boolean
+  shouldPlayInBackground?: boolean
+  interruptionMode?: AudioMode['interruptionMode']
 }
 
 class GlobalAudioManager {
@@ -91,12 +92,12 @@ class GlobalAudioManager {
   }
 
   /**
-   * Centralized Audio.setAudioModeAsync to prevent conflicts.
+   * Centralized setAudioModeAsync to prevent conflicts.
    * Only updates if the mode differs from current mode.
    */
   async setAudioMode(config: AudioModeConfig): Promise<void> {
     if (Platform.OS === 'web') {
-      // Web doesn't use expo-av audio mode
+      // Web doesn't use the native audio session mode
       return
     }
 
@@ -110,7 +111,7 @@ class GlobalAudioManager {
 
     log.info(`setting audio mode:`, config)
     try {
-      await Audio.setAudioModeAsync(config)
+      await setAudioModeAsync(config)
       this.currentAudioMode = config
       log.info(`audio mode set successfully`)
     } catch (err) {
@@ -198,9 +199,9 @@ class GlobalAudioManager {
    */
   async resetToPlaybackMode(): Promise<void> {
     await this.setAudioMode({
-      playsInSilentModeIOS: true,
-      allowsRecordingIOS: false,
-      staysActiveInBackground: false,
+      playsInSilentMode: true,
+      allowsRecording: false,
+      shouldPlayInBackground: false,
     })
   }
 
@@ -209,9 +210,9 @@ class GlobalAudioManager {
    */
   async setRecordingMode(): Promise<void> {
     await this.setAudioMode({
-      playsInSilentModeIOS: true,
-      allowsRecordingIOS: true,
-      staysActiveInBackground: false,
+      playsInSilentMode: true,
+      allowsRecording: true,
+      shouldPlayInBackground: false,
     })
   }
 }

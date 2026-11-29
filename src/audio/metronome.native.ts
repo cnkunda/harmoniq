@@ -1,4 +1,4 @@
-import { Audio } from 'expo-av'
+import { createAudioPlayer, type AudioPlayer } from 'expo-audio'
 
 import type { BeatMetronome, BeatMetronomeParams } from './beatMetronome.types'
 import { globalAudioManager } from './GlobalAudioManager'
@@ -7,7 +7,7 @@ import { beatPeriodSeconds, collectClickTimesInRange, type MetronomeSubdivision 
 /**
  * Native metronome: 25ms poll + short hi/lo WAV samples.
  *
- * Jitter: Expo `playAsync` + JS timer variance typically lands within ~20–80ms of the
+ * Jitter: Expo player start + JS timer variance typically lands within ~20–80ms of the
  * ideal grid (device-dependent). Acceptable for v1 per PRIORITIES §50; web uses
  * sample-accurate scheduling instead.
  */
@@ -15,42 +15,32 @@ const POLL_MS = 25
 const NATIVE_WINDOW_BEFORE = 0.055
 const NATIVE_WINDOW_AFTER = 0.08
 
-let hiSound: Audio.Sound | null = null
-let loSound: Audio.Sound | null = null
+let hiPlayer: AudioPlayer | null = null
+let loPlayer: AudioPlayer | null = null
 let metronomeInstanceId = `metronome-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`
 
-async function ensureSounds(): Promise<{ hi: Audio.Sound; lo: Audio.Sound }> {
-  if (hiSound && loSound) return { hi: hiSound, lo: loSound }
+async function ensureSounds(): Promise<{ hi: AudioPlayer; lo: AudioPlayer }> {
+  if (hiPlayer && loPlayer) return { hi: hiPlayer, lo: loPlayer }
   await globalAudioManager.resetToPlaybackMode()
-  const [hi, lo] = await Promise.all([
-    Audio.Sound.createAsync(require('../../assets/audio/click-hi.wav'), {
-      shouldPlay: false,
-      volume: 0.92,
-      isLooping: false,
-    }),
-    Audio.Sound.createAsync(require('../../assets/audio/click-lo.wav'), {
-      shouldPlay: false,
-      volume: 0.72,
-      isLooping: false,
-    }),
-  ])
-  hiSound = hi.sound
-  loSound = lo.sound
+  hiPlayer = createAudioPlayer(require('../../assets/audio/click-hi.wav'))
+  loPlayer = createAudioPlayer(require('../../assets/audio/click-lo.wav'))
+  hiPlayer.volume = 0.92
+  loPlayer.volume = 0.72
 
   // Register metronome sounds with GlobalAudioManager
   globalAudioManager.registerInstance(
     metronomeInstanceId,
     'expo-sound',
-    { hi: hiSound, lo: loSound },
+    { hi: hiPlayer, lo: loPlayer },
     async () => {
-      if (hiSound) await hiSound.unloadAsync().catch(() => {})
-      if (loSound) await loSound.unloadAsync().catch(() => {})
-      hiSound = null
-      loSound = null
+      hiPlayer?.remove()
+      loPlayer?.remove()
+      hiPlayer = null
+      loPlayer = null
     },
   )
 
-  return { hi: hiSound, lo: loSound }
+  return { hi: hiPlayer, lo: loPlayer }
 }
 
 export function createNativeBeatMetronome(): BeatMetronome {
@@ -83,7 +73,7 @@ export function createNativeBeatMetronome(): BeatMetronome {
         barTimestamps: params.barTimestamps,
       })
 
-      let sounds: { hi: Audio.Sound; lo: Audio.Sound } | null = null
+      let sounds: { hi: AudioPlayer; lo: AudioPlayer } | null = null
       for (const { songTime, isDownbeat } of clicks) {
         const delta = songTime - pos
         const late = 0.045 * stretch
@@ -95,8 +85,8 @@ export function createNativeBeatMetronome(): BeatMetronome {
         try {
           if (!sounds) sounds = await ensureSounds()
           const s = isDownbeat ? sounds.hi : sounds.lo
-          await s.setPositionAsync(0)
-          await s.playAsync()
+          await s.seekTo(0)
+          s.play()
           params.onBeatFlash?.({ isDownbeat })
         } catch {
           /* ignore click failures */

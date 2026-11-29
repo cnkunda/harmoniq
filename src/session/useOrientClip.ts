@@ -1,4 +1,4 @@
-import { Audio } from 'expo-av'
+import { createAudioPlayer, type AudioPlayer } from 'expo-audio'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { fetchOrientClip as requestOrientClip } from '@/src/api/orient'
@@ -40,7 +40,7 @@ const cache = new Map<string, OrientClipState>()
  */
 export function useOrientClip(lessonId: string | undefined) {
   const [state, setState] = useState<OrientClipState>(() => (lessonId ? cache.get(lessonId) ?? EMPTY_STATE : EMPTY_STATE))
-  const audioRef = useRef<Audio.Sound | null>(null)
+  const audioRef = useRef<AudioPlayer | null>(null)
 
   const fetchOrientClip = useCallback(async () => {
     if (!lessonId) return
@@ -79,24 +79,25 @@ export function useOrientClip(lessonId: string | undefined) {
     if (!state.url) return
     try {
       if (audioRef.current) {
-        const status = await audioRef.current.getStatusAsync()
-        if (status.isLoaded && status.isPlaying) {
-          await audioRef.current.pauseAsync()
+        const player = audioRef.current
+        if (player.isLoaded && player.playing) {
+          player.pause()
           setState((prev) => ({ ...prev, isPlaying: false }))
           return
         }
-        await audioRef.current.playAsync()
+        player.play()
         setState((prev) => ({ ...prev, isPlaying: true }))
         return
       }
-      const { sound } = await Audio.Sound.createAsync({ uri: state.url }, { shouldPlay: true })
-      audioRef.current = sound
+      const player = createAudioPlayer({ uri: state.url })
+      audioRef.current = player
       setState((prev) => ({ ...prev, isPlaying: true }))
-      sound.setOnPlaybackStatusUpdate((status) => {
+      player.addListener('playbackStatusUpdate', (status) => {
         if (status.isLoaded && status.didJustFinish) {
           setState((prev) => ({ ...prev, isPlaying: false }))
         }
       })
+      player.play()
     } catch (e) {
       console.error('[useOrientClip] playback error', e)
       setState((prev) => ({ ...prev, isPlaying: false, error: 'Could not play orient clip' }))
@@ -105,8 +106,12 @@ export function useOrientClip(lessonId: string | undefined) {
 
   const stopPlayback = useCallback(async () => {
     if (audioRef.current) {
-      await audioRef.current.stopAsync().catch(() => {})
-      await audioRef.current.unloadAsync().catch(() => {})
+      try {
+        audioRef.current.pause()
+        audioRef.current.remove()
+      } catch (e) {
+        console.warn('[useOrientClip] stop failed', e)
+      }
       audioRef.current = null
     }
     setState((prev) => ({ ...prev, isPlaying: false }))
@@ -115,7 +120,7 @@ export function useOrientClip(lessonId: string | undefined) {
   useEffect(() => {
     return () => {
       if (audioRef.current) {
-        audioRef.current.unloadAsync().catch(() => {})
+        audioRef.current.remove()
         audioRef.current = null
       }
     }

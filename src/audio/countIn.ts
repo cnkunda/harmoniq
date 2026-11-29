@@ -1,6 +1,6 @@
 /** Count-in clicks before transport start (P1). */
 
-import { Audio } from 'expo-av'
+import { createAudioPlayer } from 'expo-audio'
 import { Platform } from 'react-native'
 
 import { globalAudioManager } from '@/src/audio/GlobalAudioManager'
@@ -72,24 +72,18 @@ async function playWebCountIn(opts: CountInOptions, periodMs: number): Promise<C
 
 async function playNativeCountIn(opts: CountInOptions, periodMs: number): Promise<CountInResult> {
   await globalAudioManager.resetToPlaybackMode()
-  const [hi, lo] = await Promise.all([
-    Audio.Sound.createAsync(require('../../assets/audio/click-hi.wav'), {
-      shouldPlay: false,
-      volume: 0.92,
-    }),
-    Audio.Sound.createAsync(require('../../assets/audio/click-lo.wav'), {
-      shouldPlay: false,
-      volume: 0.72,
-    }),
-  ])
+  const hi = createAudioPlayer(require('../../assets/audio/click-hi.wav'))
+  const lo = createAudioPlayer(require('../../assets/audio/click-lo.wav'))
+  hi.volume = 0.92
+  lo.volume = 0.72
   try {
     for (let i = 1; i <= opts.beats; i += 1) {
       if (wasCancelled(opts.signal)) return 'cancelled'
       const downbeat = isCountInDownbeat(i, opts.beatsPerBar ?? 4)
-      const sound = downbeat ? hi.sound : lo.sound
+      const sound = downbeat ? hi : lo
       try {
-        await sound.setPositionAsync(0)
-        await sound.playAsync()
+        await sound.seekTo(0)
+        sound.play()
       } catch {
         /* click audio is best-effort; timing still advances */
       }
@@ -98,8 +92,8 @@ async function playNativeCountIn(opts: CountInOptions, periodMs: number): Promis
     }
     return 'completed'
   } finally {
-    void hi.sound.unloadAsync().catch(() => {})
-    void lo.sound.unloadAsync().catch(() => {})
+    hi.remove()
+    lo.remove()
   }
 }
 
