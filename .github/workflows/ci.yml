@@ -306,6 +306,7 @@ jobs:
         run: |
           set -o pipefail
           python -m pytest -q -rs \
+            --durations=20 \
             --cov=app \
             --cov-branch \
             --cov-report=term-missing:skip-covered \
@@ -368,6 +369,7 @@ jobs:
         run: |
           set -o pipefail
           python -m pytest -q -rs \
+            --durations=20 \
             --cov=app \
             --cov-branch \
             --cov-report=term-missing:skip-covered \

@@ -135,7 +135,7 @@ This loop is also available as an agent skill: `.claude/skills/ux-improve-loop/S
 
 Detailed step-by-step workflow in `.opencode/instructions/UX_IMPROVE_LOOP.md`.
 
-**CI** (`.github/workflows/ci.yml`) is the single required workflow. Triggered on push to `main`/`master` and on all PRs.
+**CI** (`.github/workflows/ci.yml`) is the single required PR workflow, triggered on push to `main`/`master` and on all PRs. A separate scheduled workflow (`.github/workflows/nightly.yml`) runs the full backend suite nightly; the trigger matrix, PR target, and slowest tests are documented in [`docs/CI.md`](docs/CI.md).
 
 | Job | Runs | PR path |
 |-----|------|---------|
@@ -144,11 +144,12 @@ Detailed step-by-step workflow in `.opencode/instructions/UX_IMPROVE_LOOP.md`.
 | Ruff | `ruff check backend/app backend/tests --select E9,F63,F7,F82` | yes |
 | Playwright route smoke | `npm run test:ui -- --grep @smoke` (seeded, 5 routes) | yes |
 | Pytest | curated subset with `--cov=app` on PR; full suite with coverage on push to `main`/`master`; uploads `pytest-coverage` | yes (subset) |
+| Nightly full suite | full pytest suite on `schedule` (`nightly.yml`); no image publish | no |
 | Docker image build | `backend/Dockerfile` via Buildx (GHA layer cache) on main; Docker-relevant PRs only | yes (filtered) |
 
 Coverage is a regression gate: thresholds live in `vitest.config.ts` and `backend/pyproject.toml`, and the recorded baseline is in [`docs/COVERAGE.md`](docs/COVERAGE.md).
 
-The backend job installs `ffmpeg` and fails if `ffmpeg not available` skips appear, so `test_audio_quality.py`, `test_audio_fingerprint.py`, and `test_commit171_audio_cache.py` always execute. **PR wall-clock budget: under 20 minutes.** Measured locally (WSL): Vitest ~1m, Pytest PR subset 531 passed / 2 Flex-op skips in ~11m, Playwright `@smoke` ~1m with a warm Expo server (cold start adds ~2–4m). Jobs run in parallel; the backend subset is the long pole.
+The backend job installs `ffmpeg` and fails if `ffmpeg not available` skips appear, so `test_audio_quality.py`, `test_audio_fingerprint.py`, and `test_commit171_audio_cache.py` always execute. **PR wall-clock budget: under 20 minutes.** Measured locally (WSL): Vitest ~1m, Pytest PR subset 531 passed / 2 Flex-op skips in ~11m, Playwright `@smoke` ~1m with a warm Expo server (cold start adds ~2–4m). Jobs run in parallel; the backend subset is the long pole. Both pytest runs pass `--durations=20`; details are in [`docs/CI.md`](docs/CI.md).
 
 ---
 

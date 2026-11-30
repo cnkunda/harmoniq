@@ -114,7 +114,7 @@ rg -c '^\s*(async )?def test_' -g 'backend/tests/**' | awk -F: '{s+=$2} END{prin
 git ls-files '*.test.ts' '*.test.tsx' | wc -l
 git ls-files 'tests/ui/*.spec.ts' | wc -l
 cat .github/workflows/ci.yml
-cat .github/workflows/scoring-tests.yml
+cat .github/workflows/nightly.yml
 cat vitest.config.ts
 cat playwright.config.ts
 cat detox.config.js

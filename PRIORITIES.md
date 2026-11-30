@@ -1157,10 +1157,10 @@ Out:
 
 ## Commit 20: Reduce Backend Suite Runtime and Duplicate Runs (Monitor)
 
-**Status:** deferred
+**Status:** complete
 **Priority:** P2
 **Depends on:** Commit 2
-**Evidence:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml), [`.github/workflows/scoring-tests.yml`](.github/workflows/scoring-tests.yml), [`techdebt/REPORT.md`](techdebt/REPORT.md)
+**Evidence:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml), [`.github/workflows/nightly.yml`](.github/workflows/nightly.yml), [`docs/CI.md`](docs/CI.md), [`techdebt/REPORT.md`](techdebt/REPORT.md)
 
 **Goal:** Keep pull-request feedback fast while preserving full coverage on main.
 
@@ -1169,7 +1169,7 @@ Out:
 2. Which subset gives the best regression signal per minute?
 3. Can heavy model fixtures be cached?
 
-**Current state:** The full backend suite has a 45-minute CI timeout, and a second workflow reruns a large subset on the same triggers. There are 1,747 test functions.
+**Current state:** `ci.yml` already runs a curated 36-file PR subset and the full suite on `main`/`master`; the duplicate `scoring-tests.yml` was removed in `8851a34`. The backend job has a 45-minute timeout. There is no scheduled full run, and the slowest tests are not recorded.
 
 **Prior art / external signals:** PR subsets plus nightly full runs and fixture caching are common.
 
@@ -1185,10 +1185,10 @@ Out:
 - Changing test semantics.
 
 **Acceptance criteria:**
-- [ ] PR feedback target is documented and met.
-- [ ] Full suite still runs on main/nightly.
-- [ ] No test file is executed twice on the same trigger.
-- [ ] Slowest tests are identified.
+- [x] PR feedback target is documented and met.
+- [x] Full suite still runs on main/nightly.
+- [x] No test file is executed twice on the same trigger.
+- [x] Slowest tests are identified.
 
 **Verification:** CI timing comparison before/after; `pytest --durations=20`.
 
@@ -1203,6 +1203,17 @@ Out:
 - ASSUMPTION: Nightly runs are acceptable for the full MT3/model suites.
 
 **References:** [`techdebt/backlog.json`](techdebt/backlog.json) TD-19 (accessed 2026-11-11).
+
+**Completion (2026-11-26):**
+
+- **Pre-existing coverage (Commit 2):** `scoring-tests.yml` was already deleted in `8851a34`, and `ci.yml` already ran the curated 36-file PR subset (531 tests) on PRs and the full suite on `main`/`master`. That satisfies the duplicate-workflow removal.
+- **Nightly full run:** new `.github/workflows/nightly.yml` — `schedule` (`0 7 * * *` UTC) + `workflow_dispatch`, runs only the full backend suite with the same `HARMONIQ_SKIP_*` env as the main push, `--durations=20`, and a `pytest-coverage-nightly` artifact. It deliberately contains no Docker build/publish job, because adding `schedule` to `ci.yml` would have triggered the existing image-publish step nightly.
+- **Durations:** `--durations=20` added to both `ci.yml` pytest steps; nightly prints the top 20 to `$GITHUB_STEP_SUMMARY`.
+- **No duplicate runs:** PR subset and full suite are separate steps guarded by `github.event_name`; the PR list is 36 unique existing files (verified), so no file runs twice on one trigger.
+- **Docs:** new [`docs/CI.md`](docs/CI.md) records the trigger matrix, the <20-minute PR target, measured baselines, slowest tests, and the fixture-caching decision. `AGENTS.md` CI section updated with the nightly row and a link.
+- **Slowest tests identified (2026-11-26, WSL; approximate):** `test_cqt_features.py::TestCQTFeatureExtraction::test_cqt_extraction_shape` ~108s (cold numba/JIT; ~0.13s warm), `test_jam_summary.py` endpoint tests ~7.6-11.7s each; full-only: `test_e2e_integration.py::...both_chord_and_solo` ~121s, `test_mt3_pipeline.py::TestModelServer::test_warm_start_returns_bool` ~62s (local `t5x` import; skipped in CI), `test_training_infrastructure.py::...label_count` ~50s.
+- **Fixture caching:** not applicable in CI — only `[dev,training]` is installed and `backend/data/*` is gitignored, so dataset/model tests skip; the `setup-python` pip cache is the only cache. Numba/JIT caching was intentionally not added (fragile across upgrades).
+- **Verification:** `npm run lint` 0 errors; PR subset 531 passed / 2 skipped in 461s without coverage (inside the <20-minute target); a full-only heavy probe passed 325 / 3 skipped. The full suite was not run locally to completion (45-minute CI timeout); CI on `main` and the nightly workflow validate it.
 
 ---
 
