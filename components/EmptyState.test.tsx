@@ -16,38 +16,38 @@ const StubIcon = (): ReactNode => <Text>stub-icon</Text>
 const Icon = StubIcon as unknown as LucideIcon
 
 describe('EmptyState', () => {
-  it('renders heading and subtext', () => {
-    render(<EmptyState Icon={Icon} heading="No songs yet" subtext="Add a song to begin." />)
+  it('renders heading and subtext', async () => {
+    await render(<EmptyState Icon={Icon} heading="No songs yet" subtext="Add a song to begin." />)
 
     expect(screen.getByText('No songs yet')).toBeTruthy()
     expect(screen.getByText('Add a song to begin.')).toBeTruthy()
   })
 
-  it('renders the provided Icon', () => {
-    render(<EmptyState Icon={Icon} heading="Empty" subtext="Nothing here" />)
+  it('renders the provided Icon', async () => {
+    await render(<EmptyState Icon={Icon} heading="Empty" subtext="Nothing here" />)
 
     expect(screen.getByText('stub-icon')).toBeTruthy()
   })
 
-  it('omits the CTA when no label is given', () => {
-    render(<EmptyState Icon={Icon} heading="Empty" subtext="Nothing" onCta={vi.fn()} />)
+  it('omits the CTA when no label is given', async () => {
+    await render(<EmptyState Icon={Icon} heading="Empty" subtext="Nothing" onCta={vi.fn()} />)
 
     expect(screen.queryByText('Add song')).toBeNull()
   })
 
-  it('omits the CTA when no handler is given', () => {
-    render(<EmptyState Icon={Icon} heading="Empty" subtext="Nothing" ctaLabel="Add song" />)
+  it('omits the CTA when no handler is given', async () => {
+    await render(<EmptyState Icon={Icon} heading="Empty" subtext="Nothing" ctaLabel="Add song" />)
 
     expect(screen.queryByText('Add song')).toBeNull()
   })
 
-  it('renders the CTA when both label and handler are given and invokes it on press', () => {
+  it('renders the CTA when both label and handler are given and invokes it on press', async () => {
     const onCta = vi.fn()
-    render(
+    await render(
       <EmptyState Icon={Icon} heading="Empty" subtext="Nothing" ctaLabel="Add song" onCta={onCta} />,
     )
 
-    fireEvent.press(screen.getByText('Add song'))
+    await fireEvent.press(screen.getByText('Add song'))
 
     expect(onCta).toHaveBeenCalledTimes(1)
     expect(screen.getByText('Empty')).toBeTruthy()

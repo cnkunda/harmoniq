@@ -114,7 +114,7 @@ export function PlayPitchLadderVertical({
         <Animated.View
           pointerEvents="none"
           style={[
-            StyleSheet.absoluteFillObject,
+            StyleSheet.absoluteFill,
             { borderRadius: flashRadius, backgroundColor: flashColor },
             flashStyle,
           ]}

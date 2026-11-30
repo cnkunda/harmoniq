@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { LoadingSkeleton } from '@/components/LoadingSkeleton'
 import { colors } from '@/src/constants/colors'
 
-function flattenedStyle(result: ReturnType<typeof render>): Record<string, unknown> {
+function flattenedStyle(result: Awaited<ReturnType<typeof render>>): Record<string, unknown> {
   const tree = result.toJSON()
   expect(tree).not.toBeNull()
   if (tree === null || Array.isArray(tree)) return {}
@@ -13,8 +13,8 @@ function flattenedStyle(result: ReturnType<typeof render>): Record<string, unkno
 }
 
 describe('LoadingSkeleton', () => {
-  it('renders with the default metrics', () => {
-    const result = render(<LoadingSkeleton />)
+  it('renders with the default metrics', async () => {
+    const result = await render(<LoadingSkeleton />)
     const style = flattenedStyle(result)
 
     expect(style.width).toBe('100%')
@@ -23,8 +23,8 @@ describe('LoadingSkeleton', () => {
     expect(style.backgroundColor).toBe(colors.wood[600])
   })
 
-  it('applies custom metrics', () => {
-    const result = render(<LoadingSkeleton width={120} height={40} borderRadius={12} />)
+  it('applies custom metrics', async () => {
+    const result = await render(<LoadingSkeleton width={120} height={40} borderRadius={12} />)
     const style = flattenedStyle(result)
 
     expect(style.width).toBe(120)
@@ -32,18 +32,18 @@ describe('LoadingSkeleton', () => {
     expect(style.borderRadius).toBe(12)
   })
 
-  it('merges the incoming style prop', () => {
-    const result = render(<LoadingSkeleton style={{ marginTop: 4 }} />)
+  it('merges the incoming style prop', async () => {
+    const result = await render(<LoadingSkeleton style={{ marginTop: 4 }} />)
     const style = flattenedStyle(result)
 
     expect(style.marginTop).toBe(4)
     expect(style.height).toBe(16)
   })
 
-  it('renders exactly one host node', () => {
-    const result = render(<LoadingSkeleton width="50%" />)
+  it('renders exactly one host node', async () => {
+    const result = await render(<LoadingSkeleton width="50%" />)
 
     expect(screen.toJSON()).toBeTruthy()
-    expect(result.UNSAFE_root).toBeTruthy()
+    expect(result.root).toBeTruthy()
   })
 })

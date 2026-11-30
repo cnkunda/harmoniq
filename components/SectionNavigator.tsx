@@ -1,5 +1,5 @@
 import { useMemo, useRef, useCallback, useEffect } from 'react'
-import { ScrollView, Text, View } from 'react-native'
+import { ScrollView, Text, View, type ScrollViewInstance } from 'react-native'
 
 import { AnimatedPressable } from './AnimatedPressable'
 
@@ -14,7 +14,7 @@ interface SectionNavigatorProps {
 }
 
 export function SectionNavigator({ currentBar, totalBars, onJump }: SectionNavigatorProps) {
-  const scrollRef = useRef<ScrollView>(null)
+  const scrollRef = useRef<ScrollViewInstance>(null)
 
   const windowStart = useMemo(() => {
     const half = Math.floor(VISIBLE_COUNT / 2)

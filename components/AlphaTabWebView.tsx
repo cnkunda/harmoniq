@@ -1,8 +1,26 @@
 import { Asset } from 'expo-asset'
-import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type ComponentType,
+  type RefAttributes,
+} from 'react'
 import { ActivityIndicator, Platform, Text, View, type StyleProp, type ViewStyle } from 'react-native'
 import { AnimatedPressable } from '@/components/AnimatedPressable'
-import { WebView, type WebViewMessageEvent } from 'react-native-webview'
+import {
+  WebView as RawWebView,
+  type WebViewMessageEvent,
+  type WebViewProps,
+} from 'react-native-webview'
+
+// react-native-webview@14.0.1 declares `<P = undefined>`, collapsing props to `never`.
+// Re-type the component with its real public props until Expo's bundled version ships the
+// upstream `P = {}` fix (react-native-webview#3977).
+const WebView = RawWebView as unknown as ComponentType<WebViewProps & RefAttributes<RawWebView>>
 
 import { LoadingSkeleton } from '@/components/LoadingSkeleton'
 import { persistLastSuccessfulSoundFontProfile } from '@/src/audio/soundfontPersistence'
@@ -83,7 +101,7 @@ export const AlphaTabWebView = forwardRef<AlphaTabSurfaceRef, AlphaTabWebViewPro
     },
     ref,
   ) {
-    const webRef = useRef<WebView>(null)
+    const webRef = useRef<RawWebView>(null)
     const getPositionResolverRef = useRef<((ms: number | null) => void) | null>(null)
     const songDetailsResolverRef = useRef<{
       requestId: string

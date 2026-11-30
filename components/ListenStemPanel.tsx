@@ -1,5 +1,5 @@
 import Slider from '@react-native-community/slider'
-import { useIsFocused } from '@react-navigation/native'
+import { useIsFocused } from 'expo-router'
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState, type ReactNode } from 'react'
 import { Platform, ScrollView, Text, View } from 'react-native'
 

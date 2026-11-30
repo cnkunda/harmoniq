@@ -8,12 +8,12 @@ const noisePng = require('../assets/images/noise.png')
  */
 export function NoiseOverlay() {
   return (
-    <View pointerEvents="none" style={[StyleSheet.absoluteFillObject, { zIndex: 50 }]} collapsable={false}>
+    <View pointerEvents="none" style={[StyleSheet.absoluteFill, { zIndex: 50 }]} collapsable={false}>
       <Image
         source={noisePng}
         accessibilityElementsHidden
         importantForAccessibility="no-hide-descendants"
-        style={[StyleSheet.absoluteFillObject, { opacity: 0.055 }]}
+        style={[StyleSheet.absoluteFill, { opacity: 0.055 }]}
         resizeMode="repeat"
       />
     </View>

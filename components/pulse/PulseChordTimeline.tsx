@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { ScrollView, Text, View } from 'react-native'
+import { ScrollView, Text, View, type ScrollViewInstance } from 'react-native'
 
 import { colors } from '@/src/constants/colors'
 import type { PulseBar } from '@/src/progress/pulseData'
@@ -19,7 +19,7 @@ export interface PulseChordTimelineProps {
 }
 
 export function PulseChordTimeline({ bars, activeIndex }: PulseChordTimelineProps) {
-  const scrollRef = useRef<ScrollView>(null)
+  const scrollRef = useRef<ScrollViewInstance>(null)
 
   useEffect(() => {
     if (activeIndex < 0 || bars.length === 0) return

@@ -1,4 +1,4 @@
-import type { Href, Router } from 'expo-router'
+import type { Href, ImperativeRouter } from 'expo-router'
 
 import { speak } from '@/src/audio/voiceCoach'
 import { sessionEntryHref } from '@/src/constants/sessionFlow'
@@ -22,7 +22,7 @@ async function persistCurrentPosition(): Promise<void> {
 }
 
 export async function navigateToPracticePlanSlot(
-  router: Router,
+  router: ImperativeRouter,
   deps: {
     saveLesson: (lesson: LessonJSON) => void
     setLessonSectionIndex: (index: number) => void
@@ -78,7 +78,7 @@ export async function navigateToPracticePlanSlot(
 }
 
 export async function startPracticePlanFromHome(
-  router: Router,
+  router: ImperativeRouter,
   deps: {
     saveLesson: (lesson: LessonJSON) => void
     setLessonSectionIndex: (index: number) => void
@@ -90,7 +90,7 @@ export async function startPracticePlanFromHome(
 }
 
 export async function resumePracticePlanFromHome(
-  router: Router,
+  router: ImperativeRouter,
   deps: {
     saveLesson: (lesson: LessonJSON) => void
     setLessonSectionIndex: (index: number) => void

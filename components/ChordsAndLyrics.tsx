@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { LayoutChangeEvent, ScrollView, Text, View } from 'react-native'
+import { LayoutChangeEvent, ScrollView, Text, View, type ScrollViewInstance } from 'react-native'
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -98,7 +98,7 @@ export function ChordsAndLyrics({
   const activeBar = currentBar ?? internalBar
   const isControlled = currentBar !== undefined
 
-  const scrollRef = useRef<ScrollView>(null)
+  const scrollRef = useRef<ScrollViewInstance>(null)
   const barLayouts = useRef<Record<number, { y: number; height: number }>>({})
 
   // Auto-advance bars when playing (supports varying time signatures)

@@ -1,4 +1,4 @@
-import { useFocusEffect } from '@react-navigation/native'
+import { useFocusEffect } from 'expo-router'
 import { useRouter, type Href } from 'expo-router'
 import { Filter, Music, Search, Sparkles } from 'lucide-react-native'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'

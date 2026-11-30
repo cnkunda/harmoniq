@@ -70,7 +70,7 @@ async function writeNoteWav(midiNote: number): Promise<File> {
   const file = dir.createFile(noteFileName(midiNote), 'audio/wav')
   const freq = midiToFrequency(midiNote)
   const bytes = generateWavBytes(freq, NOTE_DURATION_SEC)
-  file.write(bytes)
+  await file.write(bytes)
   return file
 }
 
@@ -144,7 +144,7 @@ export async function playScale(
     const file = dir.createFile(`scale_${i}_${midi}.wav`, 'audio/wav')
     const freq = midiToFrequency(midi)
     const bytes = generateWavBytes(freq, NOTE_DURATION_SEC)
-    file.write(bytes)
+    await file.write(bytes)
     files.push(file)
   }
 

@@ -1,4 +1,4 @@
-import { useFocusEffect } from '@react-navigation/native'
+import { useFocusEffect } from 'expo-router'
 import * as Linking from 'expo-linking'
 import { useRouter } from 'expo-router'
 import { Headphones, Library, Music } from 'lucide-react-native'

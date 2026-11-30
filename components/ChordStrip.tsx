@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { ScrollView, View, Text } from 'react-native'
+import { ScrollView, View, Text, type ScrollViewInstance } from 'react-native'
 
 import { AnimatedPressable } from '@/components/AnimatedPressable'
 import { useMusicState } from '@/src/context/MusicContext'
@@ -18,7 +18,7 @@ type ChordStripProps = {
  */
 export function ChordStrip({ chordEvents, barTimestamps, onChordTap }: ChordStripProps) {
   const musicState = useMusicState()
-  const scrollRef = useRef<ScrollView>(null)
+  const scrollRef = useRef<ScrollViewInstance>(null)
 
   if (!chordEvents.length) return null
 

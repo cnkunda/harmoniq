@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import type { Router } from 'expo-router'
+import type { ImperativeRouter } from 'expo-router'
 
 import { toast } from '@/components/ToastConfig'
 import { adaptPracticePlan } from '@/src/api/analyze'
@@ -43,7 +43,7 @@ function makePlan(): PracticePlanPayload {
   }
 }
 
-const router = { push: vi.fn(), replace: vi.fn() } as unknown as Router
+const router = { push: vi.fn(), replace: vi.fn() } as unknown as ImperativeRouter
 const deps = { saveLesson: vi.fn(), setLessonSectionIndex: vi.fn() }
 
 describe('completePracticePlanSlot', () => {

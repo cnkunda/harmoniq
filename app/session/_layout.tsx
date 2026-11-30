@@ -1,4 +1,4 @@
-import { DarkTheme, ThemeProvider } from '@react-navigation/native'
+import { DarkTheme, ThemeProvider } from 'expo-router'
 import { Stack, usePathname } from 'expo-router'
 import { useEffect } from 'react'
 import { View } from 'react-native'

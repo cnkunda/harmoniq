@@ -7,6 +7,7 @@ export default defineConfig({
   plugins: [reactNative()],
   test: {
     environment: 'node',
+    setupFiles: ['./vitest.setup.ts'],
     include: ['src/**/*.test.ts', 'src/**/*.test.tsx', 'components/**/*.test.tsx', 'scripts/**/*.test.mjs'],
     coverage: {
       provider: 'v8',

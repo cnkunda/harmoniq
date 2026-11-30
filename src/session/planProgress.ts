@@ -1,4 +1,4 @@
-import type { Router } from 'expo-router'
+import type { ImperativeRouter } from 'expo-router'
 
 import { toast } from '@/components/ToastConfig'
 import { adaptPracticePlan } from '@/src/api/analyze'
@@ -122,7 +122,7 @@ async function finalizePlan(plan: PracticePlanPayload): Promise<void> {
  * Returns after routing so callers can avoid double-handling.
  */
 export async function completePracticePlanSlot(args: {
-  router: Router
+  router: ImperativeRouter
   deps: {
     saveLesson: (lesson: LessonJSON) => void
     setLessonSectionIndex: (index: number) => void
