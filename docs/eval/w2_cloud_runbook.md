@@ -40,64 +40,7 @@ on the cloud box instead).
 
 ## 2. Platform quickstarts
 
-### Cerebrium (current choice)
-
-The repo ships a ready Cerebrium project in `cerebrium_w2/` (`main.py` +
-`cerebrium.toml`). The 50-track bundle lives in Cerebrium **persistent
-storage** (50 GB, mounted at `/persistent-storage`), not in the deployment
-image, so deploys stay small and the bundle/checkpoints/cache survive runs.
-
-```bash
-pip install cerebrium && cerebrium login
-
-# 1. Build the bundle locally (from backend/)
-cd backend
-python scripts/stage_w2_cloud_bundle.py --out /tmp/w2_bundle
-tar -C /tmp/w2_bundle -czf /tmp/w2_bundle.tgz .
-
-# 2. Upload it to the project's persistent storage (from cerebrium_w2/)
-cd ../cerebrium_w2
-cerebrium cp /tmp/w2_bundle.tgz w2_bundle.tgz
-
-# 3. Optional sanity check: teacher availability + cache coverage
-cerebrium run main.py::status
-
-# 4. Full comparison on an A10 (24 GB). First run extracts the bundle and
-#    downloads both checkpoints (sha256-verified) into persistent storage.
-cerebrium run main.py::run --teachers mt3,mr_mt3,yourmt3,musicfm
-```
-
-`main.py` writes the report to
-`/persistent-storage/w2/docs/audit/amt/w2_teacher_comparison.{json,md}` and
-prints the Markdown + a summary at the end of the run.
-
-If a single run hits the platform's runtime limit, shard by teacher and
-finish with a cache-only report (each run is resumable from the cache):
-
-```bash
-cerebrium run main.py::run --teachers mr_mt3
-cerebrium run main.py::run --teachers yourmt3
-cerebrium run main.py::run --teachers mt3,mr_mt3,yourmt3,musicfm --cached-only true
-# or bound a run to a track range:
-cerebrium run main.py::run --teachers mr_mt3 --offset 0 --limit 10
-```
-
-Download the results back into the repo checkout:
-
-```bash
-cerebrium download w2/docs/audit/amt/w2_teacher_comparison.md
-cerebrium download w2/docs/audit/amt/w2_teacher_comparison.json
-cerebrium download w2/backend/data/evaluation/teacher_outputs
-```
-
-`cerebrium.toml` uses `compute = "AMPERE_A10"` (24 GB VRAM), 8 vCPU, 32 GB
-RAM, Python 3.11, and installs `git`/`ffmpeg`/`libsndfile1` plus
-`cerebrium_w2/requirements.txt`. Cerebrium's pip parser rejects PEP 508
-direct references (`name @ git+https://...`), so `mt3-infer` is installed
-from GitHub in `[cerebrium.deployment] shell_commands` with `--no-deps`
-(the requirements file supplies its PyPI dependencies).
-
-### Modal (serverless)
+### Modal (current choice)
 
 The repo ships a Modal app in `backend/scripts/w2_modal.py` (A10G, 6 h
 timeout, bundle + checkpoints in a Modal Volume).

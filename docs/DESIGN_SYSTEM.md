@@ -22,7 +22,7 @@
 | SVG | `react-native-svg` |
 | Gradients | `expo-linear-gradient` → `WoodGradient` wrapper |
 | Blur | `expo-blur` → `BlurView` |
-| Audio | `expo-av` (`expo-audio` if SDK requires) |
+| Audio | `expo-audio` |
 | Tab rendering | AlphaTab via WebView harness (native) / DOM (web) |
 
 ---
@@ -460,7 +460,7 @@ interface AppState {
   setSessionStep:  (step: 1 | 2 | 3 | 4 | 5) => void
   setSessionSpeed: (speed: number) => void
   togglePlay:      () => void
-  /** Slow step: jump playhead to start of highlighted loop (pause; wire to expo-av seek later). */
+  /** Slow step: jump playhead to start of highlighted loop (pause; wire to expo-audio seek later). */
   seekLoopStart:   () => void
   endSession:      () => void
 
@@ -1967,7 +1967,7 @@ export default function LibraryScreen() {
               <LickCard
                 key={lick.id}
                 lick={lick}
-                onPlay={() => {/* wire expo-av */}}
+                onPlay={() => {/* wire expo-audio */}}
                 onDrill={() => router.push(`/session/study?lickId=${lick.id}`)}
               />
             ))}
@@ -3580,7 +3580,7 @@ export default function JamScreen() {
   const startJam = () => {
     setIsJamming(true)
     pulse.value = withRepeat(withTiming(1.12, { duration: 900 }), -1, true)
-    // Wire: expo-av playback for selectedTrack (commit 36)
+    // Wire: expo-audio playback for selectedTrack (commit 36)
     // Wire: usePitchStream → pitchClassHistogram → setScaleLabel (commit 36)
   }
 

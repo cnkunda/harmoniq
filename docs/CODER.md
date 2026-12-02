@@ -130,6 +130,7 @@ Review the implementation against these checks. Be honest.
 ### Code quality
 - [ ] Naming is clear and consistent with the rest of the codebase
 - [ ] New `TODO` / `FIXME` / `HACK` / `XXX` / `@deprecated` markers carry an `M-xx` ID registered in `techdebt/MARKERS.md` (`npm run check:markers`)
+- [ ] File-size budget respected (Commit 23): route screens `app/**/*.tsx` ≤ 600 lines, components `components/**` ≤ 400, hooks/domain modules `src/**` ≤ 300. Record any exception in the commit entry.
 - [ ] No confusing logic that needs a comment to understand
 - [ ] Error paths are explicit and loud
 - [ ] Logs are helpful (not spammy)

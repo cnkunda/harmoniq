@@ -7,7 +7,7 @@ import {
 export type JamPhraseNote = {
   tMs: number
   midi: number
-  /** Loop timeline ms from `expo-av` when the note onset was captured (for beat feel). */
+  /** Loop timeline ms from `expo-audio` when the note onset was captured (for beat feel). */
   backingPosMs?: number
   /** Commit 160: pitch offset in cents captured at the onset. */
   cents?: number | null

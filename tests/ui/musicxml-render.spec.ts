@@ -15,7 +15,9 @@ const SURFACE = '.harmoniq-alphatab-scroll svg.at-surface-svg'
 
 async function gotoCorpus(page: Page, name: string) {
   await page.goto(`/musicxml-render-test?file=${name}`, { waitUntil: 'domcontentloaded' })
-  await expect(page.locator(`[aria-label="corpus-title:${name}"]`)).toBeVisible()
+  // First navigation pays for the cold Metro bundle, so wait well past the
+  // global expect timeout before declaring the route unreachable.
+  await expect(page.locator(`[aria-label="corpus-title:${name}"]`)).toBeVisible({ timeout: 60_000 })
 }
 
 for (const name of CORPUS) {

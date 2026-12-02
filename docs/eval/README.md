@@ -204,11 +204,11 @@ so an interruption loses at most the in-flight track (not the whole batch).
 
 The MT3 baseline is scored from the uploaded output cache, so a PyTorch-only
 GPU box can produce the full report without installing JAX/T5X. To offload a
-run to Cerebrium / Modal / Lightning / vast.ai, use
+run to Modal / Lightning / vast.ai, use
 [`w2_cloud_runbook.md`](w2_cloud_runbook.md) and
 `backend/scripts/stage_w2_cloud_bundle.py` (stages the 50-track sample audio,
 ground truth, and the existing teacher cache into a self-contained bundle).
-The repo includes a ready Cerebrium project in `cerebrium_w2/`.
+The repo ships a ready Modal app in `backend/scripts/w2_modal.py`.
 
 
 ## W3 two-head student

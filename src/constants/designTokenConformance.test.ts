@@ -58,7 +58,6 @@ const PRUNED_DIRECTORIES = new Set([
   '.pytest_cache',
   'data',
   'docker',
-  'cerebrium_w2',
   'public',
   'assets',
   'techdebt',

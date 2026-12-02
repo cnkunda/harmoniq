@@ -475,7 +475,7 @@ modal run scripts/modal_chord_170.py::eval_model \
 | `scripts/chord_context.py` | long-context slicing, pitch targets, structured decoding |
 | `scripts/build_slakh_subset.py` | quality-balanced Slakh fine subset (hardlinks, no CQT recompute) |
 | `scripts/eval_chord_baseline.py` | Phase 0 harness (25-class baseline) |
-| `scripts/compare_teachers.py` | MT3-template vs BTC on IDMT |
+| `scripts/compare_chord_teachers.py` | MT3-template vs BTC on IDMT |
 | `scripts/modal_chord_170.py` | Modal app |
 | `configs/chord170_base.yaml`, `configs/chord170_gates.yaml` | training configs |
 | `docs/chord/CHORD_170_IMPLEMENTATION.md` | full program log |

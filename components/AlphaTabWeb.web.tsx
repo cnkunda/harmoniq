@@ -1414,7 +1414,7 @@ export const AlphaTabWeb = forwardRef<AlphaTabSurfaceRef, AlphaTabWebProps>(
         window.clearInterval(syncTimerRef.current)
         syncTimerRef.current = null
       }
-      // Stems use Web Audio / expo-av; hidden `<audio>` is not advanced during play. Cursor is driven by
+      // Stems use Web Audio / expo-audio; hidden `<audio>` is not advanced during play. Cursor is driven by
       // `syncPlaybackTimelineMs` from the stem poll (Study, SessionStemAndTab) — no interval vs host sync.
       return () => {
         if (syncTimerRef.current != null) {

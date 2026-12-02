@@ -182,7 +182,7 @@ Detail stays in README and backend README; at PRD level the system comprises:
 
 | Layer | Responsibility |
 |-------|----------------|
-| **Client** | Expo Router app; Zustand; local DB; AlphaTab harness; expo-av / Web Audio; `react-native-audio-api` + shared pitch hook on native; Jam and session UX. |
+| **Client** | Expo Router app; Zustand; local DB; AlphaTab harness; expo-audio / Web Audio; `react-native-audio-api` + shared pitch hook on native; Jam and session UX. |
 | **Backend (FastAPI)** | `/analyze` jobs; `/score`; `/jam-score`; `/export`; `/practice/plan`; optional coach endpoints; pipeline workers. |
 | **Analysis pipeline** | yt-dlp or upload normalize → Demucs **6-stem** → two-branch transcription: **Branch A** (full mix / harmonic bed → aggregate pitch → chord decoder) + **Branch B** (separate MT3 pass on guitar stem → guitar-program-only solo decoder) → CRNN TFLite fallback (full mix, chords only) → Basic Pitch fallback (guitar stem, solo only) → Chroma fallback → DP string/fret assignment → GP5/MusicXML (lead + rhythm) → coach enrichment → **LessonJSON** with `chord_source`, per-note positions/roles, and `transcription_source` tier indicators. |
 

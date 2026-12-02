@@ -9,6 +9,7 @@ commits (whisper + tabs) isolated.
 from __future__ import annotations
 
 import base64
+from dataclasses import dataclass
 import json
 import logging
 import os
@@ -267,24 +268,56 @@ def _fallback_lesson(
     )
 
 
-def build_lesson_json_from_librosa(
+@dataclass
+class _AudioStage:
+    """Output of the analyze stage: resolved metadata, librosa summary, and beat grid."""
+
+    song_title: str
+    artist: str
+    summary: LibrosaSummary
+    beat_grid: BeatGrid
+    beat_grid_list: list[float]
+    bar_timestamps: list[float]
+
+
+@dataclass
+class _TranscriptionStage:
+    """Output of the transcribe stage: chord/solo transcription and derived signals."""
+
+    chord_timeline: ChordTimeline | None = None
+    solo_notes: SoloNotes | None = None
+    transcription_source: str | None = None
+    mt3_event_stream: Mt3EventStream | None = None
+    instrument_confusion: float | None = None
+    dual_fusion_log: list[dict] | None = None
+    harmonized_solo: Any = None
+    per_bar_analysis: Any = None
+    stem_classification: StemClassification | None = None
+
+
+@dataclass
+class _SectionsStage:
+    """Output of the sections stage: section stubs plus aligned lyrics."""
+
+    sections: list[LessonSectionStub]
+    lyrics_aligned: Any
+
+
+def _analyze_stage(
     job_id: str,
     *,
     guitar_stem_path: Path,
-    vocals_stem_path: Path | None,
-    stems: dict[str, str],
-    wav_path: str,
-    source_url: str | None = None,
-    player_profile: PlayerProfile | None = None,
-    source_metadata: SourceMetadata | None = None,
-    stem_classification: StemClassification | None = None,
-    mix_wav_path: Path | None = None,
-    piano_stem_path: Path | None = None,
-    on_stage: Callable[[str, float, str], None] | None = None,
-    on_chords_ready: Callable[[PartialAnalysisResult], None] | None = None,
-    routing_hints: StemRoutingHints | None = None,
-    stem_abs_paths: dict[str, Path] | None = None,
-) -> LessonJSON:
+    mix_wav_path: Path | None,
+    piano_stem_path: Path | None,
+    stem_classification: StemClassification | None,
+    source_metadata: SourceMetadata | None,
+    source_url: str | None,
+) -> _AudioStage | None:
+    """Ingest + analyze: resolve the analysis path, librosa summary, and beat grid.
+
+    Returns ``None`` when librosa fails so the orchestrator can emit the
+    deterministic fallback lesson without running later stages.
+    """
     song_title, artist = resolve_lesson_titles(source_metadata, source_url=source_url)
 
     analysis_path = _resolve_librosa_audio_path(
@@ -303,16 +336,7 @@ def build_lesson_json_from_librosa(
             job_id,
             analysis_path,
         )
-        return _fallback_lesson(
-            job_id,
-            stems=stems,
-            wav_path=wav_path,
-            guitar_stem_path=guitar_stem_path,
-            player_profile=player_profile,
-            source_metadata=source_metadata,
-            source_url=source_url,
-            stem_classification=stem_classification,
-        )
+        return None
 
     # Generate full BeatGrid object for transcription inference
     try:
@@ -342,6 +366,34 @@ def build_lesson_json_from_librosa(
         bar_timestamps = [0.0]
     if bar_timestamps[0] > 0.05:
         bar_timestamps.insert(0, 0.0)
+
+    return _AudioStage(
+        song_title=song_title,
+        artist=artist,
+        summary=summary,
+        beat_grid=beat_grid,
+        beat_grid_list=beat_grid_list,
+        bar_timestamps=bar_timestamps,
+    )
+
+
+def _transcribe_stage(
+    job_id: str,
+    audio: _AudioStage,
+    *,
+    guitar_stem_path: Path,
+    mix_wav_path: Path | None,
+    wav_path: str,
+    stem_classification: StemClassification | None,
+    routing_hints: StemRoutingHints | None,
+    stem_abs_paths: dict[str, Path] | None,
+    on_stage: Callable[[str, float, str], None] | None,
+    on_chords_ready: Callable[[PartialAnalysisResult], None] | None,
+) -> _TranscriptionStage:
+    """Transcribe stage: stem routing, MT3→CRNN chord fallback, solo inference,
+    note positions/roles, Roman numerals, confusion flags, and solo harmony."""
+    summary = audio.summary
+    beat_grid = audio.beat_grid
 
     # Run transcription inference for chord timeline and solo notes
     chord_timeline: ChordTimeline | None = None
@@ -598,12 +650,43 @@ def build_lesson_json_from_librosa(
             record_fallback("solo_harmony")
             logger.exception("solo harmony analysis failed for job_id=%s; skipping", job_id)
 
+    return _TranscriptionStage(
+        chord_timeline=chord_timeline,
+        solo_notes=solo_notes,
+        transcription_source=transcription_source,
+        mt3_event_stream=mt3_event_stream,
+        instrument_confusion=instrument_confusion,
+        dual_fusion_log=dual_fusion_log,
+        harmonized_solo=harmonized_solo,
+        per_bar_analysis=per_bar_analysis,
+        stem_classification=stem_classification,
+    )
+
+
+def _build_sections_stage(
+    job_id: str,
+    audio: _AudioStage,
+    tx: _TranscriptionStage,
+    *,
+    vocals_stem_path: Path | None,
+    song_title: str,
+    artist: str,
+) -> _SectionsStage:
+    """Sections stage: Whisper lyrics, boundary refinement, repeat detection, and
+    per-section transcription attachment + MusicXML."""
+    summary = audio.summary
+    beat_grid = audio.beat_grid
+    beat_grid_list = audio.beat_grid_list
+    bar_timestamps = audio.bar_timestamps
+    chord_timeline = tx.chord_timeline
+    solo_notes = tx.solo_notes
+
     # Commit 117: Run Whisper before section construction so refinement has
     # all three signals (chords, vocals, energy).
     # Commit 156: the returned float is superseded by the composite computed
     # before tab gating below (vocals now enter as beat-coverage, not this
     # word-count/avg-logprob heuristic); only lyrics_aligned is used here.
-    lyrics_aligned, transcription_confidence = transcribe_vocals_to_lyrics_aligned(
+    lyrics_aligned, _ = transcribe_vocals_to_lyrics_aligned(
         vocals_stem_path, beat_grid=beat_grid_list, bar_timestamps=bar_timestamps
     )
 
@@ -735,25 +818,25 @@ def build_lesson_json_from_librosa(
         section_end = section.end_time_seconds
         if section_end is None:
             section_end = section_starts[i + 1] if i + 1 < len(section_starts) else None
-        
+
         # Filter transcription data for this section's time range
         section_chord_timeline = None
         section_solo_notes = None
         section_beat_grid = None
-        
+
         if chord_timeline:
             section_chord_timeline = _filter_chord_timeline_by_section(
                 chord_timeline, section_start, section_end
             )
-        
+
         if solo_notes:
             section_solo_notes = _filter_solo_notes_by_section(
                 solo_notes, section_start, section_end
             )
-        
+
         # Attach BeatGrid to section (use the full beat grid for now, could be filtered too)
         section_beat_grid = beat_grid
-        
+
         # Update section with transcription data
         section_dict = section.model_dump(exclude_none=True)
         # Only attach non-empty payloads so the client can fall back to the
@@ -764,7 +847,7 @@ def build_lesson_json_from_librosa(
             section_dict["solo_notes"] = section_solo_notes.model_dump()
         if section_beat_grid:
             section_dict["beat_grid"] = section_beat_grid.model_dump()
-        
+
         # Commit 108: Generate per-section MusicXML
         if (
             section_beat_grid
@@ -789,8 +872,42 @@ def build_lesson_json_from_librosa(
                     "Per-section MusicXML generation failed for section %d of job_id=%s",
                     i, job_id,
                 )
-        
+
         sections[i] = LessonSectionStub(**section_dict)
+
+    return _SectionsStage(sections=sections, lyrics_aligned=lyrics_aligned)
+
+
+def _assemble_stage(
+    job_id: str,
+    audio: _AudioStage,
+    tx: _TranscriptionStage,
+    sections: list[LessonSectionStub],
+    *,
+    stems: dict[str, str],
+    wav_path: str,
+    source_url: str | None,
+    routing_hints: StemRoutingHints | None,
+    lyrics_aligned: Any,
+    on_stage: Callable[[str, float, str], None] | None,
+) -> LessonJSON:
+    """Assemble stage: performance profiles, composite confidence, tab artifacts,
+    per-section confusion, MusicXML, LessonJSON construction, and persistence."""
+    summary = audio.summary
+    beat_grid = audio.beat_grid
+    beat_grid_list = audio.beat_grid_list
+    bar_timestamps = audio.bar_timestamps
+    song_title = audio.song_title
+    artist = audio.artist
+    chord_timeline = tx.chord_timeline
+    solo_notes = tx.solo_notes
+    transcription_source = tx.transcription_source
+    mt3_event_stream = tx.mt3_event_stream
+    instrument_confusion = tx.instrument_confusion
+    dual_fusion_log = tx.dual_fusion_log
+    harmonized_solo = tx.harmonized_solo
+    per_bar_analysis = tx.per_bar_analysis
+    stem_classification = tx.stem_classification
 
     # Adaptive guitar display: per-section playing texture + part role from the
     # transcription artifacts. Heuristic only; the UI treats these as hints.
@@ -852,7 +969,7 @@ def build_lesson_json_from_librosa(
                 label=sec.label,
                 confidence=section_conf,
                 start_time_seconds=sec.start_time_seconds,
-                **{k: v for k, v in sec.model_dump(exclude_none=True).items() 
+                **{k: v for k, v in sec.model_dump(exclude_none=True).items()
                    if k not in ("label", "confidence", "start_time_seconds")}
             )
             for sec in sections
@@ -1093,3 +1210,85 @@ def build_lesson_json_from_librosa(
         # Commit 108: Even without GP5, try prerendering from MusicXML
         lesson = enrich_lesson_with_prerender_hints(lesson, job_id=job_id, musicxml=musicxml_str)
     return lesson
+
+
+def build_lesson_json_from_librosa(
+    job_id: str,
+    *,
+    guitar_stem_path: Path,
+    vocals_stem_path: Path | None,
+    stems: dict[str, str],
+    wav_path: str,
+    source_url: str | None = None,
+    player_profile: PlayerProfile | None = None,
+    source_metadata: SourceMetadata | None = None,
+    stem_classification: StemClassification | None = None,
+    mix_wav_path: Path | None = None,
+    piano_stem_path: Path | None = None,
+    on_stage: Callable[[str, float, str], None] | None = None,
+    on_chords_ready: Callable[[PartialAnalysisResult], None] | None = None,
+    routing_hints: StemRoutingHints | None = None,
+    stem_abs_paths: dict[str, Path] | None = None,
+) -> LessonJSON:
+    """Analyze audio and build a LessonJSON in four named stages.
+
+    1. ``_analyze_stage`` — resolve inputs, librosa summary, beat grid.
+    2. ``_transcribe_stage`` — routing, chord/solo transcription, derived signals.
+    3. ``_build_sections_stage`` — lyrics, section boundaries, per-section data.
+    4. ``_assemble_stage`` — confidence, tab artifacts, MusicXML, LessonJSON.
+    """
+    audio = _analyze_stage(
+        job_id,
+        guitar_stem_path=guitar_stem_path,
+        mix_wav_path=mix_wav_path,
+        piano_stem_path=piano_stem_path,
+        stem_classification=stem_classification,
+        source_metadata=source_metadata,
+        source_url=source_url,
+    )
+    if audio is None:
+        return _fallback_lesson(
+            job_id,
+            stems=stems,
+            wav_path=wav_path,
+            guitar_stem_path=guitar_stem_path,
+            player_profile=player_profile,
+            source_metadata=source_metadata,
+            source_url=source_url,
+            stem_classification=stem_classification,
+        )
+
+    tx = _transcribe_stage(
+        job_id,
+        audio,
+        guitar_stem_path=guitar_stem_path,
+        mix_wav_path=mix_wav_path,
+        wav_path=wav_path,
+        stem_classification=stem_classification,
+        routing_hints=routing_hints,
+        stem_abs_paths=stem_abs_paths,
+        on_stage=on_stage,
+        on_chords_ready=on_chords_ready,
+    )
+
+    sections_result = _build_sections_stage(
+        job_id,
+        audio,
+        tx,
+        vocals_stem_path=vocals_stem_path,
+        song_title=audio.song_title,
+        artist=audio.artist,
+    )
+
+    return _assemble_stage(
+        job_id,
+        audio,
+        tx,
+        sections_result.sections,
+        stems=stems,
+        wav_path=wav_path,
+        source_url=source_url,
+        routing_hints=routing_hints,
+        lyrics_aligned=sections_result.lyrics_aligned,
+        on_stage=on_stage,
+    )

@@ -80,30 +80,33 @@ export default function TabLayout() {
           tabBarIcon: ({ color }) => <Settings color={color} size={TAB_BAR_ICON_SIZE} strokeWidth={2} />,
         }}
       />
-      {/* Hidden from tab bar; open via router.push('/(tabs)/design-preview') or /design-preview on web. */}
+      {/*
+        Hidden from the tab bar but still routable. Expo Router 58 changed
+        `href: null` to `hidden: true`, which redirects direct navigation to the
+        first tab; `tabBarButton: () => null` hides the button while keeping the
+        route linkable via router.push() and its URL.
+      */}
       <Tabs.Screen
         name="design-preview"
         options={{
           title: 'Design',
-          href: null,
+          tabBarButton: () => null,
           tabBarIcon: ({ color }) => <Palette color={color} size={TAB_BAR_ICON_SIZE} strokeWidth={2} />,
         }}
       />
-      {/* Hidden from tab bar; open via router.push('/(tabs)/analyze-debug') or /analyze-debug on web. */}
       <Tabs.Screen
         name="analyze-debug"
         options={{
           title: 'Analyze',
-          href: null,
+          tabBarButton: () => null,
           tabBarIcon: ({ color }) => <FlaskConical color={color} size={TAB_BAR_ICON_SIZE} strokeWidth={2} />,
         }}
       />
-      {/* Hidden from tab bar; open via router.push('/(tabs)/musicxml-render-test') or /musicxml-render-test on web. */}
       <Tabs.Screen
         name="musicxml-render-test"
         options={{
           title: 'MusicXML Test',
-          href: null,
+          tabBarButton: () => null,
           tabBarIcon: ({ color }) => <Music color={color} size={TAB_BAR_ICON_SIZE} strokeWidth={2} />,
         }}
       />

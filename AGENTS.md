@@ -97,7 +97,7 @@ Two MCPs drive automated UI/UX gap detection and self-healing:
 
 - **Playwright MCP** — browser automation (navigation, screenshot capture)
 - **vision-tool MCP** — image analysis via 23 vision backends (Gemini, Azure, Groq, etc.)
-- **Local fallback** — when cloud backends hit quota/key errors, the proxy analyzes via a local Ollama `moondream` model in WSL (setup: [`.opencode/instructions/UX_IMPROVE_LOOP.md`](.opencode/instructions/UX_IMPROVE_LOOP.md) → "Vision backend: local Ollama fallback")
+- **Local fallback** — when cloud backends hit quota/key errors, the proxy analyzes via a local Ollama `moondream` model in WSL (setup: [`.opencode/skills/ux-improve-loop/REFERENCE.md`](.opencode/skills/ux-improve-loop/REFERENCE.md) → "Vision backend: local Ollama fallback")
 
 **Run from Git Bash** — frontend toolchain (npm, Node, Playwright) lives there.
 Python/vision-tool runs in WSL — the scripts auto-detect Windows and call `wsl.exe python3` transparently.
@@ -116,8 +116,8 @@ For commits: `npm run ux:guard` before `git commit` (fast — checks only the ro
 A pre-commit hook realizes this automatically while `.githooks` is active
 (`git config core.hooksPath .githooks`, already enabled on this clone; hook skips when no Expo server is running).
 
-This loop is also available as an agent skill: `.claude/skills/ux-improve-loop/SKILL.md`
-(open Agent Skills format — discovered by opencode and Claude Code alike).
+This loop is also available as an opencode skill: `.opencode/skills/ux-improve-loop/SKILL.md`
+(opencode skill format — loaded automatically by the opencode agent).
 
 1. **Start Expo web** in one terminal: `npm run web` (or `CI=1 npx expo start --web --port 8081`)
 2. **Run loop** in another terminal: `npm run ux:improve` — seeds app state (no backend needed), captures all routes, runs deterministic DOM checks + moondream vision analysis, writes `docs/audit/ui-feedback-report.json` (schema v2)
@@ -125,7 +125,7 @@ This loop is also available as an agent skill: `.claude/skills/ux-improve-loop/S
 4. For each error/warning gap, agent inspects the route's source file and applies the suggested fix with existing design tokens. False positives / accepted design decisions are waived ONCE: `node scripts/audit/ux-improve-loop.mjs --waive "<route>::<slug>" --reason "..."` (persisted in `docs/audit/ux-waivers.json`)
 5. Run `npm run ux:verify` — fresh capture + full re-analysis (the old no-recapture verify could never confirm a code fix)
 6. Loop up to 5 iterations until `isComplete: true`
-7. Optionally build a UX Triage page in the Paper "Harmoniq Design System" file for visual review (see `.opencode/instructions/UX_IMPROVE_LOOP.md`)
+7. Optionally build a UX Triage page in the Paper "Harmoniq Design System" file for visual review (see `.opencode/skills/ux-improve-loop/REFERENCE.md`)
 
 ### One-shot (no pre-started server)
 
@@ -133,7 +133,7 @@ This loop is also available as an agent skill: `.claude/skills/ux-improve-loop/S
 
 ### Agent instructions
 
-Detailed step-by-step workflow in `.opencode/instructions/UX_IMPROVE_LOOP.md`.
+Detailed step-by-step workflow in `.opencode/skills/ux-improve-loop/REFERENCE.md` (skill entry point: `.opencode/skills/ux-improve-loop/SKILL.md`).
 
 **CI** (`.github/workflows/ci.yml`) is the single required PR workflow, triggered on push to `main`/`master` and on all PRs. A separate scheduled workflow (`.github/workflows/nightly.yml`) runs the full backend suite nightly; the trigger matrix, PR target, and slowest tests are documented in [`docs/CI.md`](docs/CI.md).
 
@@ -203,6 +203,9 @@ export const useAppStore = create<AppState>((set) => ({
 // Subscription — always use selectors to avoid wasted re-renders
 const volume = useAppStore((s) => s.volume)
 ```
+
+**File-size budget**
+- Soft review budgets (Commit 23): route screens `app/**/*.tsx` ≤ 600 lines, components `components/**` ≤ 400, hooks/domain modules `src/**` ≤ 300. Document exceptions in the commit entry.
 
 **Comments**
 - `/** JSDoc */` for all exported APIs, types, and public functions.
@@ -375,7 +378,7 @@ describe('getChordFunction', () => {
 - All test files run in CI (`vitest run`).
 - Component tests (`*.test.tsx`) render via `@testing-library/react-native`
   under the `vitest-native` plugin. Flow/Expo native modules (`expo-haptics`,
-  `expo-av`, …) cannot load in Vitest — mock them with `vi.mock` factories
+  `expo-audio`, …) cannot load in Vitest — mock them with `vi.mock` factories
   (see `components/Button.test.tsx`); platform-paired modules must be imported
   by their explicit `.native`/`.web` path (Metro platform order would flip a
   bare import to `.native.ts`).
@@ -596,6 +599,7 @@ Both datasets derive chord labels from MIDI note data rather than explicit chord
 ## Appendix: Common traps
 
 - **Expo Router default exports**: Screen files under `app/` must use `export default`. Everything else uses named exports.
+- **Hidden tab routes**: Expo Router 58 changed `href: null` to `hidden: true`, which redirects direct navigation to the first tab. To hide a tab while keeping the route linkable (design-preview, analyze-debug, musicxml-render-test), use `tabBarButton: () => null` instead.
 - **Env var prefixes**: Frontend uses `EXPO_PUBLIC_HARMONIQ_SKIP_*`, backend uses `HARMONIQ_SKIP_*`. Mixing them up = silent no-op.
 - **Ghost recording paths**: Native stores recordings on disk; web stores inline base64. Test assertions must account for both.
 - **MT3 / JAX**: MT3 requires JAX for GPU inference. The CRNN TFLite fallback activates automatically when JAX/TPU is unavailable. basic-pitch / TensorFlow is no longer a primary pipeline dependency (was the solo inference engine before MT3).

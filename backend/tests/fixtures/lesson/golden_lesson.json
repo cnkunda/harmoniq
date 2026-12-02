@@ -1,0 +1,620 @@
+{
+  "alphatab_prerender_hints": null,
+  "analysis_audio_role": "guitar_stem",
+  "artist": "Test Artist",
+  "audio_quality": null,
+  "bar_timestamps": [
+    0.0,
+    2.0,
+    4.0,
+    6.0
+  ],
+  "beat_grid": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0,
+    6.5,
+    7.0,
+    7.5
+  ],
+  "beat_grid_structured": {
+    "beats": [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      4.5,
+      5.0,
+      5.5,
+      6.0,
+      6.5,
+      7.0,
+      7.5
+    ],
+    "bpm": 120.0,
+    "downbeats": [
+      0.0,
+      2.0,
+      4.0,
+      6.0
+    ],
+    "pulse_bpm": 120.0,
+    "tempo_changes": [],
+    "tick_value": 0.25,
+    "time_signature": {
+      "denominator": 4,
+      "numerator": 4
+    }
+  },
+  "chord_timeline": {
+    "events": [
+      {
+        "bass": null,
+        "chord": "C:maj",
+        "confidence": 0.95,
+        "correction_applied": false,
+        "correction_delta": null,
+        "inversion": null,
+        "llm_corrected_chord": null,
+        "roman_numeral": "I",
+        "timestamp": 0.0,
+        "voicing_position": null,
+        "voicing_shape": null
+      },
+      {
+        "bass": null,
+        "chord": "G:maj",
+        "confidence": 0.9,
+        "correction_applied": false,
+        "correction_delta": null,
+        "inversion": null,
+        "llm_corrected_chord": null,
+        "roman_numeral": "V",
+        "timestamp": 2.0,
+        "voicing_position": null,
+        "voicing_shape": null
+      },
+      {
+        "bass": null,
+        "chord": "A:min",
+        "confidence": 0.88,
+        "correction_applied": false,
+        "correction_delta": null,
+        "inversion": null,
+        "llm_corrected_chord": null,
+        "roman_numeral": "vi",
+        "timestamp": 4.0,
+        "voicing_position": null,
+        "voicing_shape": null
+      },
+      {
+        "bass": null,
+        "chord": "F:maj",
+        "confidence": 0.92,
+        "correction_applied": false,
+        "correction_delta": null,
+        "inversion": null,
+        "llm_corrected_chord": null,
+        "roman_numeral": "IV",
+        "timestamp": 6.0,
+        "voicing_position": null,
+        "voicing_shape": null
+      }
+    ],
+    "metadata": null
+  },
+  "confidence_band": "high",
+  "guitar_stem_usable": true,
+  "harmonized_solo": {
+    "chord_tone_pct": 1.0,
+    "chromatic_pct": 0.0,
+    "note_count": 4,
+    "notes": [
+      {
+        "chord": "C:maj",
+        "chord_analysis": {
+          "chord_tone_type": "chord_tone",
+          "scale_degree": 1,
+          "scale_degree_name": "R",
+          "semitone_distance": 0
+        },
+        "duration": 0.5,
+        "pitch": 60,
+        "start_time": 0.0,
+        "velocity": 100
+      },
+      {
+        "chord": "G:maj",
+        "chord_analysis": {
+          "chord_tone_type": "chord_tone",
+          "scale_degree": 1,
+          "scale_degree_name": "R",
+          "semitone_distance": 0
+        },
+        "duration": 0.5,
+        "pitch": 67,
+        "start_time": 2.0,
+        "velocity": 95
+      },
+      {
+        "chord": "A:min",
+        "chord_analysis": {
+          "chord_tone_type": "chord_tone",
+          "scale_degree": 1,
+          "scale_degree_name": "R",
+          "semitone_distance": 0
+        },
+        "duration": 0.5,
+        "pitch": 57,
+        "start_time": 4.0,
+        "velocity": 90
+      },
+      {
+        "chord": "F:maj",
+        "chord_analysis": {
+          "chord_tone_type": "chord_tone",
+          "scale_degree": 1,
+          "scale_degree_name": "R",
+          "semitone_distance": 0
+        },
+        "duration": 0.5,
+        "pitch": 53,
+        "start_time": 6.0,
+        "velocity": 88
+      }
+    ],
+    "tension_note_pct": 0.0
+  },
+  "instrument_confusion": null,
+  "instrument_confusion_per_section": [
+    {
+      "beat_count": 2,
+      "disagreement_count": 0,
+      "end_time": 4.0,
+      "instrument_confusion": 0.0,
+      "is_high_confusion": false,
+      "label": "Verse",
+      "section_index": 0,
+      "start_time": 0.0
+    },
+    {
+      "beat_count": 2,
+      "disagreement_count": 0,
+      "end_time": 8.0,
+      "instrument_confusion": 0.0,
+      "is_high_confusion": false,
+      "label": "Chorus",
+      "section_index": 1,
+      "start_time": 4.0
+    }
+  ],
+  "job_id": "parity_job",
+  "key": "C major",
+  "key_confidence": 0.9,
+  "low_snr_warning": false,
+  "lyrics_aligned": [],
+  "musicxml": "<score-partwise version=\"4.0\"/>",
+  "per_bar_analysis": [
+    {
+      "bar_index": 0,
+      "chord": "C:maj",
+      "end_time": 2.0,
+      "notes": [
+        0
+      ],
+      "primary_position": "position 4 (CAGED: C-form)",
+      "start_time": 0.0,
+      "suggested_scales": [
+        "C major pentatonic",
+        "C lydian"
+      ]
+    },
+    {
+      "bar_index": 1,
+      "chord": "G:maj",
+      "end_time": 4.0,
+      "notes": [
+        1
+      ],
+      "primary_position": "position 11 (CAGED: C-form)",
+      "start_time": 2.0,
+      "suggested_scales": [
+        "C major pentatonic",
+        "G lydian"
+      ]
+    },
+    {
+      "bar_index": 2,
+      "chord": "A:min",
+      "end_time": 6.0,
+      "notes": [
+        2
+      ],
+      "primary_position": "position 1 (CAGED: C-form)",
+      "start_time": 4.0,
+      "suggested_scales": [
+        "C major pentatonic",
+        "A dorian"
+      ]
+    }
+  ],
+  "performance_profile": {
+    "confidence": 1.0,
+    "evidence": {
+      "weighted_share": 1.0
+    },
+    "part_role": "chord_melody",
+    "playing_style": "fingerpicked_arpeggiated",
+    "source": "heuristic",
+    "technique_tags": [
+      "fingerpicking"
+    ]
+  },
+  "sections": [
+    {
+      "beat_grid": {
+        "beats": [
+          0.0,
+          0.5,
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.0,
+          5.5,
+          6.0,
+          6.5,
+          7.0,
+          7.5
+        ],
+        "bpm": 120.0,
+        "downbeats": [
+          0.0,
+          2.0,
+          4.0,
+          6.0
+        ],
+        "pulse_bpm": 120.0,
+        "tempo_changes": [],
+        "tick_value": 0.25,
+        "time_signature": {
+          "denominator": 4,
+          "numerator": 4
+        }
+      },
+      "chord_confidence": 0.9333333333333332,
+      "chord_timeline": {
+        "events": [
+          {
+            "bass": null,
+            "chord": "C:maj",
+            "confidence": 0.95,
+            "correction_applied": false,
+            "correction_delta": null,
+            "inversion": null,
+            "llm_corrected_chord": null,
+            "roman_numeral": "I",
+            "timestamp": 0.0,
+            "voicing_position": null,
+            "voicing_shape": null
+          },
+          {
+            "bass": null,
+            "chord": "G:maj",
+            "confidence": 0.9,
+            "correction_applied": false,
+            "correction_delta": null,
+            "inversion": null,
+            "llm_corrected_chord": null,
+            "roman_numeral": "V",
+            "timestamp": 2.0,
+            "voicing_position": null,
+            "voicing_shape": null
+          }
+        ],
+        "metadata": null
+      },
+      "confidence": 0.9333333333333332,
+      "end_time_seconds": 4.0,
+      "instrument_confusion": 0.0,
+      "is_repeated": null,
+      "label": "Verse",
+      "label_confidence": 0.9,
+      "leakage_risk": 0.0,
+      "musicxml": "<score-partwise version=\"4.0\"/>",
+      "performance_profile": {
+        "confidence": 0.362,
+        "evidence": {
+          "attack_count": 2.0,
+          "centroid_mean": 0.0,
+          "chord_tone_ratio": 1.0,
+          "duration_s": 4.0,
+          "ioi_regularity": 0.0,
+          "mean_attack_pitch_span": 0.0,
+          "mean_polyphony": 1.0,
+          "note_count": 2.0,
+          "notes_per_sec": 0.5,
+          "onset_density": 0.0,
+          "pitch_range": 7.0,
+          "rms_mean": 0.0,
+          "simultaneous_attack_ratio": 0.0,
+          "technique_ratio": 0.0,
+          "unique_pitch_ratio": 1.0
+        },
+        "part_role": "chord_melody",
+        "playing_style": "fingerpicked_arpeggiated",
+        "source": "heuristic",
+        "technique_tags": [
+          "fingerpicking"
+        ]
+      },
+      "repeat_count": null,
+      "repeat_group_id": null,
+      "repeat_index": null,
+      "solo_notes": {
+        "notes": [
+          {
+            "confidence": 1.0,
+            "duration": 0.5,
+            "fret": 1,
+            "is_tied": false,
+            "part_role": "lead",
+            "pitch": 60,
+            "start_time": 0.0,
+            "string": 2,
+            "technique": [],
+            "velocity": 100
+          },
+          {
+            "confidence": 1.0,
+            "duration": 0.5,
+            "fret": 3,
+            "is_tied": false,
+            "part_role": "lead",
+            "pitch": 67,
+            "start_time": 2.0,
+            "string": 1,
+            "technique": [],
+            "velocity": 95
+          }
+        ]
+      },
+      "start_time_seconds": 0.0,
+      "tab_full_gp5_base64": "R1A1",
+      "tab_rhythm_gp5_base64": "UklUaG0=",
+      "tab_skeleton_gp5_base64": "U0tFTA==",
+      "technique_tags": [
+        "fingerpicking"
+      ],
+      "transcription_metadata": null
+    },
+    {
+      "beat_grid": {
+        "beats": [
+          0.0,
+          0.5,
+          1.0,
+          1.5,
+          2.0,
+          2.5,
+          3.0,
+          3.5,
+          4.0,
+          4.5,
+          5.0,
+          5.5,
+          6.0,
+          6.5,
+          7.0,
+          7.5
+        ],
+        "bpm": 120.0,
+        "downbeats": [
+          0.0,
+          2.0,
+          4.0,
+          6.0
+        ],
+        "pulse_bpm": 120.0,
+        "tempo_changes": [],
+        "tick_value": 0.25,
+        "time_signature": {
+          "denominator": 4,
+          "numerator": 4
+        }
+      },
+      "chord_confidence": 0.8933333333333334,
+      "chord_timeline": {
+        "events": [
+          {
+            "bass": null,
+            "chord": "A:min",
+            "confidence": 0.88,
+            "correction_applied": false,
+            "correction_delta": null,
+            "inversion": null,
+            "llm_corrected_chord": null,
+            "roman_numeral": "vi",
+            "timestamp": 4.0,
+            "voicing_position": null,
+            "voicing_shape": null
+          },
+          {
+            "bass": null,
+            "chord": "F:maj",
+            "confidence": 0.92,
+            "correction_applied": false,
+            "correction_delta": null,
+            "inversion": null,
+            "llm_corrected_chord": null,
+            "roman_numeral": "IV",
+            "timestamp": 6.0,
+            "voicing_position": null,
+            "voicing_shape": null
+          }
+        ],
+        "metadata": null
+      },
+      "confidence": 0.8933333333333334,
+      "end_time_seconds": 8.0,
+      "instrument_confusion": 0.0,
+      "is_repeated": null,
+      "label": "Chorus",
+      "label_confidence": 0.9,
+      "leakage_risk": 0.0,
+      "musicxml": "<score-partwise version=\"4.0\"/>",
+      "performance_profile": {
+        "confidence": 0.373,
+        "evidence": {
+          "attack_count": 2.0,
+          "centroid_mean": 0.0,
+          "chord_tone_ratio": 1.0,
+          "duration_s": 4.0,
+          "ioi_regularity": 0.0,
+          "mean_attack_pitch_span": 0.0,
+          "mean_polyphony": 1.0,
+          "note_count": 2.0,
+          "notes_per_sec": 0.5,
+          "onset_density": 0.0,
+          "pitch_range": 4.0,
+          "rms_mean": 0.0,
+          "simultaneous_attack_ratio": 0.0,
+          "technique_ratio": 0.0,
+          "unique_pitch_ratio": 1.0
+        },
+        "part_role": "chord_melody",
+        "playing_style": "fingerpicked_arpeggiated",
+        "source": "heuristic",
+        "technique_tags": [
+          "fingerpicking"
+        ]
+      },
+      "repeat_count": null,
+      "repeat_group_id": null,
+      "repeat_index": null,
+      "solo_notes": {
+        "notes": [
+          {
+            "confidence": 1.0,
+            "duration": 0.5,
+            "fret": 2,
+            "is_tied": false,
+            "part_role": "lead",
+            "pitch": 57,
+            "start_time": 4.0,
+            "string": 3,
+            "technique": [],
+            "velocity": 90
+          },
+          {
+            "confidence": 1.0,
+            "duration": 0.5,
+            "fret": 3,
+            "is_tied": false,
+            "part_role": "lead",
+            "pitch": 53,
+            "start_time": 6.0,
+            "string": 4,
+            "technique": [],
+            "velocity": 88
+          }
+        ]
+      },
+      "start_time_seconds": 4.0,
+      "tab_full_gp5_base64": "R1A1",
+      "tab_rhythm_gp5_base64": "UklUaG0=",
+      "tab_skeleton_gp5_base64": "U0tFTA==",
+      "technique_tags": [
+        "fingerpicking"
+      ],
+      "transcription_metadata": null
+    }
+  ],
+  "solo_notes": {
+    "notes": [
+      {
+        "confidence": 1.0,
+        "duration": 0.5,
+        "fret": 1,
+        "is_tied": false,
+        "part_role": "lead",
+        "pitch": 60,
+        "start_time": 0.0,
+        "string": 2,
+        "technique": [],
+        "velocity": 100
+      },
+      {
+        "confidence": 1.0,
+        "duration": 0.5,
+        "fret": 3,
+        "is_tied": false,
+        "part_role": "lead",
+        "pitch": 67,
+        "start_time": 2.0,
+        "string": 1,
+        "technique": [],
+        "velocity": 95
+      },
+      {
+        "confidence": 1.0,
+        "duration": 0.5,
+        "fret": 2,
+        "is_tied": false,
+        "part_role": "lead",
+        "pitch": 57,
+        "start_time": 4.0,
+        "string": 3,
+        "technique": [],
+        "velocity": 90
+      },
+      {
+        "confidence": 1.0,
+        "duration": 0.5,
+        "fret": 3,
+        "is_tied": false,
+        "part_role": "lead",
+        "pitch": 53,
+        "start_time": 6.0,
+        "string": 4,
+        "technique": [],
+        "velocity": 88
+      }
+    ]
+  },
+  "song_title": "Test Song",
+  "source_url": null,
+  "stem_confidence": null,
+  "stem_isolation_warning": null,
+  "stem_quality_flags": [],
+  "stem_routing": null,
+  "stems": {
+    "guitar": "jobs/parity_job/stems/guitar.wav"
+  },
+  "style_label": "test_style",
+  "tabs_unavailable_reason": null,
+  "tempo": 120.0,
+  "tempo_confidence": 0.9,
+  "transcription_confidence": 0.9114285714285714,
+  "transcription_source": "mt3",
+  "wav_path": "jobs/parity_job/song.wav"
+}

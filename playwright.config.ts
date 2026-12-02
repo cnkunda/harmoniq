@@ -20,7 +20,13 @@ export default defineConfig({
   ],
   outputDir: "artifacts/playwright/results",
   snapshotPathTemplate: "{testDir}/__snapshots__/{testFilePath}/{arg}{ext}",
+  // The web target boots a cold Metro bundle and several specs navigate the
+  // full Expo app; 30s (the Playwright default) is too tight when two workers
+  // share the dev server. 90s keeps failure detection prompt without timing
+  // out healthy-but-slow renders.
+  timeout: 90_000,
   expect: {
+    timeout: 20_000,
     toHaveScreenshot: {
       maxDiffPixelRatio: 0.02,
       threshold: 0.2,

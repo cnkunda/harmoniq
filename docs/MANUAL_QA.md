@@ -93,7 +93,7 @@ The following gated issues were identified during Phase 1 and resolved or waived
 | Job data cleanup | `backend/scripts/cleanup_data.py` | Prunes `.tmp_test_data_*` and old `data/jobs/` dirs. Configurable retention. Dry-run mode. Runs on FastAPI startup. |
 | ML inference diagnostics | `backend/app/solo_inference.py`, `chord_inference.py` | Replaced `print()` with `logging`. Fallback model chain for solo inference. Model backend detection logging. |
 | Contextual orient annotations | `backend/app/lyria_clip.py` | Uses `generate_orient_annotation` from `app.coach` for style/technique-aware hints. |
-| Global Audio Manager | `src/audio/GlobalAudioManager.ts` | Singleton manages all `expo-av` + mic instances. Hot swap between sessions. No ghost tracks. |
+| Global Audio Manager | `src/audio/GlobalAudioManager.ts` | Singleton manages all `expo-audio` + mic instances. Hot swap between sessions. No ghost tracks. |
 | Predictive UI rendering | hook + SmartScroll + AlphaTab cursor | 50ms look-ahead buffer for cursor highlight and scroll position. |
 | AI Coach variation agents | `src/coach/variation.ts` | 7 focus areas (Timing, Vibrato, Dynamics, Phrasing, Bending, Rhythm, Expression) rotate across sessions. |
 | Harmonic similarity discovery | agents + discovery router | Song suggestions based on mastered content. One-tap deep-link to analyze. |
@@ -208,7 +208,7 @@ User-facing beat grid editor (expand panel in metronome card) with async recompu
 | UX/copy or `mapErrorToUi` touched | Error states matrix (spot-check affected rows) |
 | AlphaTab harness, Listen/Play sync, Jam backing, metronome | Feel Real (waived items, telemetry, STOP rules) |
 | Slow UI or loop metadata logic changed | Slow & loop residual risks + optional cross-step smoke |
-| `expo-av` / bundled assets / Jam backing changed | Design tab backing-track smoke + [expo-av & Design dev playback](#expo-av--design-dev-playback) |
+| `expo-audio` / bundled assets / Jam backing changed | Design tab backing-track smoke + [expo-audio & Design dev playback](#expo-audio--design-dev-playback) |
 
 Phase 1 gated items (BUG-01, BUG-02, GAP-01/02, QA-01) — see [Phase 1 Gated Items](#phase-1-gated-items--resolution-verification) above for resolution verification steps. Phase 1.1 gated items (commits 98-100) — see [Phase 1.1 Gated Items](#phase-11-gated-items--chord-model--transcription-commits-98-100) above. Phase 2 gated items (commit 109) — see [Phase 2 Gated Items](#phase-2-gated-items--beat-grid-editor-commit-109) above. See [PRIORITIES.md](../PRIORITIES.md) for Phase 2 roadmap.
 
@@ -346,9 +346,9 @@ Scope: `app/session/slow.tsx`, `SessionStemAndTab`, `ListenStemPanel`; data: `Le
 
 ---
 
-## expo-av & Design dev playback
+## expo-audio & Design dev playback
 
-The former **`PLAYBACK_MATRIX`** home-tab rate/loop smoke (`am-blues-70bpm.mp3` slider on **Home**) is **removed** — `app/(tabs)/index.tsx` is the practice-path UI only. **`expo-av`** playback is exercised in session flows (**Listen**, **Jam**, onboarding placement, etc.) and on the **Design** tab dev sections below.
+The former **`PLAYBACK_MATRIX`** home-tab rate/loop smoke (`am-blues-70bpm.mp3` slider on **Home**) is **removed** — `app/(tabs)/index.tsx` is the practice-path UI only. **`expo-audio`** playback is exercised in session flows (**Listen**, **Jam**, onboarding placement, etc.) and on the **Design** tab dev sections below.
 
 ### Design tab (`app/(tabs)/design-preview.tsx`)
 
@@ -387,7 +387,7 @@ Quick paths that do not duplicate full PASS grids:
 3. **Review / score:** After a Play pass, open **Review** — diagnostics/reliability UI; force score failure → **Do it again** recovers ([Error states](#score-endpoint-failure)).
 4. **Telemetry (native):** On iOS/Android, confirm **bridge RTT** and **driftMs** over one reference song vs [Thresholds](#thresholds).
 5. **Onboarding:** If changing pitch/score aggregation, verify placement path shows confidence when applicable.
-6. **Design `expo-av`:** If touching `BACKING_TRACKS` or `expo-av`, run the **Smoke-test all … backing tracks** control on the Design tab and confirm `OK — played N tracks` (see [expo-av & Design dev playback](#expo-av--design-dev-playback)).
+6. **Design `expo-audio`:** If touching `BACKING_TRACKS` or `expo-audio`, run the **Smoke-test all … backing tracks** control on the Design tab and confirm `OK — played N tracks` (see [expo-audio & Design dev playback](#expo-audio--design-dev-playback)).
 7. **Global Audio Manager cleanup:** Complete a session on Song A → exit to Home → start session on Song B → confirm no ghost tracks, no audio stutter.
 8. **Coach variation:** Complete Play → Review on the same song twice; compare coach focus area — should differ (Timing, Vibrato, Dynamics, etc.).
 9. **Musical Tolerance toggle:** In Play step, switch between Expressive and Technique modes; confirm scoring feedback changes to match.

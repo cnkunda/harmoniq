@@ -36,7 +36,7 @@ predictions) and **chroma template matching** as the last resort.
 (instrument-specific). Each branch reports per-note and per-chord confidence,
 enabling honest uncertainty display rather than silent failure.
 
-**Status:** Working pipeline, CPU-only. **Commit 1 — Harmoniq AMT Research Program** is complete (W0–W6; W5 chord-confidence ECE 0.7281 on 526 tracks, calibrated gate not release-ready). **Commit 2 — Part 3 blog post** remains deferred. See [`PRIORITIES.md`](PRIORITIES.md) for the roadmap, [`docs/EVALUATION.md`](docs/EVALUATION.md) for measured results, and [`docs/KNOWN_FAILURES.md`](docs/KNOWN_FAILURES.md) for limitations.
+**Status:** Feature-complete demo (iOS, Android, Web) with a measured AMT research baseline. The product surface through the technical-debt paydown is implemented; the production transcription pipeline is MT3-primary with confidence-gated CRNN + chroma fallbacks. **Current focus: improving the CRNN chord model** — training, evaluation, and on-device distillation run on [Modal](https://modal.com) cloud GPUs (`backend/scripts/*_modal.py`) so the CRNN can replace the MT3 fallback path and power real-time Live Mic Mode. **Commit 1 — Harmoniq AMT Research Program** is complete (W0–W6; W5 chord-confidence ECE 0.7281 on 526 tracks, calibrated gate not release-ready). **Commit 26 — Part 3 blog post** remains deferred. See [`PRIORITIES.md`](PRIORITIES.md) for the roadmap, [`docs/EVALUATION.md`](docs/EVALUATION.md) for measured results, and [`docs/KNOWN_FAILURES.md`](docs/KNOWN_FAILURES.md) for limitations.
 
 **Quick start:**
 
@@ -56,6 +56,8 @@ curl http://localhost:8000/analyze/{job_id}
 # Frontend (separate terminal)
 npm install && npx expo start --web
 ```
+
+_Last verified: 2026-12-02 — `npm run lint` (0 errors) and `npm run test` on the current tree; the backend suite was last verified in Commit 22 (2026-12-01). The pipeline requires Python 3.11+ and ffmpeg._
 
 **Docker Compose (API + Celery worker + Postgres + Redis):**
 
@@ -119,13 +121,13 @@ The target player: intermediate guitarist drawn to John Mayer, Tommy Emmanuel, a
 
 ### Engineering roadmap
 
-Implementation order, phase groupings, and acceptance criteria live in **`PRIORITIES.md`**. The active roadmap is research-first: **Commit 1 — Harmoniq AMT Research Program** and **Commit 2 — Part 3 blog post**. Completed phases and superseded specs live in [`priorities-archive.md`](priorities-archive.md); new specs follow [`docs/COMMIT_TEMPLATE.md`](docs/COMMIT_TEMPLATE.md).
+Implementation order, phase groupings, and acceptance criteria live in **`PRIORITIES.md`**. All planned product and technical-debt commits are complete; the active work is **CRNN chord-model improvement** (training and evaluation on Modal), followed by shipping the improved model as the on-device/Mic-Mode path. **Commit 26 — Part 3 blog post** stays deferred. Completed phases and superseded specs live in [`priorities-archive.md`](priorities-archive.md); new specs follow [`docs/COMMIT_TEMPLATE.md`](docs/COMMIT_TEMPLATE.md).
 
 **Cold start / release:** [docs/E2E_DEMO.md](docs/E2E_DEMO.md) walks a new machine from backend + app env through a full session and includes a v1 go/no-go checklist.
 
 ### Frontend
 - **Framework:**
-  - React Native (Expo SDK 54, managed workflow) for iOS + Android
+  - React Native (Expo SDK 58, React Native 0.88) for iOS + Android; a development/release build is required for native modules (mic, pitch detector), not Expo Go
   - **React Native Web (Expo Web)** for browser support (v1)
 - **State management:** Zustand (shared across platforms)
 - **Navigation:** Expo Router (file-based routing, works on web and native)
@@ -138,7 +140,7 @@ Implementation order, phase groupings, and acceptance criteria live in **`PRIORI
 - **Animations:** `react-native-reanimated` v4 in place of `framer-motion` (web-only). Reanimated works across iOS, Android, and Expo Web.
 - **Interaction feedback:** `expo-haptics` for impact / selection haptics on every `AnimatedPressable`. Calls are silent no-ops on web and simulator — no platform guards needed. `react-native-gesture-handler` required as a peer dependency of Reanimated and Expo Router.
 - **Toast / notifications:** `react-native-toast-message` with a wood-themed config (`ToastConfig.tsx`). Use `toast.success()` / `toast.error()` helpers throughout.
-- **Audio playback:** `expo-av` for stem playback, loop, and rate control (`shouldCorrectPitch: true`). **Web:** Web Audio API via Expo Web. Support: rate 50–100%, pitch correction (degrade gracefully on web), looping, per-stem mute via parallel `Sound` instances (native) or `GainNode` graph (web).
+- **Audio playback:** `expo-audio` for stem playback, loop, and rate control. **Web:** Web Audio API via Expo Web. Support: rate 50–100%, pitch correction (degrade gracefully on web), looping, per-stem mute via parallel `AudioPlayer` instances (native) or `GainNode` graph (web).
 - **Mic / real-time pitch:**
   - **Mobile:** [`react-native-audio-api`](https://docs.swmansion.com/react-native-audio-api/) with `AudioRecorder.onAudioReady` (PCM float buffers over JSI). The default path runs the same autocorrelation estimator as web on small chunks on the JS thread — not a generic `AudioWorklet` worker and not the `pitchy` package. Set `EXPO_PUBLIC_HARMONIQ_PITCH_JSI=1` to route native pitch through the bundled C++/JSI YIN detector (`modules/pitch-detector`) instead. Both require a **development build** or release build with native modules (not Expo Go). The Expo config plugin in `app.config.ts` adds iOS microphone usage text and Android `RECORD_AUDIO`.
   - **Web:** `getUserMedia` + `AudioWorklet`. Shared `usePitchStream()` hook; Metro resolves `usePitchStream.native` / `usePitchStream.web`, with a `usePitchStream.ts` stub for TypeScript only.
@@ -149,7 +151,7 @@ Implementation order, phase groupings, and acceptance criteria live in **`PRIORI
 - **File handling (web):** Drag-and-drop via `AudioDropzone.web.tsx`, file picker, IndexedDB storage.
 
 ### Backend (Python FastAPI)
-Runs locally during development. Deploy to Railway, Fly.io, or Render free tier for personal use.
+Runs locally during development and in Docker/Compose for the full stack. Heavy research jobs — CRNN chord-model training/evaluation, teacher comparison, calibration, and jam backing generation — run on **[Modal](https://modal.com)** (`backend/scripts/*_modal.py`). Modal is the default cloud GPU path.
 
 **Endpoints:**
 - `POST /analyze` — accepts `{ url: string }` (YouTube) or multipart audio file. Returns `{ job_id }` immediately. Processing is async.
@@ -337,7 +339,7 @@ AlphaTab tab for the section rendered via WebView, styled to app palette.
 
 Same playback controls, defaulting to 65% speed with pitch correction (`shouldCorrectPitch: true`).
 
-**SmartScroll (timestamp-based):** The AlphaTab WebView scrolls to match the current playback position. Implementation: map `positionMillis` from `expo-av`'s `onPlaybackStatusUpdate` to the current bar index via binary search on the `bar_timestamps` array from the LessonJSON. Send `postMessage({ type: 'scrollToBar', barIndex: N })` to the WebView. AlphaTab scrolls smoothly. This is timestamp sync — reliable and straightforward to implement for v1. If measured drift exceeds 100ms, resync to the nearest bar.
+**SmartScroll (timestamp-based):** The AlphaTab WebView scrolls to match the current playback position. Implementation: map the player's current time from `expo-audio`'s status updates to the current bar index via binary search on the `bar_timestamps` array from the LessonJSON. Send `postMessage({ type: 'scrollToBar', barIndex: N })` to the WebView. AlphaTab scrolls smoothly. This is timestamp sync — reliable and straightforward to implement for v1. If measured drift exceeds 100ms, resync to the nearest bar.
 
 The hardest bar (highest note density + ornament count from analysis) is pre-highlighted in amber and auto-looped on entry. User can change it.
 
@@ -366,7 +368,7 @@ Not a score. A 3–4 sentence Claude coach paragraph: one observation, one actio
 
 **Phrasing visualizer:** User's recording waveform (terracotta) overlaid on the original guitar stem (cream), both anchored to vertical beat-grid lines. Visible at a glance: where you rushed, where you cut a note short. This is the single most powerful teaching tool in the app. Show it on every review.
 
-**MIDI export:** Small "Export MIDI" link below the comparison. Exports the basic-pitch MIDI for the practiced section. Drop into GarageBand, slow to 40%, see every note as a piano roll. Zero extra build cost.
+**MIDI export:** Small "Export MIDI" link below the comparison. The banked GP5 tab for the practiced section is converted server-side to MIDI (`POST /export` → `gp5_bytes_to_midi`), so the piano roll mirrors the displayed tab rather than a separate Basic Pitch pass. Drop into GarageBand, slow to 40%, see every note as a piano roll. Zero extra build cost.
 
 **Bottom actions:** `Save a Lick` · `Do it again` · `Next session →`
 
@@ -411,7 +413,7 @@ Mic listens passively while the user noodles freely — over a backing track, a 
 
 **Web:** Requires HTTPS and mic permission.
 
-**Backing tracks** (bundled MP3 loops in `/assets/backing-tracks/`, looped via `expo-av`) plus optional generated beds. Generation uses an ordered provider chain (`HARMONIQ_BACKING_PROVIDERS`, default `ace_step_modal,lyria,mrt2,bundled`): warm ACE-Step/Lyria endpoints when configured, local **MRT2** when installed (`pip install "harmoniq-backend[mrt2]"`), then bundled loops. Every response reports `provider`/`used_fallback`, generated beds are key/BPM-verified and trimmed to bars, and Jam starts on the bundled loop then hot-swaps the generated bed in when the async job completes. Jam settings expose key, BPM, style, length, and an optional chord progression; lessons can prefill them via “Jam this section.”
+**Backing tracks** (bundled MP3 loops in `/assets/backing-tracks/`, looped via `expo-audio`) plus optional generated beds. Generation uses an ordered provider chain (`HARMONIQ_BACKING_PROVIDERS`, default `ace_step_modal,lyria,mrt2,bundled`): warm ACE-Step/Lyria endpoints when configured, local **MRT2** when installed (`pip install "harmoniq-backend[mrt2]"`), then bundled loops. Every response reports `provider`/`used_fallback`, generated beds are key/BPM-verified and trimmed to bars, and Jam starts on the bundled loop then hot-swaps the generated bed in when the async job completes. Jam settings expose key, BPM, style, length, and an optional chord progression; lessons can prefill them via “Jam this section.”
 - A minor, slow blues shuffle — 70 BPM
 - A minor, open drone — ambient, no tempo
 - G major, fingerpicking groove — 80 BPM (Tommy Emmanuel / acoustic)
@@ -697,6 +699,7 @@ Every error should be warm, specific, and tell the user exactly what to do next.
 - Progress screen: skill graph, session journal, full phrasing visualizer, jam vocabulary panel
 - Jam Mode with 5 bundled backing tracks, lightweight scale/position inference (pitch-class distribution, approximate), Claude summary, vocabulary snapshot
 - Settings screen (guitar type, tuning, style focus, metronome, coach voice, prefer simpler tabs when uncertain)
+- Optional Spotify connect: taste-profile sync and playback bridge
 - Claude-powered coach (session review, study explanation, jam summary)
 - Full error state handling for all failure modes
 - Local storage: SQLite on mobile; IndexedDB on web — no account required
@@ -708,28 +711,32 @@ Every error should be warm, specific, and tell the user exactly what to do next.
 - Chord dictionary / rhythm playing curriculum
 - Multi-instrument support
 - Subscription / payments
-- Spotify integration
 - Offline song analysis (pipeline requires backend)
 - Note-sequence-based SmartScroll (use timestamp sync for v1)
 
 ---
 
-## Build Order (Recommended)
+## Current Focus: CRNN Chord Model
 
-**Week 1–2 — Backend pipeline proof of concept**
-Jupyter notebook only. Take one song (suggest: Gravity by John Mayer). Run yt-dlp → htdemucs_6s → librosa → basic-pitch → py-guitarpro. Confirm you can see the solo notes in an AlphaTab render. This is your "does the tech work" gate. Do not proceed until this pipeline produces a clean `.gp5` file.
+Everything the demo needs is implemented. The remaining research work is the **CRNN chord
+model** that serves as the confidence-gated fallback behind MT3 and as the engine for
+on-device Live Mic Mode.
 
-**Week 3–4 — Real-time pitch detection**
-Browser or React Native prototype. Mic → native-safe / AudioWorklet path (no JS worker threads for DSP) → pitch indicator on screen. Then: record yourself playing a phrase, compare your pitch trajectory to a target sequence. Add rush/lag detection using onset offsets from the beat grid.
+**Goal:** raise real-world chord accuracy above the current baseline and produce a
+calibration curve honest enough to surface confidence in the UI.
 
-**Week 5–6 — Core session UI**
-Minimal React Native: song input → analysis polling → Listen step (expo-av + track mixer) → Study step (AlphaTab WebView + skeleton toggle) → Play step (pitch indicator) → Review (phrasing visualizer). No skill graph yet. Just the loop.
+**Approach:**
+- Train on the combined dataset pipeline (GuitarSet, IDMT-SMT-Guitar, VST synthetic,
+  YouTube crawl, Guitar-TECHS, EGSet12, RWC-P, pseudo-labels) with CQT features.
+- Evaluate on GuitarSet and held-out tracks; report exact-chord and MIREX-25 metrics
+  alongside calibration (ECE).
+- Run training/evaluation/export on Modal (`backend/scripts/modal_chord_170.py`,
+  `scripts/train_chord_170.py`) and export INT8 TFLite for on-device inference.
+- Promote only a model that beats the active baseline through `scripts/promote_model.py`.
 
-**Week 7–8 — Skill model + adaptive suggestions**
-Placement session. Skill graph radial diagram. SM-2 scheduler. Home screen suggestion card. The app now knows what to drill and why.
-
-**Week 9+ — Jam Mode + lick library + settings**
-Jam Mode passive listener and vocabulary snapshots. Lick Library with transposition. Settings screen. Claude coach prompt tuning based on real usage.
+See [`docs/CHORD_MODEL_REFACTOR_PLAN.md`](docs/CHORD_MODEL_REFACTOR_PLAN.md),
+[`docs/chord/CHORD_170_PROGRAM_REPORT.md`](docs/chord/CHORD_170_PROGRAM_REPORT.md), and the
+dataset/training commands in [`AGENTS.md`](AGENTS.md).
 
 ---
 

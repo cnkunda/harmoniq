@@ -47,7 +47,7 @@ const GUARD_REPORT_PATH = path.join(OUTPUT_DIR, "ux-guard-report.json");
 // shell metacharacters (cmd.exe and /bin/sh both see it). Moondream emits an
 // immediate EOS when given meta-instructions about output format ("reply in
 // this exact format", "write exactly") — the prompt must stay in a pure
-// describe register. Verified empirically; see UX_IMPROVE_LOOP.md.
+// describe register. Verified empirically; see .opencode/skills/ux-improve-loop/REFERENCE.md.
 const VISION_PROMPT = [
   "Describe any visual problems you see in this app screenshot, such as overlapping text,",
   "cut off text, unreadable low contrast text, misaligned rows or buttons, broken images,",

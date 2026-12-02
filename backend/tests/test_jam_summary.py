@@ -383,7 +383,7 @@ class TestJamSummaryEndpoint:
             "inferred_scale_label": "A minor pentatonic",
             "player_level": "intermediate",
         }
-        with patch("app.main.generate_jam_summary_with_claude", side_effect=RuntimeError("boom")):
+        with patch("app.routers.jam.generate_jam_summary_with_claude", side_effect=RuntimeError("boom")):
             r = client.post("/jam/summary", json=payload)
 
         assert r.status_code == 200, r.text
@@ -438,7 +438,7 @@ class TestJamSummaryEndpoint:
                 {"phrase_index": 2, "suggestion": ""},
             ],
         }
-        with patch("app.main.generate_jam_summary_with_claude", return_value=mocked):
+        with patch("app.routers.jam.generate_jam_summary_with_claude", return_value=mocked):
             r = client.post("/jam/summary", json=payload)
 
         assert r.status_code == 200, r.text

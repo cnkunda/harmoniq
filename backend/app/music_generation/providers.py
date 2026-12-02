@@ -26,7 +26,7 @@ _MAX_REMOTE_BYTES = 32 * 1024 * 1024
 
 
 class RemoteBackingProvider:
-    """Calls a warm cloud endpoint (Modal/Cerebrium/Lyria proxy) over HTTP.
+    """Calls a warm cloud endpoint (Modal/Lyria proxy) over HTTP.
 
     Contract: POST JSON ``{prompt, musical_key, bpm, duration_secs, seed, model}``.
     Response must be raw ``audio/wav`` bytes or JSON ``{"audio_base64": ...}``.

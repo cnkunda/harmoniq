@@ -26,7 +26,7 @@ export function assertStemDefinitions(stems: StemDefinition[]): void {
 
 /**
  * Multi-stem playback with per-stem linear gain (0 = silent, 1 = full).
- * Implementations: parallel `expo-av` sounds (native) or Web Audio (web).
+ * Implementations: parallel `expo-audio` sounds (native) or Web Audio (web).
  */
 export interface StemMixer {
   load(stems: StemDefinition[]): Promise<void>

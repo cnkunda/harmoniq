@@ -26,7 +26,7 @@ def test_spotify_playback_success(monkeypatch: pytest.MonkeyPatch, client: TestC
             artists=["John Mayer"],
         )
 
-    monkeypatch.setattr("app.main.spotify_api.get_playback_state", _fake_playback)
+    monkeypatch.setattr("app.routers.spotify.spotify_api.get_playback_state", _fake_playback)
     res = client.get("/spotify/playback", params={"client_session": "test-session"})
     assert res.status_code == 200
     payload = res.json()
@@ -39,7 +39,7 @@ def test_spotify_playback_premium_required(monkeypatch: pytest.MonkeyPatch, clie
     async def _fake_playback(_: str) -> SpotifyPlaybackState:
         raise PermissionError("Spotify Premium is required for playback-follow mode.")
 
-    monkeypatch.setattr("app.main.spotify_api.get_playback_state", _fake_playback)
+    monkeypatch.setattr("app.routers.spotify.spotify_api.get_playback_state", _fake_playback)
     res = client.get("/spotify/playback", params={"client_session": "test-session"})
     assert res.status_code == 403
     assert "Premium" in str(res.json().get("detail", ""))
@@ -49,7 +49,7 @@ def test_spotify_playback_no_active_device(monkeypatch: pytest.MonkeyPatch, clie
     async def _fake_playback(_: str) -> SpotifyPlaybackState:
         raise RuntimeError("No active Spotify playback.")
 
-    monkeypatch.setattr("app.main.spotify_api.get_playback_state", _fake_playback)
+    monkeypatch.setattr("app.routers.spotify.spotify_api.get_playback_state", _fake_playback)
     res = client.get("/spotify/playback", params={"client_session": "test-session"})
     assert res.status_code == 409
 
@@ -60,6 +60,6 @@ def test_spotify_playback_session_expired(monkeypatch: pytest.MonkeyPatch, clien
     async def _fake_playback(_: str) -> SpotifyPlaybackState:
         raise SpotifySessionExpired("Spotify token expired.")
 
-    monkeypatch.setattr("app.main.spotify_api.get_playback_state", _fake_playback)
+    monkeypatch.setattr("app.routers.spotify.spotify_api.get_playback_state", _fake_playback)
     res = client.get("/spotify/playback", params={"client_session": "test-session"})
     assert res.status_code == 401

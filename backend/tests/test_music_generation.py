@@ -142,7 +142,7 @@ def _gen_result():
 
 def test_async_job_completes_and_returns_result() -> None:
     backing_jobs.clear_jobs()
-    with patch("app.main.generate_backing", new=AsyncMock(return_value=_gen_result())):
+    with patch("app.routers.jam.generate_backing", new=AsyncMock(return_value=_gen_result())):
         created = client.post("/jam/backing/jobs", json={"musical_key": "A minor", "bpm": 70})
         assert created.status_code == 200
         job_id = created.json()["job_id"]
@@ -160,7 +160,7 @@ def test_async_job_completes_and_returns_result() -> None:
 
 def test_async_job_reports_failure() -> None:
     backing_jobs.clear_jobs()
-    with patch("app.main.generate_backing", new=AsyncMock(side_effect=RuntimeError("chain down"))):
+    with patch("app.routers.jam.generate_backing", new=AsyncMock(side_effect=RuntimeError("chain down"))):
         created = client.post("/jam/backing/jobs", json={"musical_key": "A minor"})
         job_id = created.json()["job_id"]
         body = None

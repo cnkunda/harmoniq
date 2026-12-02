@@ -33,7 +33,7 @@ def _result(
 
 
 def test_jam_backing_bundled_fallback_reports_provenance() -> None:
-    with patch("app.main.generate_backing", new=AsyncMock()) as mock_generate:
+    with patch("app.routers.jam.generate_backing", new=AsyncMock()) as mock_generate:
         mock_generate.return_value = _result(
             b"\x10\x20\x30",
             provider="bundled",
@@ -57,7 +57,7 @@ def test_jam_backing_bundled_fallback_reports_provenance() -> None:
 
 
 def test_jam_backing_success_reports_provider() -> None:
-    with patch("app.main.generate_backing", new=AsyncMock()) as mock_generate:
+    with patch("app.routers.jam.generate_backing", new=AsyncMock()) as mock_generate:
         mock_generate.return_value = _result(
             b"\x00\x01\x02\x03",
             provider="mrt2",
@@ -78,7 +78,7 @@ def test_jam_backing_success_reports_provider() -> None:
 
 
 def test_jam_backing_chain_failure_returns_503() -> None:
-    with patch("app.main.generate_backing", new=AsyncMock()) as mock_generate:
+    with patch("app.routers.jam.generate_backing", new=AsyncMock()) as mock_generate:
         mock_generate.side_effect = RuntimeError("No backing provider succeeded: mrt2:timeout")
         res = client.post("/jam/backing", json={"musical_key": "E minor", "bpm": 90})
     assert res.status_code == 503
