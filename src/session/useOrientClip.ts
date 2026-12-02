@@ -4,6 +4,9 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { fetchOrientClip as requestOrientClip } from '@/src/api/orient'
 import type { CoachSource } from '@/src/coach/coachSource'
 import { lessonFileUrl } from '@/src/utils/lessonAudio'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[useOrientClip]')
 
 type OrientClipState = {
   url: string | null
@@ -70,7 +73,7 @@ export function useOrientClip(lessonId: string | undefined) {
       setState(next)
     } catch (e) {
       const message = e instanceof Error ? e.message : 'Failed to load orient clip'
-      console.error('[useOrientClip]', message)
+      log.error(message)
       setState((prev) => ({ ...prev, isLoading: false, error: message }))
     }
   }, [lessonId])
@@ -99,7 +102,7 @@ export function useOrientClip(lessonId: string | undefined) {
       })
       player.play()
     } catch (e) {
-      console.error('[useOrientClip] playback error', e)
+      log.error('playback error', e)
       setState((prev) => ({ ...prev, isPlaying: false, error: 'Could not play orient clip' }))
     }
   }, [state.url])
@@ -110,7 +113,7 @@ export function useOrientClip(lessonId: string | undefined) {
         audioRef.current.pause()
         audioRef.current.remove()
       } catch (e) {
-        console.warn('[useOrientClip] stop failed', e)
+        log.warn('stop failed', e)
       }
       audioRef.current = null
     }

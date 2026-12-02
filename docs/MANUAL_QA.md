@@ -214,6 +214,29 @@ Phase 1 gated items (BUG-01, BUG-02, GAP-01/02, QA-01) — see [Phase 1 Gated It
 
 ---
 
+## iOS verification (pre-release)
+
+CI cannot cover iOS on the Windows development host. Before a release, run the
+manual macOS workflow (`.github/workflows/ios-verify.yml`, Actions →
+**iOS verification (manual)**) or the same commands locally on a Mac:
+
+```bash
+npm ci
+npm run detox:build:ios
+npm run test:mobile:ios
+```
+
+On a physical device, also verify:
+
+- microphone permission prompt and **Tune** pitch detection;
+- **Play** scoring latency and hit/miss feedback;
+- haptics on chord/note events;
+- AlphaTab WebView renders the demo score without crashing;
+- background/lock audio matches the documented behaviour (playback may stop
+  until background audio modes are added; see the notes above).
+
+---
+
 ## Error states (README copy)
 
 Aligned with [README.md](../README.md) error table and `README_ERROR_COPY` in `src/errors/mapErrorToUi.ts`.
@@ -384,7 +407,7 @@ Quick paths that do not duplicate full PASS grids:
 
 1. **Cross-step:** From a lesson with stems — **Listen** (seek + optional metronome) → **Slow** (confirm ~**0.65×**, loop plays, **Clear loop** once) → **Study** (tap score note → fretboard highlights).
 2. **Jam backing seam:** With `GEMINI_API_KEY`, exercise **`POST /jam/backing`** WAV path; compare loop seam vs **two** bundled loops and note MP3 fallback behavior if API absent.
-3. **Review / score:** After a Play pass, open **Review** — diagnostics/reliability UI; force score failure → **Do it again** recovers ([Error states](#score-endpoint-failure)).
+3. **Review / score:** After a Play pass, open **Review** — diagnostics/reliability UI; force score failure → **Do it again** recovers ([Error states](#error-states-readme-copy)).
 4. **Telemetry (native):** On iOS/Android, confirm **bridge RTT** and **driftMs** over one reference song vs [Thresholds](#thresholds).
 5. **Onboarding:** If changing pitch/score aggregation, verify placement path shows confidence when applicable.
 6. **Design `expo-audio`:** If touching `BACKING_TRACKS` or `expo-audio`, run the **Smoke-test all … backing tracks** control on the Design tab and confirm `OK — played N tracks` (see [expo-audio & Design dev playback](#expo-audio--design-dev-playback)).

@@ -47,8 +47,8 @@ _Last verified: 2026-12-02._
 | [PRE_IMPLEMENTAITION.md](PRE_IMPLEMENTAITION.md) | Pre-implementation research prompt/template. |
 | [COMPLEXITY_BUDGET.md](COMPLEXITY_BUDGET.md) | Function/file size review budgets. |
 | [priorities-archive.md](priorities-archive.md) | Completed and superseded commit specs. |
-| [techdebt/REPORT.md](../techdebt/REPORT.md) | Technical debt audit findings and priorities. |
-| [techdebt/backlog.json](../techdebt/backlog.json) | Scored backlog (machine-readable; CSV alongside). |
+| [techdebt/REPORT.md](techdebt/REPORT.md) | Technical debt audit findings and priorities. |
+| [techdebt/backlog.json](techdebt/backlog.json) | Scored backlog (machine-readable; CSV alongside). |
 
 ## Rendering & formats
 

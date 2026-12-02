@@ -23,6 +23,7 @@
     "web": "expo start --web",
     "lint": "tsc --noEmit",
     "check:markers": "node scripts/check-markers.mjs",
+    "check:docs": "node scripts/check-docs-links.mjs",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:ui": "playwright test --config=playwright.config.ts --grep-invert @visual",

@@ -65,6 +65,11 @@ import { shareExportedBlob } from '@/src/utils/exportShare'
 import { firstLessonStemRelPath, serializeLessonStemsJson } from '@/src/utils/lessonAudio'
 import { readSectionMusicXml, readSectionTabPayloads } from '@/src/utils/lessonTabs'
 import { BPM_DRIFT_NOTE_MINIMUM } from '@/src/utils/practiceConfig'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[review]')
+const skillLog = createLogger('[skill]')
+const ghostLog = createLogger('[ghost]')
 
 function midiVarLen(value: number): number[] {
   let buffer = value & 0x7f
@@ -350,15 +355,15 @@ export default function ReviewScreen() {
         plan_id: activePlanId,
       })
       if (!applied && __DEV__) {
-        console.log('[review] replayed scored session ignored', sessionId)
+        log.debug('replayed scored session ignored', sessionId)
       }
       completeSession()
       void useDnaStore.getState().refresh()
       await useSkillStore.getState().loadFromDb()
       if (__DEV__) {
         const refreshed = useSkillStore.getState().nodes
-        console.log(
-          '[skill] SM-2 after review',
+        skillLog.debug(
+          'SM-2 after review',
           refreshed
             .filter((n) => targetedSet.has(n.id))
             .map((n) => ({ id: n.id, score: n.score, next_review_date: n.next_review_date, interval_days: n.interval_days })),
@@ -379,7 +384,7 @@ export default function ReviewScreen() {
 
   useEffect(() => {
     void commitPendingGhostTakeIfNeeded({ lesson, sectionIndex }).catch((e) =>
-      console.warn('[ghost] pending persist failed', e),
+      ghostLog.warn('pending persist failed', e),
     )
   }, [lesson, sectionIndex])
 

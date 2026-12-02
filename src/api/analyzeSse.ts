@@ -15,6 +15,9 @@
  */
 
 import type { AnalyzeJob, AnalyzeJobStatus, LessonJSON, PartialAnalysisResult } from '@/src/types'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[analyzeSse]')
 
 // ---- Wire parsing -----------------------------------------------------------------------------
 
@@ -346,7 +349,7 @@ async function readNativeStream(
   } finally {
     if (!signal.aborted) {
       void reader.cancel().catch((err: unknown) => {
-        console.log('[analyzeSse] reader cancel failed:', err instanceof Error ? err.message : String(err))
+        log.debug('reader cancel failed:', err instanceof Error ? err.message : String(err))
       })
     }
   }
@@ -385,7 +388,7 @@ export function openAnalyzeSse(
       return openNativeFetchStream(url, handlers)
     }
   } catch (err) {
-    console.log('[analyzeSse] open failed:', err instanceof Error ? err.message : String(err))
+    log.debug('open failed:', err instanceof Error ? err.message : String(err))
     return null
   }
   return null

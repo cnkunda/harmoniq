@@ -57,6 +57,9 @@ import {
   type FretboardOverlayMode,
 } from '@/src/utils/fretboardShareState'
 import type { AlphaTabSurfaceRef } from '@/types/tabMessage'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[Jam]')
 
 export const SCALE_UI_INTERVAL_MS = 2000
 export const AI_INSTRUMENTAL_TRACK_ID = 'ai-instrumental'
@@ -257,7 +260,7 @@ export function useJamSession() {
       .then((choice) => {
         if (!cancelled) setPersonaChoice(choice)
       })
-      .catch((e) => console.warn('[Jam] could not load summary persona', e))
+      .catch((e) => log.warn('could not load summary persona', e))
     return () => {
       cancelled = true
     }
@@ -286,7 +289,7 @@ export function useJamSession() {
           s.pause()
           s.remove()
         } catch (e) {
-          console.warn('[Jam] player cleanup failed:', e)
+          log.warn('player cleanup failed:', e)
         }
         soundRef.current = null
       }
@@ -382,7 +385,7 @@ export function useJamSession() {
           old.pause()
           old.remove()
         } catch (e) {
-          console.warn('[Jam] old backing cleanup failed:', e)
+          log.warn('old backing cleanup failed:', e)
         }
       }
       jamAiPlaybackReleaseRef.current?.()
@@ -664,7 +667,7 @@ export function useJamSession() {
         snd.pause()
         snd.remove()
       } catch (e) {
-        console.warn('[Jam] stem stop failed:', e)
+        log.warn('stem stop failed:', e)
       }
     }
     jamLastStemPlayingRef.current = false
@@ -912,7 +915,7 @@ export function useJamSession() {
   const changePersona = useCallback((choice: JamPersonaChoice) => {
     setPersonaChoice(choice)
     void saveJamPersonaChoice(choice).catch((e) => {
-      console.warn('[Jam] could not save summary persona', e)
+      log.warn('could not save summary persona', e)
       toast.error('Could not save the summary style on this device.')
     })
   }, [])

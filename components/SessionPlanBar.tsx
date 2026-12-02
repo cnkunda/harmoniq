@@ -5,6 +5,9 @@ import { AnimatedPressable } from '@/components/AnimatedPressable'
 import { navigateToPracticePlanSlot } from '@/src/session/practicePlanNavigation'
 import { useLessonStore } from '@/src/stores/lessonStore'
 import { usePlanStore } from '@/src/stores/planStore'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[SessionPlanBar]')
 
 /** Commit 70: advance ordered practice plan while inside `/session/*`.
  *  Superseded by `SessionChromeBar` in `app/session/_layout.tsx`; kept for imports/tests if needed.
@@ -37,7 +40,7 @@ export function SessionPlanBar() {
               try {
                 await navigateToPracticePlanSlot(router, { saveLesson, setLessonSectionIndex }, idx + 1)
               } catch (e) {
-                console.warn('[SessionPlanBar] next section failed', e)
+                log.warn('next section failed', e)
               }
             })()
           }}

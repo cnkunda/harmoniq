@@ -170,14 +170,12 @@ export function PulseStage({ stage, trackTitle, isDemoPreview = false, onPreview
           </PulseRing>
 
           <View className="mt-1 w-44">
-            <View className="mb-1 flex-row items-center justify-between">
-              <Text className="font-sans text-[10px] uppercase tracking-wider text-muted-light/75">
-                Confidence
-              </Text>
-              <Text className="font-mono text-[10px] text-cream/80">
-                {confidenceLabel ?? '—'}
-              </Text>
-            </View>
+            <Text className="mb-0.5 font-sans text-[10px] uppercase tracking-wider text-muted-light/75">
+              Confidence
+            </Text>
+            <Text className="mb-1 font-mono text-[10px] leading-tight text-cream/80">
+              {confidenceLabel ?? '—'}
+            </Text>
             <View className="h-1.5 overflow-hidden rounded-full" style={{ backgroundColor: `${colors.wood[600]}70` }}>
               <View
                 className="h-1.5 rounded-full"

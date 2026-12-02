@@ -59,6 +59,21 @@ import type { NoteEventMessage, TabLoopBarRegion } from '@/types/tabMessage'
 import * as FileSystem from 'expo-file-system/legacy'
 import { getLessonWideChordEvents } from '@/src/utils/lessonChordTimeline'
 import { colors } from '@/src/constants/colors'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[ghost]')
+const coachLog = createLogger('[Coach]')
+
+// Stable identity — a new object literal per render re-runs the stem-load
+// effect and aborts/restarts audio decoding.
+const PLAY_INITIAL_STEM_MUTE: Record<string, boolean> = {
+  guitar: true,
+  bass: false,
+  drums: false,
+  vocals: true,
+  piano: true,
+  other: true,
+}
 
 export default function PlayScreen() {
   const lesson = useLessonStore((s) => s.lesson)
@@ -256,7 +271,7 @@ function PlayScreenInner() {
         if (Platform.OS !== 'web' && row.waveform_user_path) {
           const info = await FileSystem.getInfoAsync(row.waveform_user_path)
           if (!info.exists) {
-            console.warn('[ghost] saved ghost file missing — disabling ghost mix', row.waveform_user_path)
+            log.warn('saved ghost file missing — disabling ghost mix', row.waveform_user_path)
             setGhostPlaybackUri(null)
             setPlayWithGhost(false)
             return
@@ -273,7 +288,7 @@ function PlayScreenInner() {
         }
         setPlayWithGhost(true)
       } catch (e) {
-        console.warn('[ghost] load failed', e)
+        log.warn('load failed', e)
         if (!alive) return
         setGhostPlaybackUri(null)
         setPlayWithGhost(false)
@@ -494,7 +509,7 @@ function PlayScreenInner() {
               />
             }
             initialMetronomeOn={initialMetronomeOn}
-            initialStemMuteById={{ guitar: true, bass: false, drums: false, vocals: true, piano: true, other: true }}
+            initialStemMuteById={PLAY_INITIAL_STEM_MUTE}
             ghostStemPlaybackUri={ghostPlaybackUri}
             ghostAnchorSec={ghostAnchorSecForMix}
             playGhostWhileRecording={Boolean(playWithGhost && ghostPlaybackUri)}
@@ -561,7 +576,7 @@ function PlayScreenInner() {
                     <CoachFeedbackPrompt
                       focusArea={(section?.coach_note ? section.focus_area as string | null : null) ?? null}
                       onFeedbackSubmitted={(rating: 'helpful' | 'repetitive' | 'neutral' | 'skipped') => {
-                        console.log('[Coach] feedback submitted:', rating)
+                        coachLog.debug('feedback submitted:', rating)
                       }}
                     />
                 </Animated.View>

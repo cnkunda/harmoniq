@@ -8,6 +8,9 @@ import {
 
 import type { RecordedTake, SessionRecorder } from '@/src/audio/recordSession.types'
 import { globalAudioManager } from './GlobalAudioManager'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[recordSession]')
 
 const MIME_TYPE = 'audio/m4a'
 
@@ -48,7 +51,7 @@ class NativeSessionRecorder implements SessionRecorder {
     const result = await recorder.start()
     if (result.status === 'error') {
       await AudioManager.setAudioSessionActivity(false).catch((e) => {
-        console.warn('[recordSession] failed to deactivate audio session after start error:', e)
+        log.warn('failed to deactivate audio session after start error:', e)
       })
       throw new Error(`[recordSession] start failed: ${result.message}`)
     }
@@ -96,7 +99,7 @@ class NativeSessionRecorder implements SessionRecorder {
     } finally {
       this.startedAtMs = 0
       await AudioManager.setAudioSessionActivity(false).catch((e) => {
-        console.warn('[recordSession] failed to deactivate audio session:', e)
+        log.warn('failed to deactivate audio session:', e)
       })
       void globalAudioManager.unregisterInstance(this.recorderInstanceId)
     }

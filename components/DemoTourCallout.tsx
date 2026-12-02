@@ -9,7 +9,7 @@ type Props = {
 export function DemoTourCallout({ children, className }: Props) {
   return (
     <View className={`mb-4 rounded-xl border border-amber-accent/45 bg-amber-accent/10 px-4 py-3 ${className ?? ''}`}>
-      <Text className="font-sans text-sm leading-relaxed text-wood-900">{children}</Text>
+      <Text className="font-sans text-sm leading-relaxed text-cream">{children}</Text>
     </View>
   )
 }

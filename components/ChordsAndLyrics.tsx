@@ -307,7 +307,7 @@ export function ChordsAndLyrics({
                         onLayout={(e: LayoutChangeEvent) => handleBarLayout(globalBarIdx, e)}
                         accessibilityRole="button"
                         accessibilityHint={`Bar ${globalBarIdx + 1}: ${bar.chord || '—'}. Tap to seek; long press to annotate`}
-                        className="mr-3 mb-3"
+                        className="mr-3 mb-3 min-w-7"
                       >
                         {/* Chord container - left aligned */}
                         <View className="mb-0.5 flex-row items-baseline gap-1.5">

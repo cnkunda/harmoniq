@@ -4,6 +4,9 @@ import type { LessonJSON } from '@/src/types'
 
 import { prepareGhostTakePayload } from '@/src/session/persistGhostTake'
 import { useSessionPlayStore } from '@/src/stores/sessionPlayStore'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[ghost]')
 
 /** Persists flagged ghost take once (Review entry or scoring path). Idempotent via pending flag. */
 export async function commitPendingGhostTakeIfNeeded(params: {
@@ -33,7 +36,7 @@ export async function commitPendingGhostTakeIfNeeded(params: {
   })
 
   if (!jobId) {
-    console.warn('[ghost] persist skipped — missing job_id')
+    log.warn('persist skipped — missing job_id')
     store.setPendingGhostReference(false)
     return false
   }
@@ -66,6 +69,6 @@ export async function commitPendingGhostTakeIfNeeded(params: {
   })
 
   store.setPendingGhostReference(false)
-  console.info('[ghost] persisted ghost reference for section', jobId, sectionIndex)
+  log.info('persisted ghost reference for section', jobId, sectionIndex)
   return true
 }

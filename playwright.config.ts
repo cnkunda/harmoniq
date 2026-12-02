@@ -59,7 +59,10 @@ export default defineConfig({
   projects: [
     {
       name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      // `devices["Desktop Chrome"]` carries its own 1280x720 viewport; apply
+      // the configured viewport after the spread so `UX_AUDIT_VIEWPORT=mobile`
+      // and the default 1440x900 actually take effect.
+      use: { ...devices["Desktop Chrome"], viewport },
     },
   ],
 });

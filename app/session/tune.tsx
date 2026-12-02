@@ -28,6 +28,9 @@ import {
     type MicCalibrationProfileId,
     useSessionPrefsStore,
 } from '@/src/stores/sessionPrefsStore'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[tune]')
 
 const E2_TARGET_MIDI = 40
 const CALIBRATION_MS = 3000
@@ -107,7 +110,7 @@ export default function TuneScreen() {
       } catch (e) {
         if (!alive) return
         const message = e instanceof Error ? e.message : String(e)
-        console.warn('[tune] microphone start failed', message)
+        log.warn('microphone start failed', message)
         setMicError(
           message === 'MIC_PERMISSION_DENIED'
             ? 'Microphone access was denied. Allow mic access in your browser settings, then reopen this step.'

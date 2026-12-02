@@ -51,16 +51,16 @@ function stubFetch(payload: unknown) {
 }
 
 describe('pollAnalyzeJobCancelable (Commit 151 SSE chain)', () => {
-  let consoleLogSpy: ReturnType<typeof vi.spyOn>
+  let consoleDebugSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     openAnalyzeSseMock.mockReset()
-    consoleLogSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
+    consoleDebugSpy = vi.spyOn(console, 'debug').mockImplementation(() => {})
   })
 
   afterEach(() => {
     vi.unstubAllGlobals()
-    consoleLogSpy.mockRestore()
+    consoleDebugSpy.mockRestore()
     vi.useRealTimers()
   })
 
@@ -141,7 +141,7 @@ describe('pollAnalyzeJobCancelable (Commit 151 SSE chain)', () => {
     const { promise } = pollAnalyzeJobCancelable('job-1', onStatus)
     lastSseCall().handlers.onUnavailable(new Error('connection reset'))
 
-    expect(consoleLogSpy).toHaveBeenCalledWith(
+    expect(consoleDebugSpy).toHaveBeenCalledWith(
       '[analyze] SSE unavailable, falling back to polling:',
       'connection reset',
     )
@@ -208,19 +208,19 @@ describe('connectAnalyzeWebSocket WS status mapping (Commit 152)', () => {
     }
   }
 
-  let consoleLogSpy: ReturnType<typeof vi.spyOn>
+  let consoleDebugSpy: ReturnType<typeof vi.spyOn>
 
   beforeEach(() => {
     openAnalyzeSseMock.mockReset()
     openAnalyzeSseMock.mockReturnValue(null) // force the WS branch
     FakeWebSocket.instances = []
     vi.stubGlobal('WebSocket', FakeWebSocket)
-    consoleLogSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
+    consoleDebugSpy = vi.spyOn(console, 'debug').mockImplementation(() => {})
   })
 
   afterEach(() => {
     vi.unstubAllGlobals()
-    consoleLogSpy.mockRestore()
+    consoleDebugSpy.mockRestore()
   })
 
   it('forwards analysis_stage and partial_result from WS status frames, then resolves on complete', async () => {

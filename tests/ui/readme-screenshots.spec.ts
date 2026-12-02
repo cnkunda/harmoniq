@@ -8,17 +8,12 @@
  * offline demo lesson for session screens. Viewport is 1280×900 Chromium.
  */
 import { expect, test, type Page } from "@playwright/test";
+import { hideDevOverlay } from "./support/hideDevOverlay";
 import { installUxAuditApiMocks, seedUxAuditState, waitForUxAuditDb } from "./support/uxSeed";
 
 test.describe.configure({ mode: "serial", timeout: 180_000 });
 
 test.skip(process.env.README_CAPTURE !== "1", "Set README_CAPTURE=1 to regenerate README screenshots");
-
-async function hideDevOverlay(page: Page): Promise<void> {
-  await page.addStyleTag({
-    content: ".__expo_fast_refresh, .__expo_fast_refresh_show { display: none !important; }",
-  });
-}
 
 async function seedOnboardingPrefs(page: Page): Promise<void> {
   await page.evaluate(async () => {

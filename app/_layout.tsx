@@ -32,6 +32,11 @@ import { useAnalysisJobsStore } from '@/src/stores/analysisJobsStore'
 import { useGuitarHandStore } from '@/src/stores/guitarHandStore'
 import { useOutputTierStore } from '@/src/stores/outputTierStore'
 import { useSessionPrefsStore } from '@/src/stores/sessionPrefsStore'
+import { createLogger } from '@/src/utils/logger'
+
+const planPersistenceLog = createLogger('[planPersistence]')
+const dbLog = createLogger('[db]')
+const analysisJobsLog = createLogger('[analysisJobs]')
 
 cssInterop(LinearGradient, { className: 'style' })
 
@@ -61,7 +66,7 @@ export default function RootLayout() {
         await initDb()
         const resumedPlan = await resumeActivePracticePlan()
         if (resumedPlan) {
-          console.log('[planPersistence] restored active plan', resumedPlan.plan_id)
+          planPersistenceLog.debug('restored active plan', resumedPlan.plan_id)
         }
         await startAnalytics()
         await useSessionPrefsStore.getState().hydrate()
@@ -72,7 +77,7 @@ export default function RootLayout() {
           await hydrateWebLessonStore()
         }
       } catch (e) {
-        console.error('[db] init failed', e)
+        dbLog.error('init failed', e)
       }
     })()
   }, [])
@@ -84,7 +89,7 @@ export default function RootLayout() {
         await useAnalysisJobsStore.getState().hydrate()
         await useAnalysisJobsStore.getState().refresh()
       } catch (refreshError) {
-        console.log('[analysisJobs] startup refresh failed', refreshError)
+        analysisJobsLog.debug('startup refresh failed', refreshError)
       }
     })()
   }, [loaded])
@@ -94,7 +99,7 @@ export default function RootLayout() {
       void useAnalysisJobsStore
         .getState()
         .refresh()
-        .catch((refreshError) => console.log('[analysisJobs] watcher refresh failed', refreshError))
+        .catch((refreshError) => analysisJobsLog.debug('watcher refresh failed', refreshError))
     }
     const sync = () => {
       if (AppState.currentState !== 'active') return

@@ -51,6 +51,9 @@ import { useSessionPrefsStore } from '@/src/stores/sessionPrefsStore'
 import { useSkillStore } from '@/src/stores/skillStore'
 import type { AnalyzeJob, AnalyzeJobStatus, PartialAnalysisResult } from '@/src/types'
 import { useRouter, type Href } from 'expo-router'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[add-song]')
 
 type AddSongState = 'idle' | 'analyzing' | 'done' | 'error'
 
@@ -216,7 +219,7 @@ export default function AddSongScreen() {
             title: input.file ? uploadName.replace(/\.[^.]+$/, '').trim() || 'Uploaded track' : 'YouTube analysis',
           })
         } catch (trackError) {
-          console.log('[add-song] could not track analysis job', trackError)
+          log.debug('could not track analysis job', trackError)
         }
         if (!aliveRef.current) return
         if (input.file) {
@@ -229,7 +232,7 @@ export default function AddSongScreen() {
           (job: AnalyzeJob) => {
             if (!aliveRef.current) return
             void applyAnalysisJobStatus(jobId, job).catch((e) =>
-              console.log('[add-song] analysis status update failed', e),
+              log.debug('analysis status update failed', e),
             )
             if (
               typeof job.processing_started_at === 'number' &&

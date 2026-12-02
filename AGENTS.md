@@ -53,7 +53,8 @@ mrt models init && mrt models download mrt2_small
 | Command | What it does |
 |---------|-------------|
 | `npm run lint` | `tsc --noEmit` — zero errors required before every commit |
-| `npm run check:markers` | Validate every in-code marker has an `M-xx` ID in [`techdebt/MARKERS.md`](techdebt/MARKERS.md) |
+| `npm run check:markers` | Validate every in-code marker has an `M-xx` ID in [`techdebt/MARKERS.md`](docs/techdebt/MARKERS.md) |
+| `npm run check:docs` | Validate relative Markdown links and heading anchors in active docs (`priorities-archive.md` excluded) |
 | `npm run test` | `vitest run` — unit test files |
 | `npm run test:coverage` | `vitest run --coverage` — coverage gate (baseline in [`docs/COVERAGE.md`](docs/COVERAGE.md)) |
 | `npm run test:ui` | Playwright structural tests (non-visual) |
@@ -71,6 +72,7 @@ mrt models init && mrt models download mrt2_small
 | `npm run ux:guard` | Pre-commit guard: deterministic checks on **changed routes only** (no vision); exit 1 = actionable gaps |
 | `node scripts/audit/ux-improve-loop.mjs --waive "<route>::<slug>" --reason "..."` | Persist a gap waiver (false positives stay suppressed) |
 | `python -m pytest -q` | All backend tests (from `backend/`) |
+| `python scripts/check_skips.py pytest-junit.xml` | Fail if a pytest skip reason is not allowlisted (from `backend/`) |
 | `python -m pytest --cov=app --cov-branch` | Backend coverage report (from `backend/`) |
 | `python -m pytest -q tests/test_cqt_features.py tests/test_chord_augmentation.py tests/test_chord_metrics.py tests/test_inference_logic.py` | Chord model tests |
 | `python -m pytest -q tests/test_viterbi_decoder.py tests/test_viterbi_chord_progression.py tests/test_chord_transitions.py` | Viterbi decoding tests |
@@ -120,7 +122,7 @@ This loop is also available as an opencode skill: `.opencode/skills/ux-improve-l
 (opencode skill format — loaded automatically by the opencode agent).
 
 1. **Start Expo web** in one terminal: `npm run web` (or `CI=1 npx expo start --web --port 8081`)
-2. **Run loop** in another terminal: `npm run ux:improve` — seeds app state (no backend needed), captures all routes, runs deterministic DOM checks + moondream vision analysis, writes `docs/audit/ui-feedback-report.json` (schema v2)
+2. **Run loop** in another terminal: `npm run ux:improve` — seeds app state (no backend needed; includes the bundled demo lesson with real stems + GP5 tab so session screens render populated cards), captures all routes, runs deterministic DOM checks + moondream vision analysis, writes `docs/audit/ui-feedback-report.json` (schema v2). Session routes also capture a scrolled `content.png` (stem mixer); capture fails loudly if a session screen shows `"No song loaded"`.
 3. Agent reads `allGapsByRoute` — each gap has a stable `id` (`<route>::<slug>`), `severity`, `source` (deterministic gaps are DOM-measured and authoritative; vision gaps are advisory), `evidence`, and `suggestedFix`
 4. For each error/warning gap, agent inspects the route's source file and applies the suggested fix with existing design tokens. False positives / accepted design decisions are waived ONCE: `node scripts/audit/ux-improve-loop.mjs --waive "<route>::<slug>" --reason "..."` (persisted in `docs/audit/ux-waivers.json`)
 5. Run `npm run ux:verify` — fresh capture + full re-analysis (the old no-recapture verify could never confirm a code fix)
@@ -139,15 +141,16 @@ Detailed step-by-step workflow in `.opencode/skills/ux-improve-loop/REFERENCE.md
 
 | Job | Runs | PR path |
 |-----|------|---------|
-| TypeScript lint | `npm run lint` (`tsc --noEmit`) | yes |
+| TypeScript lint | `npm run lint` (`tsc --noEmit`), `npm run check:markers`, `npm run check:docs` | yes |
 | Vitest | `npm run test -- --coverage` (uploads `vitest-coverage`) | yes |
 | Ruff | `ruff check backend/app backend/tests --select E9,F63,F7,F82` | yes |
 | Playwright route smoke | `npm run test:ui -- --grep @smoke` (seeded, 5 routes) | yes |
 | Pytest | curated subset with `--cov=app` on PR; full suite with coverage on push to `main`/`master`; uploads `pytest-coverage` | yes (subset) |
-| Nightly full suite | full pytest suite on `schedule` (`nightly.yml`); no image publish | no |
+| Nightly | full pytest suite + Playwright `@visual` on `windows-latest` (`nightly.yml`); no image publish | no |
+| iOS verify (manual) | iOS simulator build + Detox on `workflow_dispatch` (`ios-verify.yml`); pre-release only | no |
 | Docker image build | `backend/Dockerfile` via Buildx (GHA layer cache) on main; Docker-relevant PRs only | yes (filtered) |
 
-Coverage is a regression gate: thresholds live in `vitest.config.ts` and `backend/pyproject.toml`, and the recorded baseline is in [`docs/COVERAGE.md`](docs/COVERAGE.md).
+Coverage is a regression gate: thresholds live in `vitest.config.mts` and `backend/pyproject.toml`, and the recorded baseline is in [`docs/COVERAGE.md`](docs/COVERAGE.md).
 
 The backend job installs `ffmpeg` and fails if `ffmpeg not available` skips appear, so `test_audio_quality.py`, `test_audio_fingerprint.py`, and `test_commit171_audio_cache.py` always execute. **PR wall-clock budget: under 20 minutes.** Measured locally (WSL): Vitest ~1m, Pytest PR subset 531 passed / 2 Flex-op skips in ~11m, Playwright `@smoke` ~1m with a warm Expo server (cold start adds ~2–4m). Jobs run in parallel; the backend subset is the long pole. Both pytest runs pass `--durations=20`; details are in [`docs/CI.md`](docs/CI.md).
 
@@ -216,7 +219,7 @@ const volume = useAppStore((s) => s.volume)
 **Error handling — fail loudly**
 - No bare `catch (e) {}` — never silence errors.
 - User-facing errors: `toast.error('Something went wrong: ' + message)`.
-- Dev logging: `createLogger('[ModuleName]')` from `src/utils/logger.ts` — `log.debug()` / `log.info()` are dev-only (gated on `__DEV__`; `babel-plugin-transform-remove-console` also strips raw `console.log/info/debug` from production bundles), while `log.warn()` / `log.error()` always emit. Raw `console.*` remains only in modules below the Commit 19 cut line (≥5 calls per module were migrated).
+- Dev logging: `createLogger('[ModuleName]')` from `src/utils/logger.ts` — `log.debug()` / `log.info()` are dev-only (gated on `__DEV__`; `babel-plugin-transform-remove-console` also strips raw `console.log/info/debug` from production bundles), while `log.warn()` / `log.error()` always emit. All app code under `app/`, `components/`, and `src/` uses `createLogger`; raw `console.*` is limited to the logger implementation itself and the DB contract harness.
 - Backend: raise `HarmoniqAPIError` for known failure modes (caught by global handler).
 - Backend feature toggles: `if os.getenv("HARMONIQ_SKIP_FOO", "").strip() == "1": raise HTTPException(503, ...)`.
 
@@ -301,7 +304,7 @@ The shared contract suite runs against both clients in CI — see [`docs/DB_CONT
 
 ### Path alias
 
-`@/*` → repo root. Configured in `tsconfig.json` and `vitest.config.ts`. Any new test files with `@/` imports must match.
+`@/*` → repo root. Configured in `tsconfig.json` and `vitest.config.mts`. Any new test files with `@/` imports must match.
 
 ---
 

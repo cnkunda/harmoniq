@@ -11,6 +11,7 @@ import {
 import { PREF_FEEDBACK_USER_ID } from '@/src/db/schema'
 import type { UserFeedbackRow } from '@/src/db/types'
 import { revertFeedbackRecord as apiRevertFeedback, submitFeedback } from '@/src/api/analyze'
+import { createLogger } from '@/src/utils/logger'
 import type {
   ChordCorrection,
   CorrectionSet,
@@ -18,6 +19,8 @@ import type {
   NoteCorrection,
   VoicingOverride,
 } from '@/src/types'
+
+const log = createLogger('[correctionStore]')
 
 // ---- Pref key pattern: correction_{jobId} ----
 
@@ -244,7 +247,7 @@ export const useCorrectionStore = create<CorrectionStoreState>((set, get) => ({
       return { ...row, serverSynced: true }
     } catch (e) {
       const syncError = e instanceof Error ? e.message : String(e)
-      if (__DEV__) console.warn('[correctionStore] feedback server sync failed', jobId, syncError)
+      if (__DEV__) log.warn('feedback server sync failed', jobId, syncError)
       return { ...row, serverSynced: false, syncError }
     }
   },
@@ -267,7 +270,7 @@ export const useCorrectionStore = create<CorrectionStoreState>((set, get) => ({
       return { serverSynced: true }
     } catch (e) {
       const syncError = e instanceof Error ? e.message : String(e)
-      if (__DEV__) console.warn('[correctionStore] feedback revert sync failed', row.job_id, syncError)
+      if (__DEV__) log.warn('feedback revert sync failed', row.job_id, syncError)
       return { serverSynced: false, syncError }
     }
   },

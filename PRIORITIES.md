@@ -11,7 +11,7 @@ The immediate research question is no longer “can the pipeline transcribe a so
 | | |
 | --- | --- |
 | **Active research** | **CRNN chord-model improvement** — training, evaluation, and TFLite export run on Modal. Commit 1 (Harmoniq AMT Research Program) is complete and archived 2026-11-11; see [`priorities-archive.md`](priorities-archive.md). |
-| **Tech debt** | **Commits 2–25 complete and archived** — audit in [`techdebt/REPORT.md`](techdebt/REPORT.md); prioritized backlog in [`techdebt/backlog.json`](techdebt/backlog.json) |
+| **Tech debt** | **Commits 2–25 complete and archived** — audit in [`techdebt/REPORT.md`](docs/techdebt/REPORT.md); prioritized backlog in [`techdebt/backlog.json`](docs/techdebt/backlog.json) |
 | **Publication** | **Commit 26 — Part 3 Blog Post — The Meta-Layer** (deferred; Commit 1 results are now available) |
 | **Archive** | [`priorities-archive.md`](priorities-archive.md) (completed and superseded work) |
 | **Spec template** | [`docs/COMMIT_TEMPLATE.md`](docs/COMMIT_TEMPLATE.md) |
@@ -61,14 +61,14 @@ This program exists to close the gap between “working demo” and “credible,
 
 ## Technical Debt Paydown Program (Commits 2–25) — Complete
 
-All 24 technical-debt commits are complete and archived in [`priorities-archive.md`](priorities-archive.md). The audit lives in [`techdebt/REPORT.md`](techdebt/REPORT.md) and the scored backlog in [`techdebt/backlog.json`](techdebt/backlog.json).
+All 24 technical-debt commits are complete and archived in [`priorities-archive.md`](priorities-archive.md). The audit lives in [`techdebt/REPORT.md`](docs/techdebt/REPORT.md) and the scored backlog in [`techdebt/backlog.json`](docs/techdebt/backlog.json).
 
 - **Commits 2–12:** CI gates, coverage, Docker drift, configuration docs, npm triage, Python lock/audit, exception narrowing, repo bloat, API centralization, marker hygiene, deployment automation.
 - **Commits 13 & 15:** closed as accepted risk (intentional single-maintainer project).
 - **Commit 14:** shipped stub flows replaced or gated.
 - **Commits 16–25:** job runtime, DB unification, critical-path tests, console-log cleanup, suite runtime, Expo SDK 58 upgrade, backend split, frontend split, dead dependency removal, and the docs refresh.
 
-**Accepted without a commit:** bundled soundfonts/WASM (required for offline playback) and local Compose credentials (development-only). The rationale is recorded in [`techdebt/REPORT.md`](techdebt/REPORT.md); neither item is in [`techdebt/backlog.json`](techdebt/backlog.json).
+**Accepted without a commit:** bundled soundfonts/WASM (required for offline playback) and local Compose credentials (development-only). The rationale is recorded in [`techdebt/REPORT.md`](docs/techdebt/REPORT.md); neither item is in [`techdebt/backlog.json`](docs/techdebt/backlog.json).
 
 ---
 
@@ -103,21 +103,6 @@ No Part 3 draft exists. Moving it after Commit 1 means the post can cite measure
 - [ ] Part 3 published to harmoniq.ai/blog.
 - [ ] Part 2, README, and docs cross-link to Part 3.
 - [ ] Post includes real metrics/results from the repo (no placeholder claims).
-
----
-
-## Post-program follow-ups (not blocking Commit 26)
-
-Gaps found during the 2026-12-02 whole-site review. None block Commit 26 or the research pivot.
-
-| ID | Area | Gap | Suggested action |
-| --- | --- | --- | --- |
-| FU-1 | CI / visual | `npm run test:visual` is not in CI, and the Expo dev-tools overlay is captured in web screenshots, so snapshots can drift with dev-server state. | Mask the dev overlay (or screenshot a production web export) and add `test:visual` to the nightly workflow. |
-| FU-2 | Tooling | Vitest prints an ESM/CommonJS `configLoader` warning for `vitest.config.ts`. | Rename to `vitest.config.mts` (or set `"type": "module"` after checking Expo/Metro) and update script references. |
-| FU-3 | Native | iOS build, Detox, and device audio/pitch remain unverified on this host (no macOS/Xcode). | Verify on a macOS runner or physical iOS device before a release. |
-| FU-4 | Logging | Raw `console.*` remains in modules below the Commit 19 cut line (<5 calls per module). Production bundles strip it, but dev consoles are noisy. | Migrate the remaining modules to `createLogger` opportunistically. |
-| FU-5 | Backend tests | The full suite reports 9 skips (optional ML/audio/model dependencies). | Audit the skip reasons, document them in `docs/CI.md`, and fail on a new unexplained skip. |
-| FU-6 | Docs | Doc anchors can rot when sections are renamed (e.g. MANUAL_QA expo-audio section). | Add a markdown link/anchor check to CI alongside the docs index. |
 
 ---
 

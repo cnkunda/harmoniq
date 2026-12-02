@@ -13,6 +13,9 @@ import { requestJamBacking } from '@/src/api/jam'
 import { prepareJamBackingPlayable } from '@/src/jam/jamBackingPlayable'
 import { colors } from '@/src/constants/colors'
 import { globalAudioManager } from '@/src/audio/GlobalAudioManager'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[JamPractice]')
 
 const PRACTICE_RATE = 0.75
 const MIN_REGION_MS = 300
@@ -137,7 +140,7 @@ export default function JamPracticeScreen() {
       sound.pause()
       sound.remove()
     } catch (e) {
-      console.warn('[JamPractice] cleanup failed', e)
+      log.warn('cleanup failed', e)
     }
   }, [])
 
@@ -152,7 +155,7 @@ export default function JamPracticeScreen() {
       wrapInFlightRef.current = true
       void soundRef.current
         ?.seekTo(region.startMs / 1000)
-        .catch((e) => console.warn('[JamPractice] loop seek failed', e))
+        .catch((e) => log.warn('loop seek failed', e))
         .finally(() => {
           wrapInFlightRef.current = false
         })
@@ -192,7 +195,7 @@ export default function JamPracticeScreen() {
         sound.shouldCorrectPitch = true
         sound.playbackRate = PRACTICE_RATE
       } catch (e) {
-        console.warn('[JamPractice] slow rate unavailable, continuing at normal speed', e)
+        log.warn('slow rate unavailable, continuing at normal speed', e)
       }
       sound.play()
       if (mountedRef.current) setPhase('playing')

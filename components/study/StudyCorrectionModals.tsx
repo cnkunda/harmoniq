@@ -14,6 +14,9 @@ import { useCorrectionStore } from '@/src/stores/correctionStore'
 import { useLessonStore } from '@/src/stores/lessonStore'
 import type { LessonJSON, SoloNote } from '@/src/types'
 import { findSoloNoteIndexForSelection } from '@/src/utils/feedback'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[Study]')
 
 type NoteDetail = ComponentProps<typeof SessionNoteDetailModal>['detail']
 
@@ -185,7 +188,7 @@ export function StudyCorrectionModals({
       void correctChord(jobId, idx, { chord: newChord })
         .then(() => useLessonStore.getState().requestScoreRefetch(jobId))
         .catch((e) => {
-          console.log('[Study] chord correction sync failed', e)
+          log.debug('chord correction sync failed', e)
           toast.error(
             `Chord saved locally, but the score could not refresh: ${e instanceof Error ? e.message : 'unknown error'}`,
           )
@@ -255,7 +258,7 @@ export function StudyCorrectionModals({
       void correctSoloNote(jobId, idx, corrected)
         .then(() => useLessonStore.getState().requestScoreRefetch(jobId))
         .catch((e) => {
-          console.log('[Study] note correction sync failed', e)
+          log.debug('note correction sync failed', e)
           toast.error(
             `Note saved locally, but the score could not refresh: ${e instanceof Error ? e.message : 'unknown error'}`,
           )

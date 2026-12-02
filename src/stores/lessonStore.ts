@@ -7,6 +7,9 @@ import { createScoreRefetchScheduler, type ScoreRefetchScheduler } from '@/src/s
 import type { AnalyzeJob, AnalyzeJobStatus, LessonJSON } from '@/src/types'
 import { applyCorrectionsToLesson } from '@/src/utils/applyCorrections'
 import { useCorrectionStore } from '@/src/stores/correctionStore'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[LessonStore]')
 
 /** Idle / in-flight UI states plus server-reported job status from `AnalyzeJob`. */
 export type LessonStoreStatus = 'idle' | 'submitting' | AnalyzeJobStatus
@@ -48,19 +51,19 @@ function getScoreRefetchScheduler(): ScoreRefetchScheduler {
       fetchJob: getJobStatus,
       applyResult: async (job) => {
         if (job.status !== 'complete' || !job.result) {
-          console.log('[LessonStore] score refetch skipped — job not complete', job.status)
+          log.debug('score refetch skipped — job not complete', job.status)
           return
         }
         // Drop stale refetches that land after the user switched or cleared the lesson.
         const activeJobId = useLessonStore.getState().lesson?.job_id
         if (!activeJobId || activeJobId !== job.result.job_id) {
-          console.log('[LessonStore] score refetch dropped — lesson changed', activeJobId, job.result.job_id)
+          log.debug('score refetch dropped — lesson changed', activeJobId, job.result.job_id)
           return
         }
         await useLessonStore.getState().saveLesson(job.result)
       },
       onError: (jobId, error) => {
-        console.log('[LessonStore] score refetch failed', jobId, error)
+        log.debug('score refetch failed', jobId, error)
         void import('@/components/ToastConfig').then(({ toast }) => {
           toast.error(
             'Score refresh failed: ' + (error instanceof Error ? error.message : 'unknown error'),

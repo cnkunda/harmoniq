@@ -28,7 +28,7 @@ describe('checkText', () => {
       {
         file: 'src/a.ts',
         line: 1,
-        message: 'TODO marker has no M-xx tracking ID (register it in techdebt/MARKERS.md)',
+        message: 'TODO marker has no M-xx tracking ID (register it in docs/techdebt/MARKERS.md)',
       },
     ])
   })

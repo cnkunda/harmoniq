@@ -40,6 +40,9 @@ import {
 } from '@/src/utils/stemExport'
 import type { LucideIcon } from 'lucide-react-native'
 import { AudioWaveform, Drum, FileDown, Guitar, KeyboardMusic, Layers, Mic, Pause, Play } from 'lucide-react-native'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[ListenStemPanel]')
 
 const STEM_ICONS: Record<StemKey, LucideIcon> = {
   guitar: Guitar,
@@ -357,7 +360,7 @@ export const ListenStemPanel = forwardRef<ListenStemPanelHandle, ListenStemPanel
               await mixer.load([...defs, ghostWeb.ghostStemDefinition(paddedUrl)])
             }
           } catch (e) {
-            console.warn('[ListenStemPanel] ghost stem pad/decode skipped — playback continues without ghost', e)
+            log.warn('ghost stem pad/decode skipped — playback continues without ghost', e)
           }
         }
 
@@ -404,7 +407,7 @@ export const ListenStemPanel = forwardRef<ListenStemPanelHandle, ListenStemPanel
         if (!cancelled) {
           const jobId = lesson?.job_id ?? 'unknown'
           const detail = e instanceof Error ? `${e.message} (job=${jobId})` : `Could not load stems (job=${jobId})`
-          console.error('[ListenStemPanel] stem load failed:', e, { jobId })
+          log.error('stem load failed:', e, { jobId })
           setLoadError(detail)
         }
       } finally {
@@ -412,12 +415,15 @@ export const ListenStemPanel = forwardRef<ListenStemPanelHandle, ListenStemPanel
       }
     }
 
-    void boot()
+    const bootPromise = boot()
 
     return () => {
       cancelled = true
       metro.stop()
-      mixer.unload().catch(() => {})
+      // Defer unload until the in-flight decode settles. Closing the
+      // AudioContext mid-load rejects decodeAudioData (dev StrictMode remounts
+      // the effect), which surfaced as a spurious "load failed" error.
+      void bootPromise.finally(() => mixer.unload().catch(() => {}))
       mixerRef.current = null
       if (paddedGhostRevokeRef.current) {
         URL.revokeObjectURL(paddedGhostRevokeRef.current)

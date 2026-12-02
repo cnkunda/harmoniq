@@ -1,0 +1,53 @@
+name: iOS verification (manual)
+
+# Not a required check: iOS builds need a macOS runner and are slower than the
+# PR budget. Run this before a release, or from the Actions tab after native,
+# audio, pitch, or Detox changes.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ios-verify-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ios-detox:
+    name: iOS simulator build + Detox
+    runs-on: macos-14
+    timeout-minutes: 90
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Detox simulator helpers
+        run: |
+          brew tap wix/brew
+          brew install applesimutils
+
+      - name: Build iOS simulator app
+        run: npm run detox:build:ios
+
+      - name: Run Detox iOS suite
+        run: npm run test:mobile:ios
+
+      - name: Upload Detox artifacts
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: detox-ios-artifacts
+          path: artifacts
+          if-no-files-found: ignore
+          retention-days: 7

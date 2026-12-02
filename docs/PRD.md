@@ -331,7 +331,7 @@ Full prompt fragments and API model choice live in README.
 | [EVALUATION.md](./EVALUATION.md) | Measured transcription results, calibration, and evaluation protocol. |
 | [KNOWN_FAILURES.md](./KNOWN_FAILURES.md) | Documented failure modes and mitigations. |
 | [MANUAL_QA.md](./MANUAL_QA.md) | Phase 5 realism, error states, stems/pitch QA. |
-| [DESIGN_SYSTEM.md](../DESIGN_SYSTEM.md) | UI implementation reference. |
+| [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md) | UI implementation reference. |
 
 ---
 

@@ -1,5 +1,8 @@
 import type { TrackAnalysisJobInput } from '@/src/analysis/trackedAnalysisJobs'
 import type { SongSuggestion } from '@/src/onboarding/suggestSongs'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[onboarding]')
 
 export type OnboardingAnalysisDeps = {
   submit: (input: { youtube_url: string }) => Promise<string>
@@ -36,7 +39,7 @@ export async function startOnboardingAnalyses(
           artist: song.artist,
         })
       } catch (trackError) {
-        console.warn('[onboarding] could not track analysis job', trackError)
+        log.warn('could not track analysis job', trackError)
       }
       started.push({ song, jobId })
     } catch (error) {

@@ -1,12 +1,12 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-11T20:28:55.230Z",
-  "routesAnalyzed": 4,
-  "totalUiGapsFound": 8,
+  "generatedAt": "2026-12-02T15:29:24.716Z",
+  "routesAnalyzed": 30,
+  "totalUiGapsFound": 0,
   "note": "Cosmetic-only fixes. Never change functionality or business logic. Deterministic gaps are DOM-measured and authoritative; vision gaps are advisory.",
   "summary": {
     "error": 0,
-    "warning": 8,
+    "warning": 0,
     "info": 0
   },
   "waiversApplied": [],
@@ -14,482 +14,413 @@
     "parseFailures": 0,
     "errors": 0
   },
-  "allGapsByRoute": [
-    {
-      "route": "/session/listen",
-      "gaps": [
-        {
-          "id": "/session/listen::layout-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "source": "deterministic",
-          "evidence": [
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Guitar\" overflows horizontally (scrollWidth 21 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Drums\" overflows horizontally (scrollWidth 22 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Vocals\" overflows horizontally (scrollWidth 22 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Piano\" overflows horizontally (scrollWidth 19 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Other\" overflows horizontally (scrollWidth 20 > clientWidth 12, overflow-x visible)"
-          ],
-          "suggestedFix": {
-            "approach": "Add flex-shrink to overflowing children, fix container sizing, or overflow-hidden on the container.",
-            "allowed": "container/layout props only"
-          }
-        },
-        {
-          "id": "/session/listen::small-tap-target",
-          "issue": "Tap target too small",
-          "severity": "warning",
-          "source": "deterministic",
-          "evidence": [
-            "[small-tap-target] 14x51 tap target on 6 control(s) — e.g. <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Guitar\", <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Bass\", <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Drums\" (+3 more)"
-          ],
-          "suggestedFix": {
-            "approach": "Increase the control's hit area to at least 28px with padding; keep the visual size if it must stay compact.",
-            "allowed": "padding/size props only"
-          }
-        }
-      ]
-    },
-    {
-      "route": "/session/play",
-      "gaps": [
-        {
-          "id": "/session/play::layout-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "source": "deterministic",
-          "evidence": [
-            "[element-overflow] <div.flex-row.items-baseline.justify-between> \"Pitch targetsTab…\" overflows horizontally (scrollWidth 85 > clientWidth 80, overflow-x visible)",
-            "[element-overflow] <div.mt-2.5.flex-row.items-end> overflows horizontally (scrollWidth 170 > clientWidth 80, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Guitar\" overflows horizontally (scrollWidth 20 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Drums\" overflows horizontally (scrollWidth 22 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Vocals\" overflows horizontally (scrollWidth 21 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Piano\" overflows horizontally (scrollWidth 19 > clientWidth 12, overflow-x visible)"
-          ],
-          "suggestedFix": {
-            "approach": "Add flex-shrink to overflowing children, fix container sizing, or overflow-hidden on the container.",
-            "allowed": "container/layout props only"
-          }
-        },
-        {
-          "id": "/session/play::small-tap-target",
-          "issue": "Tap target too small",
-          "severity": "warning",
-          "source": "deterministic",
-          "evidence": [
-            "[small-tap-target] 14x51 tap target on 6 control(s) — e.g. <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Guitar\", <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Bass\", <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Drums\" (+3 more)"
-          ],
-          "suggestedFix": {
-            "approach": "Increase the control's hit area to at least 28px with padding; keep the visual size if it must stay compact.",
-            "allowed": "padding/size props only"
-          }
-        }
-      ]
-    },
-    {
-      "route": "/session/slow",
-      "gaps": [
-        {
-          "id": "/session/slow::layout-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "source": "deterministic",
-          "evidence": [
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Guitar\" overflows horizontally (scrollWidth 21 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Drums\" overflows horizontally (scrollWidth 22 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Vocals\" overflows horizontally (scrollWidth 22 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Piano\" overflows horizontally (scrollWidth 19 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Other\" overflows horizontally (scrollWidth 20 > clientWidth 12, overflow-x visible)"
-          ],
-          "suggestedFix": {
-            "approach": "Add flex-shrink to overflowing children, fix container sizing, or overflow-hidden on the container.",
-            "allowed": "container/layout props only"
-          }
-        },
-        {
-          "id": "/session/slow::small-tap-target",
-          "issue": "Tap target too small",
-          "severity": "warning",
-          "source": "deterministic",
-          "evidence": [
-            "[small-tap-target] 14x51 tap target on 6 control(s) — e.g. <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Guitar\", <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Bass\", <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Drums\" (+3 more)"
-          ],
-          "suggestedFix": {
-            "approach": "Increase the control's hit area to at least 28px with padding; keep the visual size if it must stay compact.",
-            "allowed": "padding/size props only"
-          }
-        }
-      ]
-    },
-    {
-      "route": "/session/study",
-      "gaps": [
-        {
-          "id": "/session/study::layout-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "source": "deterministic",
-          "evidence": [
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Guitar\" overflows horizontally (scrollWidth 21 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Drums\" overflows horizontally (scrollWidth 22 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Vocals\" overflows horizontally (scrollWidth 22 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Piano\" overflows horizontally (scrollWidth 19 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Other\" overflows horizontally (scrollWidth 20 > clientWidth 12, overflow-x visible)"
-          ],
-          "suggestedFix": {
-            "approach": "Add flex-shrink to overflowing children, fix container sizing, or overflow-hidden on the container.",
-            "allowed": "container/layout props only"
-          }
-        },
-        {
-          "id": "/session/study::small-tap-target",
-          "issue": "Tap target too small",
-          "severity": "warning",
-          "source": "deterministic",
-          "evidence": [
-            "[small-tap-target] 14x51 tap target on 6 control(s) — e.g. <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Guitar\", <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Bass\", <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Drums\" (+3 more)"
-          ],
-          "suggestedFix": {
-            "approach": "Increase the control's hit area to at least 28px with padding; keep the visual size if it must stay compact.",
-            "allowed": "padding/size props only"
-          }
-        }
-      ]
-    }
-  ],
+  "allGapsByRoute": [],
   "routes": [
     {
+      "route": "/",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe screenshot shows a music streaming app with a dark brown and cream theme. The app is open to the \"Good morning\" section, which displays a menu with options for \"Practice a song\", \"Add a song\", and \"Add a song to library\". The app also has a \"Library\" section, where users can store and organize their favorite songs.\n\nThere are two songs displayed on the screen, one titled \"Good morning\" and the other \"Practice a song\". The app also has a \"Library\" section, where users can store and organize their favorite songs.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:09:28.432Z",
+      "gaps": []
+    },
+    {
+      "route": "/add-song",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe screenshot shows a computer screen displaying a music streaming app. The app is open, and the user interface is dark brown with a cream background. The app is designed to allow users to add songs to their library, and it provides a drop-down menu for selecting the desired format and size of the audio files.\n\nThe app is currently empty, with no songs or audio files displayed. The user interface is well-organized, with clear navigation options and a clean layout. The dark brown and cream theme complements the app's interface, creating a cohesive and visually appealing design.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:10:02.312Z",
+      "gaps": []
+    },
+    {
+      "route": "/discover",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe screenshot shows a computer screen displaying a page from a music streaming app. The app is called \"Spotify\" and it has a menu bar with various options for listening to music, searching for songs, and adjusting settings. The app is open and ready to use, providing a user-friendly interface for music lovers.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:10:35.214Z",
+      "gaps": []
+    },
+    {
+      "route": "/jam",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe screenshot shows a computer screen displaying a music app with a dark brown and cream theme. The app is titled \"Music Mode\" and is open to a page with a list of songs. The screen is divided into two columns, with the left column containing the title of the app and the right column displaying a list of songs. The app is designed to help users find and listen to music, and it appears to be a music streaming app. The screen is well-organized, and the app's interface is clean and easy to navigate.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:11:09.632Z",
+      "gaps": []
+    },
+    {
+      "route": "/jam-practice",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe image shows a screenshot of a computer screen with a dark brown and cream theme. The screen displays a message that reads \"This phrase has matching words.\" The message is written in a white font, which contrasts with the dark brown background. The text is positioned in the center of the screen, making it the focal point of the image. The overall layout and design of the screenshot appear to be well-organized and visually appealing.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:11:47.445Z",
+      "gaps": []
+    },
+    {
+      "route": "/jam/history",
+      "viewport": {
+        "description": "[viewport.png]\nian history",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:12:11.843Z",
+      "gaps": []
+    },
+    {
+      "route": "/library",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe screenshot shows a computer screen displaying a library page. The library page is open and has a search bar at the top, allowing users to search for songs. The screen also has a menu bar with various options, such as \"Library\", \"Search\", and \"Playback\". The background color of the screen is a dark brown, and the text is written in a cream color. The library page is well-organized and easy to navigate, making it a user-friendly interface.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:12:49.507Z",
+      "gaps": []
+    },
+    {
+      "route": "/listening",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe screenshot shows a computer screen displaying a page from a music streaming app. The app is called \"Spotify\" and it has a menu bar with various options for listening to music, searching for songs, and adjusting settings. The app is open and ready to use, providing a user-friendly interface for music lovers.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:12:58.652Z",
+      "gaps": []
+    },
+    {
+      "route": "/musicxml-render-test",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe screenshot shows a computer screen with a dark brown and cream theme. The screen displays a music app with a music sheet and a music note icon. The music sheet is open and ready to be used, and the music note icon is located in the top right corner of the screen. The app appears to be well-organized and easy to navigate, with a clean and professional design.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:13:31.176Z",
+      "gaps": []
+    },
+    {
+      "route": "/onboarding",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe screenshot shows a website with a dark brown and cream theme. The website appears to be a music streaming platform, as indicated by the presence of a music note icon. The main content of the website is a page with a message that reads \"Let's find out what you're looking for.\n\nThe message is written in a white font, and it is displayed in a gray background. The website also has a navigation bar with a drop-down menu, and a footer with a copyright notice. The website is well-organized and easy to navigate, making it a user-friendly platform for music streaming.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:14:06.624Z",
+      "gaps": []
+    },
+    {
+      "route": "/onboarding/mic",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe screenshot shows a computer screen displaying a webpage with a dark brown and cream theme. The main focus of the image is a microphone application, which is open and ready for use. The application is designed to be used on a computer, and it appears to be a simple and straightforward program. The screen is clean and free of any errors or issues, making it a perfect example of a well-designed and functional application.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:14:43.426Z",
+      "gaps": []
+    },
+    {
+      "route": "/onboarding/phrase/0",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe screenshot shows a computer screen displaying a page with a dark brown and cream theme. The screen is divided into two columns, with the left column containing a list of instructions and the right column showing a record button. The instructions are written in a simple, easy-to-read font, and the record button is located at the bottom right corner of the screen.\n\nThere are no errors or issues visible in the screenshot, and the image is clear and legible.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:15:18.839Z",
+      "gaps": []
+    },
+    {
+      "route": "/onboarding/results",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe screenshot shows a webpage with a dark brown and cream background. The main focus is a button with the text \"Start placement phrases\" in a white color. The button is located in the center of the image. The rest of the image is a plain, dark brown background with no other elements or text. The layout appears to be simple and straightforward, with the button being the main visual element.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:15:59.417Z",
+      "gaps": []
+    },
+    {
+      "route": "/onboarding/taste-quiz",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe screenshot shows a computer screen displaying a music streaming app with a dark brown and cream theme. The app has a search bar at the top and a list of artists at the bottom. The search bar is populated with various artists, and the app is open to the artists' page. The app is not displaying any errors or issues, and it appears to be functioning correctly.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:16:30.211Z",
+      "gaps": []
+    },
+    {
+      "route": "/progress",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe screenshot shows a page on a computer screen with a dark brown and cream theme. The screen displays a progress bar, which is a visual indicator of the progress made in a task or a program. The progress bar is located in the upper right corner of the screen. The screen also shows a list of items, which appears to be a to-do list or a list of tasks to be completed. The screen is well-organized, with the tasks clearly separated and easy to read. The dark brown and cream theme complements the screen, creating a visually pleasing and professional appearance.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:17:07.839Z",
+      "gaps": []
+    },
+    {
+      "route": "/progress/pulse",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe screenshot shows a music app with a dark brown and cream theme. The app displays a chord progressor screen, which is a graph showing the progress of a song. The app also has a music practice screen, which is a list of notes and their corresponding pitch values. The app has a clean and organized layout, with the chord progressor and music practice screens displayed side by side.\n\nThere are no errors or issues visible in the screenshot, and the app appears to be functioning correctly.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:17:45.150Z",
+      "gaps": []
+    },
+    {
+      "route": "/review-archive/demo-session",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe screenshot shows a computer screen displaying a journal page with a dark brown background and a cream-colored header. The page is titled \"Back Journal\" and has a score summary at the top, indicating the progress of the journaling process. The page also includes a list of scores for different journaling activities, such as writing, reflecting, and planning. The scores are organized in a table format, with each row representing a different activity and each column representing a different score. The page is well-organized and easy to read, providing a clear overview of the journaling progress and the activities involved.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:18:25.795Z",
+      "gaps": []
+    },
+    {
+      "route": "/scale-explorer",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe screenshot shows a website's interface with a dark brown and cream theme. The interface is designed with a grid layout, and there are several options displayed, including a \"Scale Explorer\" tab. The interface appears to be in good condition, with no visible issues or problems.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:18:57.274Z",
+      "gaps": []
+    },
+    {
       "route": "/session/listen",
       "viewport": {
-        "description": "[viewport.png]\n\nThe screenshot shows a computer screen displaying a music learning app. The app is open to the \"Listen\" tab, which is located at the top of the screen. The app has a dark brown and cream theme, which is consistent with the overall design. The screen is divided into two sections, with the left side being the main part of the app and the right side being a smaller section. The app has a user interface with various buttons and options, including a \"Class\" button, a \"Next Study\" button, and a \"Subtitles\" button. The app also has a \"Current Lesson\" button, which is currently active. The app has a rating of 8.4 stars, indicating that it is highly rated and well-liked by users.",
+        "description": "[viewport.png]\n\nThe screenshot shows a computer screen displaying a music learning app. The app is designed to help users learn how to play guitar by providing a tutorial and a practice guide. The screen is divided into two sections, with the left side featuring a tutorial and the right side displaying a practice guide. The tutorial section has a clock and a guitar, while the practice guide section has a guitar and a keyboard. The app is set against a dark brown and cream color scheme, which complements the overall design and enhances the learning experience.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": {
+        "description": "[content.png]\n\nThe screenshot shows a computer screen displaying a music learning app. The app is open and ready to use, with a focus on teaching guitar playing. The screen is divided into two sections, with the left side displaying the learning process and the right side showing the progress bar. The learning process section has a list of songs to choose from, and the progress bar indicates the current progress of the learning process. The app is designed to help users learn guitar playing by providing a structured learning experience.",
         "verdict": "pass",
         "defects": []
       },
       "states": {},
-      "deterministicFindings": [
-        {
-          "check": "element-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "detail": "<button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Guitar\" overflows horizontally (scrollWidth 21 > clientWidth 12, overflow-x visible)"
-        },
-        {
-          "check": "element-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "detail": "<button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Drums\" overflows horizontally (scrollWidth 22 > clientWidth 12, overflow-x visible)"
-        },
-        {
-          "check": "element-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "detail": "<button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Vocals\" overflows horizontally (scrollWidth 22 > clientWidth 12, overflow-x visible)"
-        },
-        {
-          "check": "element-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "detail": "<button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Piano\" overflows horizontally (scrollWidth 19 > clientWidth 12, overflow-x visible)"
-        },
-        {
-          "check": "element-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "detail": "<button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Other\" overflows horizontally (scrollWidth 20 > clientWidth 12, overflow-x visible)"
-        },
-        {
-          "check": "small-tap-target",
-          "issue": "Tap target too small",
-          "severity": "warning",
-          "detail": "14x51 tap target on 6 control(s) — e.g. <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Guitar\", <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Bass\", <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Drums\" (+3 more)"
-        }
-      ],
-      "analyzedAt": "2026-11-11T20:24:45.574Z",
-      "gaps": [
-        {
-          "id": "/session/listen::layout-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "source": "deterministic",
-          "evidence": [
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Guitar\" overflows horizontally (scrollWidth 21 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Drums\" overflows horizontally (scrollWidth 22 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Vocals\" overflows horizontally (scrollWidth 22 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Piano\" overflows horizontally (scrollWidth 19 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Other\" overflows horizontally (scrollWidth 20 > clientWidth 12, overflow-x visible)"
-          ],
-          "suggestedFix": {
-            "approach": "Add flex-shrink to overflowing children, fix container sizing, or overflow-hidden on the container.",
-            "allowed": "container/layout props only"
-          }
-        },
-        {
-          "id": "/session/listen::small-tap-target",
-          "issue": "Tap target too small",
-          "severity": "warning",
-          "source": "deterministic",
-          "evidence": [
-            "[small-tap-target] 14x51 tap target on 6 control(s) — e.g. <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Guitar\", <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Bass\", <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Drums\" (+3 more)"
-          ],
-          "suggestedFix": {
-            "approach": "Increase the control's hit area to at least 28px with padding; keep the visual size if it must stay compact.",
-            "allowed": "padding/size props only"
-          }
-        }
-      ]
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:20:30.538Z",
+      "gaps": []
+    },
+    {
+      "route": "/session/mood-check",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe screenshot shows a computer screen with a dark brown and cream theme. The screen displays a form asking the user how they are feeling today. The form has four options, and the user is required to select one. The user is also required to click the \"Submit\" button to complete the form. The form appears to be in a standard layout, with the options clearly labeled and the buttons easily accessible.\n\nThere are no errors or issues visible in the screenshot, and the form appears to be functioning correctly.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:21:03.996Z",
+      "gaps": []
+    },
+    {
+      "route": "/session/musical-tolerance",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe screenshot shows a computer screen with a dark brown and cream theme. The screen displays a music scoring app, which has a menu bar with three options: \"Express\", \"Locked\", and \"Tune\". The app is open and ready to use, allowing the user to select the scoring mode they prefer. The app is designed to help users choose the appropriate scoring mode for their music, ensuring that the scoring process is accurate and efficient.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:21:40.434Z",
+      "gaps": []
     },
     {
       "route": "/session/play",
       "viewport": {
-        "description": "[viewport.png]\n\nThe screenshot shows a computer screen displaying a music production software interface. The interface is dark brown and cream in color, and it features a menu bar with various options for the user to navigate and interact with the software. The screen displays a list of options, including \"Play\", \"Playback\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"Volume\", \"",
+        "description": "[viewport.png]\n\nThe screenshot shows a computer screen displaying a music player interface. The interface is dark brown and cream in color, and it has a large window with a menu bar at the top. The screen is divided into two sections, with the left side being the main part of the interface and the right side being a smaller window. The interface has a few buttons and a slider, and it appears to be a music player with a score and a score summary. The interface is well-organized and easy to navigate, with a clean and professional design.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": {
+        "description": "[content.png]\n\nThe screenshot shows a music production software interface with a dark brown and cream theme. The interface displays a score and a score review window, along with a track list and a progress bar. The interface also has a few buttons and a slider, which are essential for controlling the music production process. The interface is well-organized and easy to navigate, making it a user-friendly and efficient tool for creating and editing music.",
         "verdict": "pass",
         "defects": []
       },
       "states": {},
-      "deterministicFindings": [
-        {
-          "check": "element-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "detail": "<div.flex-row.items-baseline.justify-between> \"Pitch targetsTab…\" overflows horizontally (scrollWidth 85 > clientWidth 80, overflow-x visible)"
-        },
-        {
-          "check": "element-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "detail": "<div.mt-2.5.flex-row.items-end> overflows horizontally (scrollWidth 170 > clientWidth 80, overflow-x visible)"
-        },
-        {
-          "check": "element-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "detail": "<button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Guitar\" overflows horizontally (scrollWidth 20 > clientWidth 12, overflow-x visible)"
-        },
-        {
-          "check": "element-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "detail": "<button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Drums\" overflows horizontally (scrollWidth 22 > clientWidth 12, overflow-x visible)"
-        },
-        {
-          "check": "element-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "detail": "<button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Vocals\" overflows horizontally (scrollWidth 21 > clientWidth 12, overflow-x visible)"
-        },
-        {
-          "check": "element-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "detail": "<button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Piano\" overflows horizontally (scrollWidth 19 > clientWidth 12, overflow-x visible)"
-        },
-        {
-          "check": "element-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "detail": "<button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Other\" overflows horizontally (scrollWidth 19 > clientWidth 12, overflow-x visible)"
-        },
-        {
-          "check": "small-tap-target",
-          "issue": "Tap target too small",
-          "severity": "warning",
-          "detail": "14x51 tap target on 6 control(s) — e.g. <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Guitar\", <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Bass\", <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Drums\" (+3 more)"
-        }
-      ],
-      "analyzedAt": "2026-11-11T20:25:57.763Z",
-      "gaps": [
-        {
-          "id": "/session/play::layout-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "source": "deterministic",
-          "evidence": [
-            "[element-overflow] <div.flex-row.items-baseline.justify-between> \"Pitch targetsTab…\" overflows horizontally (scrollWidth 85 > clientWidth 80, overflow-x visible)",
-            "[element-overflow] <div.mt-2.5.flex-row.items-end> overflows horizontally (scrollWidth 170 > clientWidth 80, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Guitar\" overflows horizontally (scrollWidth 20 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Drums\" overflows horizontally (scrollWidth 22 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Vocals\" overflows horizontally (scrollWidth 21 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Piano\" overflows horizontally (scrollWidth 19 > clientWidth 12, overflow-x visible)"
-          ],
-          "suggestedFix": {
-            "approach": "Add flex-shrink to overflowing children, fix container sizing, or overflow-hidden on the container.",
-            "allowed": "container/layout props only"
-          }
-        },
-        {
-          "id": "/session/play::small-tap-target",
-          "issue": "Tap target too small",
-          "severity": "warning",
-          "source": "deterministic",
-          "evidence": [
-            "[small-tap-target] 14x51 tap target on 6 control(s) — e.g. <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Guitar\", <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Bass\", <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Drums\" (+3 more)"
-          ],
-          "suggestedFix": {
-            "approach": "Increase the control's hit area to at least 28px with padding; keep the visual size if it must stay compact.",
-            "allowed": "padding/size props only"
-          }
-        }
-      ]
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:22:49.159Z",
+      "gaps": []
+    },
+    {
+      "route": "/session/review",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe screenshot shows a computer screen displaying a music library application. The screen is divided into two sections, with the left side showing the main menu and the right side displaying the review section. The review section is open, and it appears to be a review of the music library. The screen also shows a list of options, including \"Export MP3\", \"Export MP3\", and \"Export MP3 files\". The screen is in a dark brown and cream color scheme, which complements the overall design of the application.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:23:22.943Z",
+      "gaps": []
     },
     {
       "route": "/session/slow",
       "viewport": {
-        "description": "[viewport.png]\n\nThe screenshot shows a computer screen displaying a music software interface. The interface is designed with a dark brown and cream color scheme, and it features a menu bar with various options for adjusting the music settings. The screen is divided into two sections, with the left section being the main part of the interface and the right section being a smaller section. The interface is well-organized, and the text is legible, making it easy for the user to navigate and make adjustments to their music settings.\n\nThere are several options available on the screen, including adjusting the speed of the music, changing the volume, and selecting different audio settings. The interface also provides a way to play music, with a button labeled \"Next Play\" at the bottom of the screen. The overall design and layout of the music software interface appear to be well-designed and user-friendly, making it easy for the user to navigate and make adjustments to their music settings.",
+        "description": "[viewport.png]\n\nThe screenshot shows a computer screen displaying a music production software interface. The interface is designed with a dark brown and cream color scheme, and it features a menu bar with various options for adjusting settings and controlling the music production process. The screen is divided into two columns, with the left column containing the settings menu and the right column displaying the options for adjusting the music production process.\n\nThe interface includes a \"Next Play\" button, which is currently at the bottom of the screen. The screen also shows a \"Back\" button located at the bottom left corner. The interface is well-organized, and the text is legible, making it easy for users to navigate and interact with the software.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": {
+        "description": "[content.png]\n\nThe screenshot shows a computer screen displaying a guitar music program. The program is designed for beginners and is available in both English and Spanish. The interface is simple and easy to use, with a clear layout and a clean design. The program features a guitar tuner, a music sheet, and a practice mode, allowing users to learn and practice guitar music effectively. The interface is well-organized, with clearly labeled sections and buttons for easy navigation. The overall appearance of the program is professional and visually appealing, with a harmonious blend of brown and cream colors.",
         "verdict": "pass",
         "defects": []
       },
       "states": {},
-      "deterministicFindings": [
-        {
-          "check": "element-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "detail": "<button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Guitar\" overflows horizontally (scrollWidth 21 > clientWidth 12, overflow-x visible)"
-        },
-        {
-          "check": "element-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "detail": "<button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Drums\" overflows horizontally (scrollWidth 22 > clientWidth 12, overflow-x visible)"
-        },
-        {
-          "check": "element-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "detail": "<button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Vocals\" overflows horizontally (scrollWidth 22 > clientWidth 12, overflow-x visible)"
-        },
-        {
-          "check": "element-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "detail": "<button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Piano\" overflows horizontally (scrollWidth 19 > clientWidth 12, overflow-x visible)"
-        },
-        {
-          "check": "element-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "detail": "<button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Other\" overflows horizontally (scrollWidth 20 > clientWidth 12, overflow-x visible)"
-        },
-        {
-          "check": "small-tap-target",
-          "issue": "Tap target too small",
-          "severity": "warning",
-          "detail": "14x51 tap target on 6 control(s) — e.g. <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Guitar\", <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Bass\", <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Drums\" (+3 more)"
-        }
-      ],
-      "analyzedAt": "2026-11-11T20:27:56.542Z",
-      "gaps": [
-        {
-          "id": "/session/slow::layout-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "source": "deterministic",
-          "evidence": [
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Guitar\" overflows horizontally (scrollWidth 21 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Drums\" overflows horizontally (scrollWidth 22 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Vocals\" overflows horizontally (scrollWidth 22 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Piano\" overflows horizontally (scrollWidth 19 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Other\" overflows horizontally (scrollWidth 20 > clientWidth 12, overflow-x visible)"
-          ],
-          "suggestedFix": {
-            "approach": "Add flex-shrink to overflowing children, fix container sizing, or overflow-hidden on the container.",
-            "allowed": "container/layout props only"
-          }
-        },
-        {
-          "id": "/session/slow::small-tap-target",
-          "issue": "Tap target too small",
-          "severity": "warning",
-          "source": "deterministic",
-          "evidence": [
-            "[small-tap-target] 14x51 tap target on 6 control(s) — e.g. <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Guitar\", <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Bass\", <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Drums\" (+3 more)"
-          ],
-          "suggestedFix": {
-            "approach": "Increase the control's hit area to at least 28px with padding; keep the visual size if it must stay compact.",
-            "allowed": "padding/size props only"
-          }
-        }
-      ]
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:24:41.595Z",
+      "gaps": []
     },
     {
       "route": "/session/study",
       "viewport": {
-        "description": "[viewport.png]\n\nThe screenshot shows a computer screen displaying a music production software interface. The interface is dark brown and cream in color, and it features a study screen with various options and settings. The screen displays a list of options, including a study mode, a study playlist, and a study progress bar. The study mode is currently active, and the study playlist is displayed on the screen. The study progress bar shows that the study is currently in progress, with a total of 844 seconds remaining. The interface also includes a section for the user to navigate and interact with the software.",
+        "description": "[viewport.png]\n\nThe screenshot shows a computer screen displaying a music production software interface. The interface is dark brown and cream in color, and it features a music production screen with various options and settings. The interface is well-organized, with a clear menu bar and a list of options for the user to choose from. The interface also includes a progress bar, which is a useful feature for monitoring the progress of a music production task. The interface is free of any visible errors or issues, and it appears to be functioning properly.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": {
+        "description": "[content.png]\n\nThe screenshot shows a computer screen displaying a music production software interface. The interface is filled with various buttons and options, including a \"Next\" button, a \"Back\" button, and a \"Next Step\" button. The interface also features a \"Sublime\" button, a \"Chord Map\" button, and a \"Chord\" button. The interface is designed to help users create and edit music, with a focus on chord progressions and musical arrangements.\n\nThe interface is well-organized, with each button and option clearly labeled and easy to locate. The dark brown and cream theme complements the overall design, creating a cohesive and visually appealing experience for the user.",
         "verdict": "pass",
         "defects": []
       },
       "states": {},
-      "deterministicFindings": [
-        {
-          "check": "element-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "detail": "<button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Guitar\" overflows horizontally (scrollWidth 21 > clientWidth 12, overflow-x visible)"
-        },
-        {
-          "check": "element-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "detail": "<button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Drums\" overflows horizontally (scrollWidth 22 > clientWidth 12, overflow-x visible)"
-        },
-        {
-          "check": "element-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "detail": "<button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Vocals\" overflows horizontally (scrollWidth 22 > clientWidth 12, overflow-x visible)"
-        },
-        {
-          "check": "element-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "detail": "<button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Piano\" overflows horizontally (scrollWidth 19 > clientWidth 12, overflow-x visible)"
-        },
-        {
-          "check": "element-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "detail": "<button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Other\" overflows horizontally (scrollWidth 20 > clientWidth 12, overflow-x visible)"
-        },
-        {
-          "check": "small-tap-target",
-          "issue": "Tap target too small",
-          "severity": "warning",
-          "detail": "14x51 tap target on 6 control(s) — e.g. <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Guitar\", <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Bass\", <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Drums\" (+3 more)"
-        }
-      ],
-      "analyzedAt": "2026-11-11T20:28:55.229Z",
-      "gaps": [
-        {
-          "id": "/session/study::layout-overflow",
-          "issue": "Layout overflow / clipping",
-          "severity": "warning",
-          "source": "deterministic",
-          "evidence": [
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Guitar\" overflows horizontally (scrollWidth 21 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Drums\" overflows horizontally (scrollWidth 22 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Vocals\" overflows horizontally (scrollWidth 22 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Piano\" overflows horizontally (scrollWidth 19 > clientWidth 12, overflow-x visible)",
-            "[element-overflow] <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Other\" overflows horizontally (scrollWidth 20 > clientWidth 12, overflow-x visible)"
-          ],
-          "suggestedFix": {
-            "approach": "Add flex-shrink to overflowing children, fix container sizing, or overflow-hidden on the container.",
-            "allowed": "container/layout props only"
-          }
-        },
-        {
-          "id": "/session/study::small-tap-target",
-          "issue": "Tap target too small",
-          "severity": "warning",
-          "source": "deterministic",
-          "evidence": [
-            "[small-tap-target] 14x51 tap target on 6 control(s) — e.g. <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Guitar\", <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Bass\", <button.r-cursor-1loqt21.r-touchAction-1otgn73.w-[32%]> \"Drums\" (+3 more)"
-          ],
-          "suggestedFix": {
-            "approach": "Increase the control's hit area to at least 28px with padding; keep the visual size if it must stay compact.",
-            "allowed": "padding/size props only"
-          }
-        }
-      ]
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:26:02.387Z",
+      "gaps": []
+    },
+    {
+      "route": "/session/tune",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe screenshot shows a computer screen displaying a page with a dark brown and cream theme. The screen is divided into two columns, with the left column containing a list of instructions and the right column showing a measurement tool. The instructions are written in black text, while the measurement tool is displayed in a lighter color. The screen also features a clock, a microphone, and a text box. The overall layout and design of the screen suggest that it is a user interface for a computer program or application.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:26:44.170Z",
+      "gaps": []
+    },
+    {
+      "route": "/session/warmup",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe screenshot shows a computer screen with a dark brown and cream theme. The screen displays a message that reads \"Warm-up not available\", indicating that the user's current task is not available or is not working. The message also suggests that the user should continue to the next step in the process. The screen is divided into two columns, with the left column containing the message and the right column displaying the prompt for the user to follow.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:27:18.438Z",
+      "gaps": []
+    },
+    {
+      "route": "/settings",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe screenshot shows a computer screen displaying a computer program or app. The screen is divided into two sections, with the left section being a menu bar and the right section being a main screen. The left section has a dark brown background with a white border, while the right section has a light brown background with a white border. The screen is filled with text and images, and the overall layout appears to be well-organized and easy to navigate.\n\nThere are several buttons on the screen, including a \"Play\" button, a \"Stop\" button, and a \"Playback\" button. The screen also has a \"Practice\" button, which is likely used to navigate through the app or program. The app appears to be a music or audio program, as indicated by the presence of a music player icon. The screen is well-organized and easy to navigate, making it a user-friendly interface.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:28:09.209Z",
+      "gaps": []
+    },
+    {
+      "route": "/settings/analytics",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe screenshot shows a screenshot of a website called Practice Insights. The website appears to be a platform for sharing insights and information, possibly related to a specific field or industry. The website is displayed in a dark brown and cream color scheme, which gives it a professional and sophisticated look. The text on the website is in a standard serif font, making it easy to read. The website is well-organized, with a clear navigation bar and a search bar for easy access to specific information. The website also has a clear and clean layout, which contributes to its overall user-friendliness and effectiveness.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:28:47.945Z",
+      "gaps": []
+    },
+    {
+      "route": "/settings/feedback",
+      "viewport": {
+        "description": "[viewport.png]\n\nThe screenshot shows a screenshot of a website's feedback form. The form is displayed on a dark brown background, and it appears to be in a standard layout with a header, a footer, and a main body. The feedback form is filled with text, and it seems to be in a standard font size and style. The feedback form is not broken, and the colors of the text and the background match the dark brown and cream theme of the website. There are no errors or issues visible in the screenshot.",
+        "verdict": "pass",
+        "defects": []
+      },
+      "content": null,
+      "states": {},
+      "deterministicFindings": [],
+      "analyzedAt": "2026-12-02T15:29:24.715Z",
+      "gaps": []
     }
   ],
   "designSystem": {
@@ -498,5 +429,5 @@
     "components": "AnimatedPressable, NoiseOverlay, WoodGradient, lucide-react-native",
     "animation": "react-native-reanimated, spring/timing presets in src/constants/animations.ts"
   },
-  "isComplete": false
+  "isComplete": true
 }

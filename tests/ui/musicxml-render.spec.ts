@@ -21,7 +21,7 @@ async function gotoCorpus(page: Page, name: string) {
 }
 
 for (const name of CORPUS) {
-  test(`MusicXML corpus renders without crash: ${name}`, async ({ page }) => {
+  test(`@visual MusicXML corpus renders without crash: ${name}`, async ({ page }) => {
     // First test pays for the cold Metro bundle; give it headroom.
     test.setTimeout(120_000)
 

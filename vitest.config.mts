@@ -26,8 +26,8 @@ export default defineConfig({
       // flip the shared client to client.native.ts (expo-sqlite) in every test.
       // Pin the TypeScript resolution (client.ts -> web impl); the contract suite
       // imports client.native / client.web explicitly and is unaffected.
-      '@/src/db/client': path.resolve(__dirname, 'src/db/client.ts'),
-      '@': path.resolve(__dirname),
+      '@/src/db/client': path.resolve(import.meta.dirname, 'src/db/client.ts'),
+      '@': path.resolve(import.meta.dirname),
     },
   },
 })

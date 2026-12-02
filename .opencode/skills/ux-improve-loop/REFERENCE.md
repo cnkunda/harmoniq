@@ -88,6 +88,22 @@ Gap ids are `"<route>::<slug>"`; slugs are printed by `--help` (layout-overflow,
 
 `ux:improve` seeds the app state (`UX_AUDIT_SEED=1`): API mocked, IndexedDB seeded — no FastAPI backend needed, deterministic screens.
 
+### Seeded session screenshots (song + stems)
+
+The seed writes the **offline bundled demo lesson** (`getDemoLesson()` in `src/demo/demoLesson.ts`) into
+IndexedDB (`lesson_cache` + `lessons`), so `hydrateWebLessonStore` restores it on every route reload.
+Session screens therefore render the real UI: 6 `bundled://` stems (30s WAV), a GP5 tab per section,
+chords, solo notes, and beat/bar grids — not the `"No song loaded"` empty state. The seed also writes
+coherent sessions, skill nodes, a practice plan, and a review snapshot for `/review-archive/demo-session`.
+
+- `route-capture` seeds by default; set `UX_AUDIT_SEED=0` only when deliberately auditing empty states.
+- For `requiresLesson` / `requiresStems` routes the capture **fails loudly** if the page shows
+  `"No song loaded"` or has no stem mixer, so moondream never audits blank session pages.
+- Session routes get a second screenshot, `content.png`, scrolled to the stem mixer (the internal
+  `ScrollView` keeps the core cards below the fold). `viewport.png` is the top view; both are analyzed.
+- The requested reference song (`Never — Nonso Amadi`, the YouTube link) is seeded as the tracked
+  in-progress analysis job; the session audio itself stays the deterministic bundled demo.
+
 ## Pre-commit autonomy (guard + hook)
 
 The full loop (~60-90 min) is too slow to gate commits. Two faster mechanisms exist:
@@ -122,6 +138,22 @@ EOF
 # 4. Sanity check — expect: ★ Ollama: ollama/moondream:latest: OK
 wsl.exe python3 /home/kunda/vision-tool/vision_proxy.py /mnt/c/workspace/harmoniq/artifacts/playwright/screenshots/root/viewport.png
 ```
+
+**Windows Ollama + WSL proxy bridge (this workstation):** if Ollama runs on Windows (port 11434) but the
+WSL proxy cannot reach the host (firewall / no mirrored networking), start a WSL Ollama that reads the
+Windows model cache instead of re-downloading ~1.7 GB:
+
+```bash
+# WSL — verify the model is visible, then serve on the loopback the proxy expects
+OLLAMA_MODELS=/mnt/c/Users/<WindowsUser>/.ollama/models \
+  setsid nohup ~/ollama/bin/ollama serve > ~/ollama-serve.log 2>&1 < /dev/null &
+curl -s http://127.0.0.1:11434/api/tags | head -c 200   # expect moondream:latest
+wsl.exe bash -lc '~/ollama/bin/ollama list'
+```
+
+The proxy reports backend health per run (`★ Ollama ... OK`); if Gemini/HF fallbacks appear in the log,
+Ollama is still the authoritative judge for the loop. In one clean seeded run every screenshot reported
+`★ Ollama: ollama/moondream:latest: OK`.
 
 Proxy timeouts already raised for CPU inference (backups: `~/vision-tool/*.bak-ux158`):
 `FAST_TIMEOUT = 330`, `call_ollama` `urlopen timeout=360`, `options.num_predict = 220` — the stock
@@ -182,8 +214,12 @@ Notes:
 }
 ```
 
-`ux-improve-state.json` additionally tracks `resolvedGapIds`, `newGapIds`, and `remainingGapIds`
-(diffed against the previous report) so iteration progress is visible.
+`routes[].content` is the vision result for the scrolled primary-content screenshot on session routes
+(`null` on other routes). `ux-improve-state.json` additionally tracks `resolvedGapIds`, `newGapIds`, and
+`remainingGapIds` (diffed against the previous report) so iteration progress is visible.
+
+A manifest entry with `seeded: false` is rejected by the loop — recapture with `UX_AUDIT_SEED=1`
+before analyzing.
 
 ## Fix guidance per gap type (cosmetic only — no functional changes)
 

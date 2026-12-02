@@ -62,7 +62,10 @@ import { formatJournalPlainText } from '@/src/settings/formatJournalExport'
 import { deriveSkillNodeAfterSession } from '@/src/spaced/sm2'
 import { computeSkillMutations, type NoteAccuracyBeats } from '@/src/session/skillMutator'
 import { buildFeedbackStats } from '@/src/utils/feedback'
+import { createLogger } from '@/src/utils/logger'
 import type { LessonJSON, TasteProfilePayload } from '@/src/types'
+
+const log = createLogger('[db/web]')
 
 const skillNodes = new Map<string, SkillNodeRow>()
 /** Newest-first (matches native `ORDER BY date DESC`). */
@@ -278,7 +281,7 @@ export async function initDb(): Promise<void> {
           }
         }
       } catch (e) {
-        if (__DEV__) console.warn('[db/web] IndexedDB init failed — using memory only', e)
+        if (__DEV__) log.warn('IndexedDB init failed — using memory only', e)
         setHarmoniqIdbHandle(null)
       }
       seedWebSkillNodes()

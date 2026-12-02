@@ -13,6 +13,9 @@ import { colors } from '@/src/constants/colors'
 import { loadMentorView, type MentorView } from '@/src/progress/mentorNote'
 import type { PulseAccuracyPoint } from '@/src/progress/pulseData'
 import { useSessionPrefsStore } from '@/src/stores/sessionPrefsStore'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[Mentor]')
 
 function formatShortDate(value: string): string {
   const parsed = new Date(value)
@@ -118,7 +121,7 @@ export function MentorSection() {
         setView(next)
         hasLoadedRef.current = true
       } catch (error) {
-        console.error('[Mentor] unexpected view load error', error)
+        log.error('unexpected view load error', error)
         setView({
           kind: 'error',
           message: error instanceof Error ? error.message : 'Mentor could not load.',

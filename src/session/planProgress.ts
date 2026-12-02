@@ -24,8 +24,10 @@ import type {
   PracticePlanPayload,
   ScoreResult,
 } from '@/src/types'
+import { createLogger } from '@/src/utils/logger'
 
 const LOG_PREFIX = '[planProgress]'
+const log = createLogger(LOG_PREFIX)
 
 function createId(): string {
   return globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(16).slice(2)}`
@@ -78,7 +80,7 @@ async function finalizePlan(plan: PracticePlanPayload): Promise<void> {
       await step()
     } catch (e) {
       persistenceFailed = true
-      console.error(`${LOG_PREFIX} failed to ${label}`, e)
+      log.error(`failed to ${label}`, e)
     }
   }
 
@@ -138,7 +140,7 @@ export async function completePracticePlanSlot(args: {
   }
   const slot = plan.slots[args.slotIndex]
   if (!slot) {
-    console.error(`${LOG_PREFIX} missing slot ${args.slotIndex} in active plan`)
+    log.error(`missing slot ${args.slotIndex} in active plan`)
     args.router.replace('/(tabs)')
     return
   }
@@ -189,7 +191,7 @@ export async function completePracticePlanSlot(args: {
         adaptationLog = usePlanStore.getState().adaptationLog
       }
     } catch (e) {
-      console.error(`${LOG_PREFIX} adaptation failed; continuing with current plan`, e)
+      log.error('adaptation failed; continuing with current plan', e)
       const noop: PlanAdaptationPayload = {
         slot_id: slot.slot_id,
         action: 'none',

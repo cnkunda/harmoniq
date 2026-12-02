@@ -314,6 +314,9 @@ function parseVisionVerdict(description) {
 async function analyzeRoute(entry) {
   const dir = entry.directory;
   const viewportResult = await analyzeScreenshot(path.join(dir, "viewport.png"));
+  const contentResult = entry.contentScreenshot
+    ? await analyzeScreenshot(entry.contentScreenshot)
+    : null;
   const stateResults = {};
   if (entry.stateScreenshots) {
     for (const [state, screenshotPath] of Object.entries(entry.stateScreenshots)) {
@@ -329,6 +332,7 @@ async function analyzeRoute(entry) {
   return {
     route: entry.route,
     viewport: annotate(viewportResult),
+    content: contentResult ? annotate(contentResult) : null,
     states: Object.fromEntries(
       Object.entries(stateResults).map(([k, v]) => [k, annotate(v)]),
     ),
@@ -367,7 +371,8 @@ function deriveGaps(analysis) {
     }
   };
 
-  const visionResults = [analysis.viewport, ...Object.values(analysis.states)];
+  const visionResults = [analysis.viewport, analysis.content, ...Object.values(analysis.states)]
+    .filter(Boolean);
   for (const result of visionResults) {
     if (!result || !result.defects) continue;
     for (const defect of result.defects) {
@@ -641,6 +646,12 @@ async function guardRun() {
     runPlaywrightCapture();
     if (!existsSync(CAPTURE_MANIFEST)) throw new Error("capture produced no manifest");
     const entries = JSON.parse(readFileSync(CAPTURE_MANIFEST, "utf-8"));
+    const unseeded = entries.filter((entry) => entry.seeded === false);
+    if (unseeded.length > 0) {
+      throw new Error(
+        `unseeded capture for ${unseeded.map((entry) => entry.route).join(", ")} — rerun with UX_AUDIT_SEED=1`,
+      );
+    }
 
     const waivers = loadWaivers();
     const allGaps = [];
@@ -784,6 +795,15 @@ Output:
   }
 
   const entries = JSON.parse(readFileSync(CAPTURE_MANIFEST, "utf-8"));
+
+  const unseeded = entries.filter((entry) => entry.seeded === false);
+  if (unseeded.length > 0) {
+    console.error(
+      `[loop] Refusing to analyze an unseeded capture: ${unseeded.map((entry) => entry.route).join(", ")}`,
+    );
+    console.error("[loop] Session screens would only show empty states. Re-run with UX_AUDIT_SEED=1.");
+    process.exit(1);
+  }
 
   // Orphaned vision_proxy processes from a previous timed-out run keep
   // burning CPU inside WSL — killing wsl.exe does not kill the Linux-side

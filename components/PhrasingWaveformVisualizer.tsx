@@ -6,6 +6,9 @@ import { peaksFromAudioUint8 } from '@/src/audio/peaksFromAudio'
 import { colors } from '@/src/constants/colors'
 import type { GhostReferenceRow } from '@/src/db/types'
 import type { BeatGrid, ScoreResult } from '@/src/types'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[PhrasingWaveformVisualizer]')
 
 const BINS = 96
 
@@ -107,7 +110,7 @@ export function PhrasingWaveformVisualizer({ score, ghostRow, beatGrid, playback
       } catch (e) {
         if (!cancelled) {
           setGhostErr('Ghost file missing or unreadable.')
-          console.warn('[PhrasingWaveformVisualizer] ghost peaks failed', e)
+          log.warn('ghost peaks failed', e)
         }
       }
     }

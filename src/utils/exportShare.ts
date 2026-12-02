@@ -2,6 +2,9 @@ import { Buffer } from 'buffer'
 import * as FileSystem from 'expo-file-system/legacy'
 import * as Sharing from 'expo-sharing'
 import { Platform } from 'react-native'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[exportShare]')
 
 function parseContentDispositionFilename(header: string | null): string | null {
   if (!header?.trim()) return null
@@ -83,7 +86,7 @@ async function readDownloadErrorDetail(uri: string, status: number): Promise<str
     const parsed = JSON.parse(body) as { detail?: unknown }
     if (typeof parsed.detail === 'string' && parsed.detail.trim()) return parsed.detail
   } catch (e) {
-    console.warn('[exportShare] could not read export error body', e)
+    log.warn('could not read export error body', e)
   }
   return `Export failed (HTTP ${status}).`
 }
@@ -107,7 +110,7 @@ export async function downloadAndShareExport(params: {
   if (result.status < 200 || result.status >= 300) {
     const detail = await readDownloadErrorDetail(result.uri, result.status)
     await FileSystem.deleteAsync(result.uri, { idempotent: true }).catch((e) => {
-      console.warn('[exportShare] could not remove failed export file', e)
+      log.warn('could not remove failed export file', e)
     })
     throw new Error(detail)
   }

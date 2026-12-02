@@ -29,6 +29,9 @@ import {
   type SessionLessonPair,
 } from '@/src/progress/pulseData'
 import type { LessonJSON } from '@/src/types'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[Pulse]')
 
 export default function PulseScreen() {
   const tabInset = useTabContentInset()
@@ -83,7 +86,7 @@ export default function PulseScreen() {
         if (selectedJobId && lessonByJob.get(selectedJobId)) setPreviewDemo(false)
       } catch (error) {
         const message = error instanceof Error ? error.message : 'Unknown error'
-        console.error('[Pulse] could not load pulse data', error)
+        log.error('could not load pulse data', error)
         toast.error(`Could not load Chord Pulse: ${message}`)
         if (!cancelled) setLoadError(message)
       } finally {

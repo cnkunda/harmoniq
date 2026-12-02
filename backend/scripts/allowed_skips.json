@@ -1,0 +1,105 @@
+{
+  "description": "Unexplained test skips fail CI. Each pattern is matched with re.search against the pytest JUnit skip message. Add an entry only after confirming the skip is an intentional optional-dependency or environment gate.",
+  "allowed": [
+    {
+      "pattern": "^could not import 'guitarpro'",
+      "reason": "Optional guitarpro extra is not installed in CI; GP5/MusicXML bridge tests gate on it."
+    },
+    {
+      "pattern": "^could not import 'tensorflow'",
+      "reason": "TensorFlow is optional for local-only model/conversion tests."
+    },
+    {
+      "pattern": "^could not import 'celery'",
+      "reason": "Celery is optional; queue tests gate on the installed worker stack."
+    },
+    {
+      "pattern": "^could not import 'prometheus_client'",
+      "reason": "Prometheus metrics are an optional install."
+    },
+    {
+      "pattern": "^could not import 'librosa'",
+      "reason": "librosa is an optional audio-analysis dependency."
+    },
+    {
+      "pattern": "^ffmpeg not available",
+      "reason": "ffmpeg-guarded audio tests. CI installs ffmpeg and already fails on this skip via the dedicated guard step."
+    },
+    {
+      "pattern": "^Flex ops inference not available in this env",
+      "reason": "The standard TFLite interpreter lacks Flex ops; Android/deployment builds cover Flex."
+    },
+    {
+      "pattern": "^tab artifacts absent",
+      "reason": "Tab artifacts depend on the optional librosa/tab pipeline in this environment."
+    },
+    {
+      "pattern": "^musicxml-harmoniq\\.xsd not present in fixtures",
+      "reason": "The MusicXML XSD fixture is optional; DTD validation covers the default path."
+    },
+    {
+      "pattern": "^GuitarSet CQT features not available",
+      "reason": "GuitarSet test data is gitignored and not downloaded in CI."
+    },
+    {
+      "pattern": "^GuitarSet audio files not available",
+      "reason": "GuitarSet audio is gitignored and not downloaded in CI."
+    },
+    {
+      "pattern": "^MT3 model server is not available",
+      "reason": "MT3 checkpoint/JAX stack is not installed in CI."
+    },
+    {
+      "pattern": "^MT3 dependencies not installed",
+      "reason": "MT3 extra is optional and not installed in CI."
+    },
+    {
+      "pattern": "^No MT3 events for ",
+      "reason": "GuitarSet accuracy evaluation skipped a track with no decoded MT3 events in this environment."
+    },
+    {
+      "pattern": "^No solo notes decoded for ",
+      "reason": "GuitarSet solo evaluation skipped a track with no decoded notes in this environment."
+    },
+    {
+      "pattern": "^No ground truth onsets for ",
+      "reason": "GuitarSet solo evaluation skipped a track without ground-truth onsets."
+    },
+    {
+      "pattern": "^node binary not available",
+      "reason": "AlphaTab Node bridge requires node on PATH."
+    },
+    {
+      "pattern": "^backend/node_modules/@coderline/alphatab not installed",
+      "reason": "AlphaTab Node bridge requires backend npm install."
+    },
+    {
+      "pattern": "^AlphaTab bridge script missing at ",
+      "reason": "AlphaTab prerender bridge script is optional in stripped checkouts."
+    },
+    {
+      "pattern": "^AlphaTab corpus check script missing at ",
+      "reason": "AlphaTab corpus checker is optional in stripped checkouts."
+    },
+    {
+      "pattern": "^librosa not available",
+      "reason": "Instrument-confusion tests gate on librosa."
+    },
+    {
+      "pattern": "^jam reference tab not found",
+      "reason": "Jam reference tab fixture only exists in a full repo checkout."
+    },
+    {
+      "pattern": "^No chord events found \\(unexpected\\)",
+      "reason": "Bass-detection test skips when the generated sample has no chord events."
+    },
+    {
+      "pattern": "^No G:7 chord found in timeline",
+      "reason": "Bass-detection test skips when the generated sample lacks the target chord."
+    },
+    {
+      "pattern": "^No C:maj chord found",
+      "reason": "Bass-detection test skips when the generated sample lacks the target chord."
+    }
+  ]
+}

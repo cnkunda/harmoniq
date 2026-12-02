@@ -4,6 +4,9 @@ import { fetchTheoryAnnotation } from '@/src/api/analyze'
 import { getChordFunction } from '@/src/music/chordFunction'
 import type { LessonJSON } from '@/src/types'
 import { getLessonWideChordEvents } from '@/src/utils/lessonChordTimeline'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[Theory]')
 
 export type TheoryAnnotation = {
   chordName: string
@@ -62,7 +65,7 @@ export function useTheoryAnnotation(args: {
           rationale: response.rationale,
         })
       } catch (e) {
-        console.error('Failed to fetch theory annotation:', e)
+        log.error('Failed to fetch theory annotation:', e)
         // Set fallback annotation without rationale
         setAnnotation({
           chordName: currentChordEvent.chord,

@@ -42,6 +42,9 @@ import type {
     TabThemeColors,
 } from '@/types/tabMessage'
 import { decodeTabMessage, encodeTabMessage } from '@/types/tabMessage'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[AlphaTabWebView]')
 
 const HARNESS_HTML = require('../assets/alphatab-harness/index.html') as number
 
@@ -408,7 +411,7 @@ export const AlphaTabWebView = forwardRef<AlphaTabSurfaceRef, AlphaTabWebViewPro
         if (msg.type === 'smartScrollSeekResult') {
           // Log seek timing for diagnostics (optional)
           if (msg.estimatedSeekMs > 50) {
-            console.warn('[AlphaTabWebView] SmartScroll seek exceeded 50ms:', msg.estimatedSeekMs)
+            log.warn('SmartScroll seek exceeded 50ms:', msg.estimatedSeekMs)
           }
           return
         }

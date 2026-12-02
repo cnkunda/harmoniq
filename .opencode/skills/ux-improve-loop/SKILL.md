@@ -34,6 +34,9 @@ this file.
 1. Start the dev server if needed: `npm run web` (or let Playwright auto-start it; first start ~3 min).
    **Trap:** Metro in CI mode serves a stale bundle — after editing app code, restart Expo (`-c`) or runs will show pre-fix classes.
 2. Run guard (pre-commit) or the full loop (see commands above).
+   **Seeded session data:** the seed loads the bundled demo lesson (real stems + GP5 tab), so session
+   screens must show the song/mixer — never `"No song loaded"`. Capture fails loudly if they don't.
+   Session routes also get a scrolled `content.png`; moondream analyzes it alongside the top viewport.
 3. Read gaps from `allGapsByRoute`: each gap has stable `id` (`<route>::<slug>`), `severity`, `source` (`deterministic` = DOM-measured, authoritative; `vision` = advisory), `evidence`, `suggestedFix`.
 4. For each error/warning gap: inspect the route's source file (`sourceFiles` field) and fix cosmetically using design tokens (wood/amber/cream palette, Playfair Display/DM Sans/JetBrains Mono, `AnimatedPressable`, NativeWind classes). Then typecheck, and re-run guard or verify.
 5. False positives / accepted design decisions get waived ONCE with a specific reason (persisted in `docs/audit/ux-waivers.json`):

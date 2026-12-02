@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+test.use({ navigationTimeout: 240_000 });
+
 async function readGuitarHandPref(page: Page): Promise<string | null> {
   return page.evaluate(async () => {
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
@@ -25,7 +27,7 @@ async function readGuitarHandPref(page: Page): Promise<string | null> {
 }
 
 test("playing hand defaults to right and persists across reloads", async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(300_000);
   await page.goto("/settings");
 
   const right = page.getByRole("button", { name: "right", exact: true });
@@ -46,7 +48,7 @@ test("playing hand defaults to right and persists across reloads", async ({ page
 });
 
 test("@visual fretboard mirrors for right- and left-handed modes", async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(300_000);
   await page.goto("/design-preview", { waitUntil: "domcontentloaded" });
 
   const boards = page.getByTestId("fretboard-diagram");

@@ -93,7 +93,7 @@ export const TabViewport = forwardRef<AlphaTabSurfaceRef, TabViewportProps>(
           className={`min-h-8 items-center justify-center rounded-full border px-2.5 py-1.5 ${active ? pillActiveBase : pillBase}`}
           accessibilityRole="button"
         >
-          <Text className={`font-sans-medium text-[10px] uppercase tracking-wide ${active ? 'text-amber-accent' : mutedTextColor}`}>{label}</Text>
+          <Text className={`font-sans-medium text-[10px] uppercase tracking-wide ${active ? 'text-wood-900' : mutedTextColor}`}>{label}</Text>
         </AnimatedPressable>
       )
     }
@@ -116,7 +116,7 @@ export const TabViewport = forwardRef<AlphaTabSurfaceRef, TabViewportProps>(
                 </Text>
               )}
               {songMeta?.tempoBpm ? (
-                <Text className="font-sans text-[10px] leading-tight text-amber-accent/80">
+                <Text className={`font-sans text-[10px] leading-tight ${isLight ? 'text-wood-600' : 'text-amber-accent/80'}`}>
                   {Math.round(songMeta.tempoBpm)} BPM
                 </Text>
               ) : null}

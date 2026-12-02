@@ -10,6 +10,10 @@
  * `clearOnAudioReady` / `isRecording`).
  */
 
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[WebMicRecorder]')
+
 const WORKLET_PROCESSOR_NAME = 'harmoniq-chord-recorder'
 
 /**
@@ -166,8 +170,8 @@ export class WebMicRecorder {
         ? new LinearResampler(this.context.sampleRate, config.sampleRate)
         : null
     if (this.resampler) {
-      console.warn(
-        `[WebMicRecorder] AudioContext sampleRate ${this.context.sampleRate}Hz != ${config.sampleRate}Hz; resampling`,
+      log.warn(
+        `AudioContext sampleRate ${this.context.sampleRate}Hz != ${config.sampleRate}Hz; resampling`,
       )
     }
 

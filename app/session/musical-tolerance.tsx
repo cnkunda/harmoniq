@@ -9,6 +9,9 @@ import { colors } from '@/src/constants/colors'
 import { setAppPref } from '@/src/db/client'
 import { PREF_MUSICAL_TOLERANCE_MODE } from '@/src/db/schema'
 import type { MusicalToleranceMode } from '@/src/types'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[musical-tolerance]')
 
 const TOLERANCE_ICON = {
   expressive: Feather,
@@ -24,7 +27,7 @@ export default function MusicalToleranceScreen() {
     setBusy(true)
     try {
       await setAppPref(PREF_MUSICAL_TOLERANCE_MODE, mode)
-      console.info('[musical-tolerance] saved', mode)
+      log.info('saved', mode)
       router.replace('/session/study')
     } finally {
       setBusy(false)

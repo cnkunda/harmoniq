@@ -11,6 +11,9 @@ import { computeEngagementMetrics, type EngagementMetrics } from '@/src/analytic
 import { colors } from '@/src/constants/colors'
 import { getUserFeedbackStats, listAnalyticsEvents } from '@/src/db/client'
 import type { AnalyticsEventRow, UserFeedbackStats } from '@/src/db/types'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[insights]')
 
 const EMPTY_FEEDBACK_STATS: UserFeedbackStats = {
   total: 0,
@@ -54,7 +57,7 @@ export default function PracticeInsightsScreen() {
     let cancelled = false
     void (async () => {
       await flushAnalytics().catch((e) => {
-        console.warn('[insights] analytics flush skipped', e instanceof Error ? e.message : String(e))
+        log.warn('analytics flush skipped', e instanceof Error ? e.message : String(e))
       })
       try {
         const [analyticsRows, stats] = await Promise.all([listAnalyticsEvents(), getUserFeedbackStats()])

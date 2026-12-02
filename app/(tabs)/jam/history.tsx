@@ -16,6 +16,9 @@ import type { JamSnapshotRow } from '@/src/db/types'
 import { buildJamPracticeHref, resolveJamPracticeTrack } from '@/src/jam/jamPracticeTrack'
 import { parseStoredPhrases, retryJamSummary } from '@/src/jam/jamSummaryRunner'
 import { useTabContentInset } from '@/src/layout/useTabContentInset'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[JamHistory]')
 
 type SelectedSummary = {
   row: JamSnapshotRow
@@ -31,7 +34,7 @@ function parseBundle(raw: string | null): JamSummaryBundle | null {
   try {
     return JSON.parse(raw) as JamSummaryBundle
   } catch (e) {
-    console.warn('[JamHistory] could not parse summary bundle', e)
+    log.warn('could not parse summary bundle', e)
     return null
   }
 }
@@ -93,7 +96,7 @@ export default function JamHistoryScreen() {
         const snapshots = await listJamSnapshots()
         if (!cancelled) setRows(snapshots)
       } catch (e) {
-        console.error('[JamHistory] could not load jam snapshots', e)
+        log.error('could not load jam snapshots', e)
         toast.error('Could not load jam history.')
       } finally {
         if (!cancelled) setLoading(false)

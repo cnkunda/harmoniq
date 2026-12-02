@@ -84,9 +84,13 @@ import type {
 } from '@/src/db/types'
 import { formatJournalPlainText } from '@/src/settings/formatJournalExport'
 import { buildFeedbackStats } from '@/src/utils/feedback'
+import { createLogger } from '@/src/utils/logger'
 import { deriveSkillNodeAfterSession } from '@/src/spaced/sm2'
 import { computeSkillMutations, type NoteAccuracyBeats } from '@/src/session/skillMutator'
 import type { LessonJSON, TasteProfilePayload } from '@/src/types'
+
+const logNative = createLogger('[db/native]')
+const logDb = createLogger('[db]')
 
 type DbHandle = Awaited<ReturnType<typeof SQLite.openDatabaseAsync>>
 
@@ -196,7 +200,7 @@ async function applyMigrations(): Promise<void> {
       logMigration({ version, success: true }, 'native')
     } catch (e) {
       const error = e instanceof Error ? e.message : String(e)
-      console.error(`[db/native] Migration v${version} failed, attempting rollback: ${error}`)
+      logNative.error(`Migration v${version} failed, attempting rollback: ${error}`)
       
       try {
         const rollbackStatements = Array.isArray(downSql) ? downSql : [downSql]
@@ -486,7 +490,7 @@ export async function initDb(): Promise<void> {
     try {
       await dedupeLessonsInDb()
     } catch (e) {
-      if (__DEV__) console.warn('[db/native] lesson dedupe failed', e)
+      if (__DEV__) logNative.warn('lesson dedupe failed', e)
     }
   }
 }
@@ -643,7 +647,7 @@ export async function getLatestSessionSnippetForNode(nodeId: string): Promise<No
     )
     return row ?? null
   } catch (e) {
-    if (__DEV__) console.warn('[db] getLatestSessionSnippetForNode failed', nodeId, e)
+    if (__DEV__) logDb.warn('getLatestSessionSnippetForNode failed', nodeId, e)
     return null
   }
 }
@@ -1488,7 +1492,7 @@ export async function getLatestGhostReference(jobId: string, sectionIndex: numbe
       ghost_recording_mime: row.ghost_recording_mime ?? null,
     }
   } catch (e) {
-    if (__DEV__) console.warn('[db] getLatestGhostReference failed', jid, sectionIndex, e)
+    if (__DEV__) logDb.warn('getLatestGhostReference failed', jid, sectionIndex, e)
     return null
   }
 }

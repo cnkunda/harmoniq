@@ -40,7 +40,7 @@ coverage.py 7.17.2. Gates use the one-decimal floor of the measurement.
 
 The backend gate uses coverage.py's combined line+branch total with
 `precision = 2`; the frontend gate compares raw percentages. Threshold values
-live in `vitest.config.ts` and `backend/pyproject.toml` — those are the source
+live in `vitest.config.mts` and `backend/pyproject.toml` — those are the source
 of truth, this table is documentation.
 
 ## Scope and exclusions
@@ -62,7 +62,7 @@ After a deliberate coverage improvement:
 
 1. Run both commands above and capture the totals.
 2. Lower the buffer to the new one-decimal floor
-   (`floor(measured * 10) / 10`) in `vitest.config.ts` and
+   (`floor(measured * 10) / 10`) in `vitest.config.mts` and
    `backend/pyproject.toml`.
 3. Update the table and the measurement date here.
 

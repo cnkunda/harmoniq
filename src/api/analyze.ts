@@ -6,6 +6,7 @@ import type { SkillNodeRow } from '@/src/db/types'
 import { parseTechniqueRollJson, rollingSessionsWeak } from '@/src/session/skillMutator'
 import type { StemKey } from '@/src/constants/stems'
 import { buildStemsExportUrl } from '@/src/utils/stemExport'
+import { createLogger } from '@/src/utils/logger'
 import type {
   AnalyzeJob,
   CoachHydrationStatusPayload,
@@ -34,6 +35,8 @@ import type {
   SpotifyTasteProfile,
   TasteProfilePayload,
 } from '@/src/types'
+
+const log = createLogger('[analyze]')
 
 export class ApiError extends Error {
   constructor(
@@ -275,7 +278,7 @@ export function connectAnalyzeWebSocket(
             startPollingFallback()
           }
         } catch (e) {
-          console.log('[analyze] WebSocket open failed:', e instanceof Error ? e.message : String(e))
+          log.debug('WebSocket open failed:', e instanceof Error ? e.message : String(e))
           startPollingFallback()
         }
       })
@@ -287,7 +290,7 @@ export function connectAnalyzeWebSocket(
       hooks,
       (err: unknown) => {
         if (settled) return
-        console.log('[analyze] SSE unavailable, falling back to WebSocket:', err instanceof Error ? err.message : String(err))
+        log.debug('SSE unavailable, falling back to WebSocket:', err instanceof Error ? err.message : String(err))
         startWebSocket()
       },
     )
@@ -776,7 +779,7 @@ export function pollAnalyzeJobCancelable(
 
     const cancelSse = startAnalyzeSse(jobId, onStatus, options, hooks, (err) => {
       if (settled) return
-      console.log('[analyze] SSE unavailable, falling back to polling:', err instanceof Error ? err.message : String(err))
+      log.debug('SSE unavailable, falling back to polling:', err instanceof Error ? err.message : String(err))
       startPollingFallback()
     })
     if (cancelSse == null) startPollingFallback()

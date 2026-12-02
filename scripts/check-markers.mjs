@@ -1,5 +1,5 @@
 // Validates that every in-code marker (TODO/FIXME/HACK/XXX/@deprecated) in
-// tracked source carries an M-xx ID registered in techdebt/MARKERS.md.
+// tracked source carries an M-xx ID registered in docs/techdebt/MARKERS.md.
 // Run with `npm run check:markers`; CI runs it in the lint job.
 
 import { readdirSync, readFileSync } from 'node:fs'
@@ -53,7 +53,7 @@ export function findMarkers(text) {
 }
 
 /**
- * Parse the M-xx IDs from the registry table in techdebt/MARKERS.md.
+ * Parse the M-xx IDs from the registry table in docs/techdebt/MARKERS.md.
  *
  * @param {string} markdown
  * @returns {Set<string>}
@@ -85,7 +85,7 @@ export function checkText(filePath, text, registryIds) {
       violations.push({
         file: filePath,
         line: marker.line,
-        message: `${marker.kind} marker has no M-xx tracking ID (register it in techdebt/MARKERS.md)`,
+        message: `${marker.kind} marker has no M-xx tracking ID (register it in docs/techdebt/MARKERS.md)`,
       })
       continue
     }
@@ -94,7 +94,7 @@ export function checkText(filePath, text, registryIds) {
       violations.push({
         file: filePath,
         line: marker.line,
-        message: `${marker.kind} references ${id}, which is not registered in techdebt/MARKERS.md`,
+        message: `${marker.kind} references ${id}, which is not registered in docs/techdebt/MARKERS.md`,
       })
     }
     referenced.add(id)
@@ -135,7 +135,7 @@ export function collectSourceFiles(root = REPO_ROOT) {
  * @param {{ root?: string, registryPath?: string }} [options]
  * @returns {{ violations: Array<{ file: string, line: number, message: string }>, stale: string[] }}
  */
-export function validateTree({ root = REPO_ROOT, registryPath = 'techdebt/MARKERS.md' } = {}) {
+export function validateTree({ root = REPO_ROOT, registryPath = 'docs/techdebt/MARKERS.md' } = {}) {
   const registryIds = parseRegistry(readFileSync(join(root, registryPath), 'utf8'))
   const violations = []
   const referenced = new Set()
@@ -158,7 +158,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     console.error(`[markers] ${violation.file}:${violation.line}: ${violation.message}`)
   }
   for (const id of stale) {
-    console.error(`[markers] techdebt/MARKERS.md: ${id} is registered but not referenced in source`)
+    console.error(`[markers] docs/techdebt/MARKERS.md: ${id} is registered but not referenced in source`)
   }
 
   if (violations.length > 0 || stale.length > 0) {

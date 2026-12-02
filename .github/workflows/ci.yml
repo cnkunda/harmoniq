@@ -39,6 +39,9 @@ jobs:
       - name: Marker tracking
         run: npm run check:markers
 
+      - name: Documentation links and anchors
+        run: npm run check:docs
+
   frontend-tests:
     name: Vitest (all unit tests)
     runs-on: ubuntu-latest
@@ -306,6 +309,7 @@ jobs:
         run: |
           set -o pipefail
           python -m pytest -q -rs \
+            --junitxml=pytest-junit.xml \
             --durations=20 \
             --cov=app \
             --cov-branch \
@@ -369,12 +373,17 @@ jobs:
         run: |
           set -o pipefail
           python -m pytest -q -rs \
+            --junitxml=pytest-junit.xml \
             --durations=20 \
             --cov=app \
             --cov-branch \
             --cov-report=term-missing:skip-covered \
             --cov-report=html:htmlcov \
             --cov-report=xml:coverage.xml | tee pytest.log
+
+      - name: Check skipped tests are documented
+        if: success()
+        run: python scripts/check_skips.py pytest-junit.xml
 
       - name: Upload coverage report
         if: ${{ !cancelled() }}

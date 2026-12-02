@@ -1,6 +1,9 @@
 import type { StemDefinition } from '@/src/audio/mixerTypes'
 
 import { GHOST_STEM_ID } from '@/src/audio/ghostConstants'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[ghostStem.web]')
 
 function getAudioContextClass(): typeof AudioContext {
   const w = globalThis as typeof globalThis & {
@@ -96,7 +99,7 @@ export async function buildPaddedGhostStemBlobUrl(opts: {
     const wav = encodeWavMono(padded, rate)
     return URL.createObjectURL(wav)
   } catch (e) {
-    console.error('[ghostStem.web] pad/re-encode failed', e)
+    log.error('pad/re-encode failed', e)
     return null
   } finally {
     await ctx.close().catch(() => {})

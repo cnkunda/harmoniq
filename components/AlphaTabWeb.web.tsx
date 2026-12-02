@@ -37,6 +37,9 @@ import { base64ToUint8Array } from '@/src/utils/base64ToUint8Array'
 import type { AlphaTabSurfaceRef, NoteEventMessage, SongScoreMeta, TabLoopBarRegion, TabThemeColors } from '@/types/tabMessage'
 
 import type { AlphaTabWebProps } from './AlphaTabWeb.types'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[AlphaTabWeb]')
 
 export type { AlphaTabWebProps } from './AlphaTabWeb.types'
 
@@ -237,8 +240,8 @@ export const AlphaTabWeb = forwardRef<AlphaTabSurfaceRef, AlphaTabWebProps>(
     // Technical detail stays in the console for developers — the UI shows
     // friendly copy instead of raw exception text.
     useEffect(() => {
-      if (bootError) console.warn('[AlphaTabWeb] boot error:', bootError)
-      if (engineError) console.warn('[AlphaTabWeb] engine error:', engineError)
+      if (bootError) log.warn('boot error:', bootError)
+      if (engineError) log.warn('engine error:', engineError)
     }, [bootError, engineError])
     const [soundFontReady, setSoundFontReady] = useState(false)
     const [reloadKey, setReloadKey] = useState(0)
@@ -563,8 +566,8 @@ export const AlphaTabWeb = forwardRef<AlphaTabSurfaceRef, AlphaTabWebProps>(
           if (attempt < MAX_BOUNDS_ATTEMPTS) {
             requestAnimationFrame(() => scrollMasterBarIntoViewImpl(barIndex, attempt + 1))
           } else if (typeof __DEV__ !== 'undefined' && __DEV__) {
-            console.warn(
-              '[AlphaTabWeb] scrollMasterBarIntoView: no bounds for master bar',
+            log.warn(
+              'scrollMasterBarIntoView: no bounds for master bar',
               idx,
               'after',
               MAX_BOUNDS_ATTEMPTS,
@@ -738,7 +741,7 @@ export const AlphaTabWeb = forwardRef<AlphaTabSurfaceRef, AlphaTabWebProps>(
           
           // Log if seek exceeds 50ms threshold
           if (seekMs > 50) {
-            console.warn('[AlphaTabWeb] SmartScroll seek exceeded 50ms:', seekMs)
+            log.warn('SmartScroll seek exceeded 50ms:', seekMs)
           }
           
           // Seek to the bar timestamp
@@ -1443,12 +1446,12 @@ export const AlphaTabWeb = forwardRef<AlphaTabSurfaceRef, AlphaTabWebProps>(
         style={style}
       >
         {(bootError || engineError) && (
-          <View className="border-b border-amber-accent/30 bg-amber-accent/10 px-3 py-2">
-            <Text className="font-sans text-xs text-amber-light">
+          <View className="border-b border-danger/35 bg-danger/10 px-3 py-2">
+            <Text className="font-sans text-xs leading-5 text-wood-700">
               Score preview could not load here. Retry, or open this song in the mobile app.
             </Text>
              <AnimatedPressable onPress={onRetry} className="mt-2 self-start px-2 py-1.5" accessibilityRole="button">
-               <Text className="font-sans-medium text-xs text-amber-accent underline">Retry</Text>
+               <Text className="font-sans-medium text-xs text-wood-900 underline">Retry</Text>
              </AnimatedPressable>
           </View>
         )}
@@ -1526,7 +1529,7 @@ export const AlphaTabWeb = forwardRef<AlphaTabSurfaceRef, AlphaTabWebProps>(
             />
           </div>
         )}
-        {mounted && !soundFontReady ? (
+        {mounted && !soundFontReady && !(bootError || engineError) ? (
           <View className="absolute left-3 right-3 top-3 rounded-lg border border-wood-600/45 bg-wood-800/70 p-3">
             <Text className="mb-2 font-sans text-xs text-cream">Loading instrument sounds…</Text>
             <LoadingSkeleton height={10} borderRadius={6} />

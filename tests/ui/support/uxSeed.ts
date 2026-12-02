@@ -1,65 +1,32 @@
 import type { Page } from "@playwright/test";
 
-const NOW = "2026-10-27T16:00:00.000Z";
-const JOB_ID = "ux-audit-lesson-v1";
+import { DEMO_LESSON_JOB_ID } from "@/src/demo/constants";
+import { getDemoLesson } from "@/src/demo/demoLesson";
 
-const LESSON = {
-  job_id: JOB_ID,
-  song_title: "Midnight Blues",
-  artist: "Harmoniq Studio",
-  style_label: "blues",
-  key: "A minor",
-  key_confidence: 0.93,
-  tempo: 84,
-  tempo_confidence: 0.91,
-  transcription_confidence: 0.82,
-  analysis_audio_role: "guitar_stem",
-  beat_grid: [0, 0.714, 1.428, 2.142, 2.856, 3.57, 4.284, 4.998],
-  bar_timestamps: [0, 2.856, 5.712, 8.568],
-  chord_timeline: {
-    events: [
-      { timestamp: 0, chord: "Am", confidence: 0.94 },
-      { timestamp: 2.856, chord: "Dm", confidence: 0.9 },
-      { timestamp: 5.712, chord: "Am", confidence: 0.92 },
-      { timestamp: 8.568, chord: "E7", confidence: 0.87 },
-    ],
-  },
-  solo_notes: {
-    notes: [
-      { start_time: 0.4, duration: 0.3, pitch: 69, velocity: 84 },
-      { start_time: 0.9, duration: 0.25, pitch: 72, velocity: 80 },
-      { start_time: 1.4, duration: 0.4, pitch: 76, velocity: 88 },
-      { start_time: 2.2, duration: 0.3, pitch: 74, velocity: 82 },
-      { start_time: 3.1, duration: 0.35, pitch: 72, velocity: 78 },
-      { start_time: 4.0, duration: 0.5, pitch: 69, velocity: 90 },
-    ],
-  },
-  sections: [
-    {
-      label: "Intro",
-      start_time_seconds: 0,
-      confidence: 0.91,
-      coach_note: "Let the first phrase breathe — leave space between the pickups.",
-      coach_explanation: "The space makes the Am-to-Dm move feel intentional instead of rushed.",
-    },
-    {
-      label: "Verse",
-      start_time_seconds: 8.568,
-      confidence: 0.86,
-      coach_note: "Aim for an even attack as the phrase climbs toward the E7.",
-      coach_explanation: "Keep the pick angle consistent so the dynamic lift comes from the line, not volume.",
-    },
-  ],
-  stems: {
-    guitar: "jobs/ux-audit-lesson-v1/stems/guitar.wav",
-    bass: "jobs/ux-audit-lesson-v1/stems/bass.wav",
-    drums: "jobs/ux-audit-lesson-v1/stems/drums.wav",
-    vocals: "jobs/ux-audit-lesson-v1/stems/vocals.wav",
-    piano: "jobs/ux-audit-lesson-v1/stems/piano.wav",
-    other: "jobs/ux-audit-lesson-v1/stems/other.wav",
-  },
-  lyrics_aligned: [],
-};
+const NOW = "2026-10-27T16:00:00.000Z";
+const JOB_ID = DEMO_LESSON_JOB_ID;
+const YOUTUBE_URL = "https://www.youtube.com/watch?v=3MlOIWBaSX8&list=RD3MlOIWBaSX8&start_radio=1";
+
+/**
+ * Deterministic session fixture: the offline bundled demo lesson. It ships a
+ * real 30s WAV behind six `bundled://` stems, GP5 tab per section, chord and
+ * solo timelines — so Listen / Study / Slow / Play render the actual session
+ * cards instead of the "No song loaded" empty state.
+ */
+const LESSON = getDemoLesson();
+
+const DEMO_SONG_TITLE = LESSON.song_title;
+const DEMO_ARTIST = LESSON.artist;
+
+const REVIEW_SNAPSHOT = JSON.stringify({
+  pitch_accuracy: 0.78,
+  note_duration_deltas: [0.02, -0.01, 0.04, 0.0],
+  phrasing_score: 0.74,
+  bend_pitch_error_cents: 12,
+  rushing_score: 0.08,
+  node_scores: { pitch_accuracy: 0.78, phrasing: 0.74, timing: 0.81 },
+  waveform_comparison: { user_wav_base64: "", reference_wav_base64: "" },
+});
 
 /** Minimal 0.1s silent mono WAV so stem controls render with a loadable source. */
 function tinyWav(): Buffer {
@@ -90,7 +57,7 @@ const LESSON_ROW = {
   song_title: LESSON.song_title,
   artist: LESSON.artist,
   analyzed_at: "2026-10-26T18:30:00.000Z",
-  section_count: LESSON.sections.length,
+  section_count: LESSON.sections?.length ?? 0,
 };
 
 const SESSIONS = [
@@ -98,16 +65,16 @@ const SESSIONS = [
     id: "demo-session",
     song_title: LESSON.song_title,
     artist: LESSON.artist,
-    section_label: "Intro",
+    section_label: "Main Riff",
     date: "2026-10-26T19:10:00.000Z",
     coach_review: "Strong pocket in the first phrase. Keep the bends relaxed as you move to the verse.",
     pitch_accuracy: 0.78,
     phrasing_score: 0.74,
     nodes_targeted: ["timing", "phrasing"],
-    has_review_snapshot: false,
+    has_review_snapshot: true,
     waveform_user_path: null,
     waveform_ref_path: null,
-    review_snapshot: null,
+    review_snapshot: REVIEW_SNAPSHOT,
     job_id: JOB_ID,
     section_index: 0,
     is_ghost_reference: false,
@@ -120,7 +87,7 @@ const SESSIONS = [
     id: "ux-session-1",
     song_title: LESSON.song_title,
     artist: LESSON.artist,
-    section_label: "Intro",
+    section_label: "Main Riff",
     date: "2026-10-26T19:10:00.000Z",
     coach_review: "Strong pocket in the first phrase. Keep the bends relaxed as you move to the verse.",
     pitch_accuracy: 0.78,
@@ -142,7 +109,7 @@ const SESSIONS = [
     id: "ux-session-2",
     song_title: LESSON.song_title,
     artist: LESSON.artist,
-    section_label: "Verse",
+    section_label: "Fill",
     date: "2026-10-25T17:45:00.000Z",
     coach_review: "Timing settled once you stopped rushing the pickup notes.",
     pitch_accuracy: 0.71,
@@ -254,15 +221,19 @@ const JAM = {
   summary_status: "ready",
 };
 
+// Recent timestamps — a stale job is marked "analysis expired" by the tracked
+// job TTL, which would show a failure card instead of the in-progress state.
+const ANALYSIS_JOB_STARTED_AT = new Date(Date.now() - 60_000).toISOString();
+
 const ANALYSIS_JOBS = [
   {
     jobId: "ux-analysis-job-1",
     sourceKind: "youtube",
-    sourceRef: "https://www.youtube.com/watch?v=ux-audit",
-    title: "Slow Blues Study",
-    artist: null,
-    submittedAt: "2026-10-27T15:48:00.000Z",
-    updatedAt: NOW,
+    sourceRef: YOUTUBE_URL,
+    title: "Never",
+    artist: "Nonso Amadi",
+    submittedAt: ANALYSIS_JOB_STARTED_AT,
+    updatedAt: ANALYSIS_JOB_STARTED_AT,
     status: "processing",
     progress: 0.42,
     stageLabel: "Separating stems…",
@@ -281,10 +252,10 @@ const PREFS = [
   {
     key: "taste_profile_json",
     value: JSON.stringify({
-      style_label: "blues",
+      style_label: LESSON.style_label,
       technique_affinity: ["bending", "vibrato"],
       bpm_comfort_range: [70, 110],
-      song_candidates: ["Midnight Blues"],
+      song_candidates: [DEMO_SONG_TITLE],
       source: "quiz",
     }),
   },
@@ -299,7 +270,7 @@ const PLAN = {
       slot_id: "ux-plan-slot-1",
       slot_type: "song_section",
       duration_seconds: 1500,
-      title: "Midnight Blues — Intro",
+      title: `${DEMO_SONG_TITLE} — Main Riff`,
       coach_intro: "Settle into the pocket before adding the bend.",
       difficulty: 2,
       intent: "practice",
@@ -312,11 +283,11 @@ const DISCOVERY = {
   suggestions: [
     {
       job_id: "ux-recommendation-1",
-      song_title: "Slow Blues Study",
-      artist: "Harmoniq Studio",
-      key: "A minor",
-      style_label: "blues",
-      tempo: 72,
+      song_title: DEMO_SONG_TITLE,
+      artist: DEMO_ARTIST,
+      key: LESSON.key,
+      style_label: LESSON.style_label,
+      tempo: LESSON.tempo,
       reasonLabel: "Matches your recent phrasing focus",
       similarityScore: 0.82,
       techniqueFocus: "bending",
@@ -402,6 +373,31 @@ export async function seedUxAuditState(page: Page): Promise<void> {
 }
 
 export async function installUxAuditApiMocks(page: Page): Promise<void> {
+  // Session screens fetch these on mount; without a mock the network error is
+  // logged and the dev LogBox toast lands in the screenshots.
+  await page.route("**/theory/annotation", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        rationale: "This chord is a stable stepping stone in the seeded key.",
+      }),
+    });
+  });
+  await page.route("**/session/orient-clip", async (route) => {
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        wav_path: "",
+        annotation: "Start with the root note, then add the fifth.",
+        duration: 0,
+        used_placeholder: true,
+        placeholder_reason: "ux audit seed",
+        annotation_source: "template",
+      }),
+    });
+  });
   await page.route("**/lesson-file*", async (route) => {
     await route.fulfill({
       status: 200,

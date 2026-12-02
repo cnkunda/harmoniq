@@ -16,7 +16,10 @@ test.describe.configure({ mode: "serial" });
 test.setTimeout(120_000);
 
 test.beforeEach(async ({ page }) => {
-  if (process.env.UX_AUDIT_SEED !== "1") return;
+  // Seed by default: an unseeded capture silently records empty screens, and
+  // the UX loop/Paper triage then audits screenshots that never showed the app.
+  // Set UX_AUDIT_SEED=0 only when deliberately capturing empty states.
+  if (process.env.UX_AUDIT_SEED === "0") return;
   await installUxAuditApiMocks(page);
   await page.goto("/");
   await waitForUxAuditDb(page);

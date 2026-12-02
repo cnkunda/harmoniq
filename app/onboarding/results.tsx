@@ -27,6 +27,9 @@ import { suggestOnboardingSongs, type SongSuggestion } from '@/src/onboarding/su
 import { useAnalysisJobsStore } from '@/src/stores/analysisJobsStore'
 import { useOnboardingPlacementStore } from '@/src/stores/onboardingPlacementStore'
 import { useSkillStore } from '@/src/stores/skillStore'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[onboarding]')
 
 const RADIAL_R = 78
 const RADIAL_CX = 100
@@ -190,7 +193,7 @@ export default function OnboardingResultsScreen() {
       )
       toast.success(`Started analysis for ${count} song${count === 1 ? '' : 's'}.`)
     } catch (error) {
-      console.error('[onboarding] could not start analysis', error)
+      log.error('could not start analysis', error)
       setAnalysisState('error')
       toast.error('Could not start analysis. You can add these songs later from Home.')
     }

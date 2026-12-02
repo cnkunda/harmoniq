@@ -3,6 +3,9 @@ import { X } from 'lucide-react-native'
 
 import { AnimatedPressable } from '@/components/AnimatedPressable'
 import { colors } from '@/src/constants/colors'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[Study]')
 
 export type TranscriptionUncertaintyBannerProps = {
   stems: Record<string, unknown> | null | undefined
@@ -55,7 +58,7 @@ export function TranscriptionUncertaintyBanner({
                   }`}
                 onPress={() => {
                   onStemRoutingOverrideChange(stemName)
-                  console.log('[Study] stem routing override:', stemName)
+                  log.debug('stem routing override:', stemName)
                 }}
               >
                 <Text

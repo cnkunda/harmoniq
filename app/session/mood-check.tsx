@@ -14,6 +14,9 @@ import {
 } from '@/src/db/schema'
 import { useSessionPrefsStore } from '@/src/stores/sessionPrefsStore'
 import type { MoodState } from '@/src/types'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[mood-check]')
 
 const MOOD_ICON = {
   focused: Target,
@@ -50,7 +53,7 @@ export default function MoodCheckScreen() {
         setAppPref(PREF_MOOD_CHECK_LAST_SHOWN_DAY, day),
         setAppPref(PREF_MOOD_CHECK_LAST_MOOD, nextMood),
       ])
-      console.info('[mood-check] saved', nextMood || 'skip', 'previous=', prev || 'none')
+      log.info('saved', nextMood || 'skip', 'previous=', prev || 'none')
       router.replace(sessionEntryHref(skipTune))
     } finally {
       setBusy(false)

@@ -31,6 +31,9 @@ import type { LessonListRow } from '@/src/db/types'
 import { useSkillStore } from '@/src/stores/skillStore'
 import type { DiscoverySuggestion, LessonJSON, SpotifyPlaybackStatePayload } from '@/src/types'
 import type { AlphaTabSurfaceRef } from '@/types/tabMessage'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[Discover]')
 
 function spotifySearchUrls(query: string): string[] {
   const q = encodeURIComponent(query)
@@ -113,7 +116,7 @@ export default function DiscoverScreen() {
       setSuggestions(response.suggestions)
     } catch (e) {
       setRecsError('Failed to load recommendations')
-      console.error('Discovery error:', e)
+      log.error('Discovery error:', e)
     } finally {
       setRecsLoading(false)
     }

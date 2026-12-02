@@ -299,7 +299,7 @@ export function useChordDetector() {
 
         if (ready.status === 'error') {
           await AudioManager.setAudioSessionActivity(false).catch((e) => {
-            console.warn('[useChordDetector] failed to deactivate audio session:', e)
+            log.warn('failed to deactivate audio session:', e)
           })
           throw new Error(`onAudioReady failed: ${ready.message}`)
         }
@@ -308,7 +308,7 @@ export function useChordDetector() {
         if (started.status === 'error') {
           recorder.clearOnAudioReady()
           await AudioManager.setAudioSessionActivity(false).catch((e) => {
-            console.warn('[useChordDetector] failed to deactivate audio session:', e)
+            log.warn('failed to deactivate audio session:', e)
           })
           throw new Error(`start failed: ${started.message}`)
         }

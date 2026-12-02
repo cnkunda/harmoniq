@@ -2,6 +2,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import type { Page, Request } from "@playwright/test";
 import type { RouteDefinition, UiState } from "../../routes";
+import { hideDevOverlay } from "./hideDevOverlay";
 import { runVisualChecks, type DeterministicFinding } from "./visualChecks";
 
 type CaptureResult = {
@@ -9,9 +10,41 @@ type CaptureResult = {
   directory: string;
   fullPageScreenshot: string;
   viewportScreenshot: string;
+  /** Primary-content screenshot (scrolled to the stem mixer) for session routes. */
+  contentScreenshot?: string;
   stateScreenshots: Partial<Record<UiState, string>>;
   deterministicFindings: DeterministicFinding[];
+  /** False when the capture ran without the UX audit seed. */
+  seeded: boolean;
 };
+
+const SEED_ENABLED = process.env.UX_AUDIT_SEED !== "0";
+
+/**
+ * Session routes are worthless to audit when the seeded lesson did not hydrate:
+ * moondream only sees the "No song loaded" empty state and real cards stay
+ * invisible. Fail the capture loudly instead of feeding blank pages to vision.
+ */
+async function assertSeededRoute(page: Page, route: RouteDefinition): Promise<void> {
+  if (!SEED_ENABLED || (!route.requiresLesson && !route.requiresStems)) return;
+  if (route.requiresLesson) {
+    const noSong = page.getByText("No song loaded", { exact: false });
+    if ((await noSong.count()) > 0) {
+      throw new Error(
+        `[ux-audit] ${route.path} rendered "No song loaded" — the seeded lesson did not hydrate. Refusing to capture an unseeded session screen.`,
+      );
+    }
+  }
+  if (route.requiresStems) {
+    try {
+      await page.getByText("Mixer", { exact: true }).first().waitFor({ state: "visible", timeout: 10_000 });
+    } catch {
+      throw new Error(
+        `[ux-audit] ${route.path} has no stem mixer — the seeded lesson has no loadable stems. Refusing to capture unseeded session data.`,
+      );
+    }
+  }
+}
 
 // Static assets are expected to be re-requested only once; repeated dynamic
 // GETs are the missing-cache signal.
@@ -331,10 +364,13 @@ export async function captureRouteArtifacts(page: Page, route: RouteDefinition):
   let stateScreenshots: Partial<Record<UiState, string>> = {};
   let viewportScreenshot = "";
   let fullPageScreenshot = "";
+  let contentScreenshot: string | undefined;
 
   try {
     await page.goto(routePath, { waitUntil: "domcontentloaded" });
     await waitForPageReady(page);
+    await assertSeededRoute(page, route);
+    await hideDevOverlay(page);
 
     // Viewport is the authoritative capture; full-page is archival only.
     viewportScreenshot = path.join(outputDir, "viewport.png");
@@ -342,6 +378,21 @@ export async function captureRouteArtifacts(page: Page, route: RouteDefinition):
 
     fullPageScreenshot = path.join(outputDir, "full-page.png");
     await page.screenshot({ path: fullPageScreenshot, fullPage: true });
+
+    // Session screens scroll inside an internal container, so the core cards
+    // (stem mixer, scoring) can sit below the fold. Capture a second, scrolled
+    // screenshot for vision so moondream actually sees the seeded session UI.
+    if (route.contentScrollSelector) {
+      const anchor = page.locator(route.contentScrollSelector).first();
+      if ((await anchor.count()) > 0) {
+        // Bring the anchor to the top of its internal scroll container — not
+        // just "into view" — so the mixer tiles below it are visible too.
+        await anchor.evaluate((el) => el.scrollIntoView({ block: "start" })).catch(() => {});
+        await page.waitForTimeout(400);
+        contentScreenshot = path.join(outputDir, "content.png");
+        await page.screenshot({ path: contentScreenshot, fullPage: false });
+      }
+    }
 
     const states: UiState[] = ["loading", "empty", "error", "modal"];
 
@@ -378,8 +429,10 @@ export async function captureRouteArtifacts(page: Page, route: RouteDefinition):
     directory: outputDir,
     fullPageScreenshot,
     viewportScreenshot,
+    contentScreenshot,
     stateScreenshots,
     deterministicFindings,
+    seeded: SEED_ENABLED,
   };
 }
 

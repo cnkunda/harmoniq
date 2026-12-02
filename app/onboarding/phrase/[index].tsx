@@ -234,6 +234,7 @@ export default function OnboardingPhraseScreen() {
             gp5Base64={phrase.gp5Base64}
             audioSrc={null}
             renderPreset="study"
+            songTitle={phrase.title}
             style={{ flex: 1 }}
             readOnlyFollowMode={true}
           />

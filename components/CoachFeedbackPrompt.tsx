@@ -5,6 +5,9 @@ import { AnimatedPressable } from '@/components/AnimatedPressable'
 
 import { colors } from '@/src/constants/colors'
 import { getSessionCount, recordCoachFeedback, type CoachFeedbackRating } from '@/src/session'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[CoachFeedback]')
 
 export interface CoachFeedbackPromptProps {
   focusArea: string | null
@@ -32,7 +35,7 @@ export function CoachFeedbackPrompt({ focusArea, onFeedbackSubmitted }: CoachFee
       })
       onFeedbackSubmitted?.(rating)
     } catch (error) {
-      console.error('Failed to record coach feedback:', error)
+      log.error('Failed to record coach feedback:', error)
     }
   }
 

@@ -4,6 +4,9 @@ import { Platform } from 'react-native'
 
 import { GHOST_MIX_LINEAR } from '@/src/audio/ghostConstants'
 import { globalAudioManager } from './GlobalAudioManager'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[ghost]')
 
 /**
  * Native: parallel ghost clip synced to stem mixer transport.
@@ -58,7 +61,7 @@ export function useGhostStemSidecar(opts: {
           },
         )
       } catch (e) {
-        console.warn('[ghost] native sidecar load failed', e)
+        log.warn('native sidecar load failed', e)
       }
     }
 
@@ -103,7 +106,7 @@ export function useGhostStemSidecar(opts: {
         await s.seekTo(Math.min(rel, Math.max(0, durSec - 0.001)))
         s.play()
       } catch (e) {
-        console.warn('[ghost] native sidecar tick failed', e)
+        log.warn('native sidecar tick failed', e)
       }
     }
 

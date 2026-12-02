@@ -14,6 +14,9 @@ import {
   generateDailyWarmup,
   type SlonimskyPattern,
 } from '@/src/music/slonimskyGenerator'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[DailyLick]')
 
 export interface DailyLick {
   id: string
@@ -89,6 +92,6 @@ export async function persistDailyLick(date?: Date): Promise<void> {
     await insertLickRow(input)
   } catch (e) {
     // Lick already inserted (duplicate id) — this is expected on subsequent daily views
-    console.log('[DailyLick] already persisted for', lick.date)
+    log.debug('already persisted for', lick.date)
   }
 }

@@ -8,6 +8,12 @@ export type RouteDefinition = {
   source: "auto" | "manual";
   enabled?: boolean;
   stateSelectors?: Partial<Record<UiState, string>>;
+  /** UX audit: route renders the active lesson and must not show the no-song empty state. */
+  requiresLesson?: boolean;
+  /** UX audit: route must render the stem mixer (active lesson has loadable stems). */
+  requiresStems?: boolean;
+  /** UX audit: selector to scroll into view for the primary-content screenshot. */
+  contentScrollSelector?: string;
 };
 
 const ROUTE_EXTENSIONS = new Set([".ts", ".tsx", ".js", ".jsx"]);
@@ -25,11 +31,35 @@ const MANUAL_ROUTE_OVERRIDES: RouteDefinition[] = [
   { path: "/onboarding/phrase/0", source: "manual", enabled: true },
   { path: "/onboarding/results", source: "manual" },
   { path: "/session/tune", source: "manual" },
-  { path: "/session/listen", source: "manual" },
-  { path: "/session/study", source: "manual" },
-  { path: "/session/slow", source: "manual" },
-  { path: "/session/play", source: "manual" },
-  { path: "/session/review", source: "manual" },
+  {
+    path: "/session/listen",
+    source: "manual",
+    requiresLesson: true,
+    requiresStems: true,
+    contentScrollSelector: "text=Mixer",
+  },
+  {
+    path: "/session/study",
+    source: "manual",
+    requiresLesson: true,
+    requiresStems: true,
+    contentScrollSelector: "text=Mixer",
+  },
+  {
+    path: "/session/slow",
+    source: "manual",
+    requiresLesson: true,
+    requiresStems: true,
+    contentScrollSelector: "text=Mixer",
+  },
+  {
+    path: "/session/play",
+    source: "manual",
+    requiresLesson: true,
+    requiresStems: true,
+    contentScrollSelector: "text=Mixer",
+  },
+  { path: "/session/review", source: "manual", requiresLesson: true },
   {
     path: "/review-archive/demo-session",
     source: "manual",

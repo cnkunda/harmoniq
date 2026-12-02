@@ -16,8 +16,8 @@ full coverage.
 | `nightly.yml` | `workflow_dispatch` | Full suite |
 
 `ci.yml` is the required PR check. `nightly.yml` is a scheduled job, not a
-required check, and intentionally runs only the full backend suite so it never
-publishes a container image or duplicates the other CI jobs.
+required check. It runs the full backend suite and the Playwright `@visual`
+regression suite, and never publishes a container image.
 
 Scheduled workflows run from the default branch only, and GitHub disables them
 after 60 days of repository inactivity; re-enable from the Actions tab if the
@@ -27,6 +27,47 @@ The PR subset and the full suite are separate steps guarded by
 `github.event_name`, so a test file is never executed twice on the same
 trigger. The PR file list lives in `.github/workflows/ci.yml`; it is 36 unique
 files and every entry must exist under `backend/tests/`.
+
+## Documentation link checks
+
+The `lint` job runs `npm run check:docs`, which verifies every relative
+Markdown link and GitHub-style heading anchor across `README.md`, `AGENTS.md`,
+`PRIORITIES.md`, and `docs/**/*.md`. `priorities-archive.md` is excluded
+because it records completed work and is not maintained as a live index.
+Adding a new doc means adding it to `docs/README.md`; a renamed heading requires
+updating every `#anchor` that points at it.
+
+## Visual regression (nightly)
+
+`nightly.yml` runs `npm run test:visual` on `windows-latest` so it matches the
+committed baselines (Playwright screenshots are OS-dependent). The suite hides
+Expo's dev-only overlay via `tests/ui/support/hideDevOverlay.ts` before capture,
+so Fast Refresh state cannot drift the snapshots.
+
+Regenerate baselines on Windows with:
+
+```bash
+npm run test:visual:update
+```
+
+Commit the resulting `tests/ui/__snapshots__/**` changes. Do not regenerate on a
+different OS unless the nightly job moves to that OS too.
+
+## iOS verification (manual)
+
+iOS builds, Detox, and device microphone/pitch checks cannot run on the Windows
+development host, so they are not a required PR check. `.github/workflows/ios-verify.yml`
+is a `workflow_dispatch`-only macOS job that:
+
+1. runs `npm ci`;
+2. installs `applesimutils`;
+3. builds the simulator app with `npm run detox:build:ios` (prebuild → pods →
+   `xcodebuild`);
+4. runs `npm run test:mobile:ios`.
+
+Trigger it from the Actions tab before a release, or after native/audio/pitch
+changes. The physical-device checklist (microphone, latency, haptics, background
+behaviour) lives in [`MANUAL_QA.md`](MANUAL_QA.md#ios-verification-pre-release).
 
 ## PR feedback target
 
@@ -76,6 +117,28 @@ Full-suite-only (main/nightly):
 | `test_training_infrastructure.py::TestPreGenerationLabelSync::test_generate_dataset_has_correct_label_count` | ~50s | Dataset generation. |
 | `test_training_infrastructure.py::TestSyntheticWeightCapping::test_synthetic_capped_at_2x_real_volume` | ~16s | Dataset generation. |
 | `test_commit_115.py` chunking tests | ~7-10s each | Audio chunking with ffmpeg. |
+
+## Skipped tests
+
+The full suite currently reports a small set of skips (9 on the 2026-12-02
+baseline), all for optional ML/audio/model dependencies or gitignored fixtures.
+That set is not allowed to grow silently: both `ci.yml` and `nightly.yml` write
+`pytest-junit.xml` and run `python scripts/check_skips.py pytest-junit.xml`.
+Every accepted reason is listed in `backend/scripts/allowed_skips.json`; an
+unmatched skip fails the job and prints the test id and reason.
+
+| Category | Examples | Why it is accepted |
+| --- | --- | --- |
+| Optional model deps | MT3/JAX/t5x, TensorFlow Flex ops | The `mt3` extra and Flex runtime are not installed in CI; Android covers Flex. |
+| Optional audio deps | `librosa`, `ffmpeg` | Installed only where needed; the ffmpeg-guard step separately fails on `ffmpeg not available`. |
+| Optional queue/metrics deps | `celery`, `prometheus_client` | Not part of the CI install set. |
+| Gitignored datasets | GuitarSet audio/CQT | `backend/data/*` is gitignored and not downloaded in CI. |
+| Optional fixtures | MusicXML XSD, tab artifacts, AlphaTab bridge/corpus script | Missing fixtures gate the corresponding tests. |
+| Optional notation deps | `guitarpro` | GP5/MusicXML bridge tests gate on the optional extra. |
+
+To accept a new skip, add a `pattern` (matched with `re.search`) and a
+`reason` to `backend/scripts/allowed_skips.json`. Prefer a narrow pattern that
+matches only the intended gate.
 
 ## Fixture caching
 

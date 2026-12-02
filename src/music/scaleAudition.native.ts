@@ -1,5 +1,8 @@
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio'
 import { File, Paths, Directory } from 'expo-file-system'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[scaleAudition]')
 
 const SAMPLE_RATE = 44100
 const NOTE_DURATION_SEC = 0.5
@@ -97,7 +100,7 @@ async function playWavFile(file: File): Promise<void> {
       try {
         player.remove()
       } catch (e) {
-        console.warn('[scaleAudition] player.remove failed:', e)
+        log.warn('player.remove failed:', e)
       }
       if (activePlayer === player) activePlayer = null
       resolve()
@@ -118,7 +121,7 @@ export async function playNote(midiNote: number): Promise<void> {
       activePlayer.pause()
       activePlayer.remove()
     } catch (e) {
-      console.warn('[scaleAudition] player stop failed:', e)
+      log.warn('player stop failed:', e)
     }
     activePlayer = null
   }
@@ -162,7 +165,7 @@ export async function playScale(
     const cache = cacheDir()
     if (cache.exists) cache.delete()
   } catch (e) {
-    console.warn('[scaleAudition] cache delete failed:', e)
+    log.warn('cache delete failed:', e)
   }
 }
 
@@ -173,7 +176,7 @@ export function stopPlayback(): void {
       activePlayer.pause()
       activePlayer.remove()
     } catch (e) {
-      console.warn('[scaleAudition] stop failed:', e)
+      log.warn('stop failed:', e)
     }
     activePlayer = null
   }

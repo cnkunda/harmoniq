@@ -3,6 +3,9 @@ import type { AnalyticsEvent, NormalizedAnalyticsEvent } from '@/src/analytics/t
 import { getAppPref, insertAnalyticsEvents, setAppPref } from '@/src/db/client'
 import { PREF_ANALYTICS_OPT_OUT, PREF_ANALYTICS_USER_ID } from '@/src/db/schema'
 import type { AnalyticsEventRow } from '@/src/db/types'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[analytics]')
 
 export type { AnalyticsEvent, AnalyticsEventPayloads, AnalyticsEventType } from '@/src/analytics/types'
 
@@ -96,7 +99,7 @@ export function emit(event: AnalyticsEvent): void {
     try {
       subscriber(normalized)
     } catch (e) {
-      console.warn('[analytics] subscriber failed', errorMessage(e))
+      log.warn('subscriber failed', errorMessage(e))
     }
   }
   if (started) ensureFlushTimer()
@@ -130,7 +133,7 @@ export function flushAnalytics(): Promise<void> {
       await insertAnalyticsEvents(rows)
     } catch (e) {
       queue = [...batch, ...queue]
-      console.warn(`[analytics] flush failed; ${batch.length} event(s) re-queued: ${errorMessage(e)}`)
+      log.warn(`flush failed; ${batch.length} event(s) re-queued: ${errorMessage(e)}`)
       throw e instanceof Error ? e : new Error(errorMessage(e))
     }
   })
@@ -149,7 +152,7 @@ export async function startAnalytics(): Promise<void> {
   try {
     optOut = await getAppPref(PREF_ANALYTICS_OPT_OUT)
   } catch (e) {
-    console.warn('[analytics] could not read opt-out pref; defaulting to enabled', errorMessage(e))
+    log.warn('could not read opt-out pref; defaulting to enabled', errorMessage(e))
   }
 
   if (optOut === '1') {

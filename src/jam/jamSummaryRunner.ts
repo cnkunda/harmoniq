@@ -14,6 +14,9 @@ import {
 import { getAppPref, getAllSkillNodes, setAppPref, updateJamSnapshotSummary } from '@/src/db/client'
 import { PREF_JAM_SUMMARY_PERSONA, PREF_TASTE_PROFILE_JSON } from '@/src/db/schema'
 import type { JamSnapshotRow } from '@/src/db/types'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[JamSummary]')
 
 export const DEFAULT_JAM_PERSONA_CHOICE: JamPersonaChoice = 'encouraging'
 
@@ -38,12 +41,12 @@ export function parseStoredPhrases(raw: string | null): JamPhraseMetrics[] {
   try {
     const parsed = JSON.parse(raw) as unknown
     if (!Array.isArray(parsed)) {
-      console.warn('[JamSummary] phrases_json is not an array')
+      log.warn('phrases_json is not an array')
       return []
     }
     return parsed as JamPhraseMetrics[]
   } catch (error) {
-    console.warn('[JamSummary] could not parse phrases_json', error)
+    log.warn('could not parse phrases_json', error)
     return []
   }
 }
@@ -111,11 +114,11 @@ export async function runJamSummary(
   try {
     return await persistJamSummary(snapshotId, request)
   } catch (error) {
-    console.error('[JamSummary] summary request failed', error)
+    log.error('summary request failed', error)
     try {
       await markJamSummaryFailed(snapshotId, fallbackSummary)
     } catch (persistError) {
-      console.error('[JamSummary] could not mark snapshot failed', persistError)
+      log.error('could not mark snapshot failed', persistError)
     }
     throw error
   }

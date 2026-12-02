@@ -58,12 +58,17 @@ jobs:
         run: |
           set -o pipefail
           python -m pytest -q -rs \
+            --junitxml=pytest-junit.xml \
             --cov=app \
             --cov-branch \
             --cov-report=term-missing:skip-covered \
             --cov-report=html:htmlcov \
             --cov-report=xml:coverage.xml \
             --durations=20 | tee pytest.log
+
+      - name: Check skipped tests are documented
+        if: success()
+        run: python scripts/check_skips.py pytest-junit.xml
 
       - name: Surface slowest tests
         if: always()
@@ -96,3 +101,35 @@ jobs:
             grep "ffmpeg not available" pytest.log
             exit 1
           fi
+
+  playwright-visual:
+    name: Playwright visual regression
+    runs-on: windows-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install chromium
+
+      - name: Run @visual regression
+        run: npm run test:visual
+
+      - name: Upload Playwright report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-visual-report
+          path: artifacts/playwright
+          retention-days: 7

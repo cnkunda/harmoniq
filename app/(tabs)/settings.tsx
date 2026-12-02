@@ -100,6 +100,9 @@ import type { VoiceGenderPref } from '@/src/stores/voiceCoachPrefsStore'
 import { useVoiceCoachPrefsStore } from '@/src/stores/voiceCoachPrefsStore'
 import type { SpotifyTasteProfile } from '@/src/types'
 import { shareExportedBlob } from '@/src/utils/exportShare'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[settings]')
 
 function isCoachVoice(s: string): s is CoachVoiceId {
   return (COACH_VOICE_OPTIONS as readonly string[]).includes(s)
@@ -222,7 +225,7 @@ export default function SettingsScreen() {
       let cancelled = false
       void (async () => {
         await flushAnalytics().catch((e) => {
-          console.warn('[settings] analytics flush skipped', e instanceof Error ? e.message : String(e))
+          log.warn('analytics flush skipped', e instanceof Error ? e.message : String(e))
         })
         try {
           const events = await listAnalyticsEvents()
@@ -391,7 +394,7 @@ export default function SettingsScreen() {
     setAnalyticsExportBusy(true)
     try {
       await flushAnalytics().catch((e) => {
-        console.warn('[settings] analytics flush skipped', e instanceof Error ? e.message : String(e))
+        log.warn('analytics flush skipped', e instanceof Error ? e.message : String(e))
       })
       const events = await listAnalyticsEvents()
       setAnalyticsEventCount(events.length)

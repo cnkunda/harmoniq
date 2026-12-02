@@ -326,7 +326,7 @@ All gates must pass before removing GP5 from the contract:
 5. `POST /export` GP5 path in `backend/app/routers/export.py`.
 
 Do not remove GP5 in Commit 11. This plan is tracked as `M-04` in
-[`techdebt/MARKERS.md`](../techdebt/MARKERS.md).
+[`techdebt/MARKERS.md`](techdebt/MARKERS.md).
 
 ## Future Considerations
 

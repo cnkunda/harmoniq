@@ -35,6 +35,9 @@ function runPlaywrightCapture() {
     cwd: ROOT_DIR,
     stdio: "inherit",
     timeout: 300_000,
+    // Same seeded app state as the UX loop so session screens show real
+    // song/stem/tab cards instead of the "No song loaded" empty state.
+    env: { ...process.env, UX_AUDIT_SEED: "1" },
   });
 }
 
@@ -77,6 +80,9 @@ async function analyzeScreenshot(screenshotPath) {
 async function analyzeRoute(entry) {
   const viewportResult = await analyzeScreenshot(entry.viewportScreenshot || path.join(entry.directory, "viewport.png"));
   const fullPageResult = await analyzeScreenshot(entry.fullPageScreenshot || path.join(entry.directory, "full-page.png"));
+  const contentResult = entry.contentScreenshot
+    ? await analyzeScreenshot(entry.contentScreenshot)
+    : null;
   const stateResults = {};
   if (entry.stateScreenshots) {
     for (const [state, screenshotPath] of Object.entries(entry.stateScreenshots)) {
@@ -87,6 +93,7 @@ async function analyzeRoute(entry) {
     route: entry.route,
     directory: entry.directory,
     viewport: viewportResult,
+    content: contentResult,
     fullPage: fullPageResult,
     states: stateResults,
     analyzedAt: new Date().toISOString(),
@@ -97,6 +104,7 @@ function deriveUiGaps(analysis) {
   const gaps = [];
   const text = [
     analysis.viewport.description || "",
+    analysis.content?.description || "",
     analysis.fullPage.description || "",
     ...Object.values(analysis.states).map((s) => s.description || ""),
   ].join(" ").toLowerCase();

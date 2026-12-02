@@ -39,6 +39,9 @@ import { useSessionPrefsStore } from '@/src/stores/sessionPrefsStore'
 import { shareExportedBlob } from '@/src/utils/exportShare'
 import { lessonFromSavedLick } from '@/src/utils/lessonFromSavedLick'
 import { firstGp5Base64FromLessonSections } from '@/src/utils/lessonTabs'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[library]')
 
 type LibraryTab = 'lessons' | 'licks'
 
@@ -106,7 +109,7 @@ export default function LibraryScreen() {
     useCallback(() => {
       refresh()
       void refreshTrackedJobs().catch((e) =>
-        console.log('[library] analysis refresh failed', e),
+        log.debug('analysis refresh failed', e),
       )
     }, [refresh, refreshTrackedJobs]),
   )
@@ -499,7 +502,7 @@ export default function LibraryScreen() {
                     onPress={() => {
                       void refreshTrackedJobs()
                         .then(() => refresh())
-                        .catch((e) => console.log('[library] analysis refresh failed', e))
+                        .catch((e) => log.debug('analysis refresh failed', e))
                     }}
                     className="rounded-lg border border-wood-600/50 bg-wood-800/50 px-3 py-1.5"
                     accessibilityRole="button"

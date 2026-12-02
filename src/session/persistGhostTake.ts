@@ -3,6 +3,9 @@ import type { LessonJSON } from '@/src/types'
 
 import type { GhostReferenceRow } from '@/src/db/types'
 import { bytesToBase64 } from '@/src/utils/bytesToBase64'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[ghost]')
 
 function extensionForMime(mime: string): string {
   const m = mime.toLowerCase()
@@ -46,7 +49,7 @@ export async function prepareGhostTakePayload(input: PersistGhostTakeInput): Pro
   const FileSystem = await import('expo-file-system/legacy')
   const dir = FileSystem.cacheDirectory ?? FileSystem.documentDirectory
   if (!dir) {
-    console.warn('[persistGhostTake] no writable directory — ghost inline base64 fallback skipped on native')
+    log.warn('no writable directory — ghost inline base64 fallback skipped on native')
     return {
       waveform_user_path: null,
       ghost_audio_base64: bytesToBase64(take.audioBytes),
@@ -75,7 +78,7 @@ export function ghostReferenceToPlaybackUri(row: GhostReferenceRow): string | nu
       const blob = new Blob([bytes], { type: mime })
       return URL.createObjectURL(blob)
     } catch (e) {
-      console.warn('[ghost] inline base64 decode failed', e)
+      log.warn('inline base64 decode failed', e)
       return null
     }
   }

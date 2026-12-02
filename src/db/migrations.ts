@@ -3,6 +3,8 @@
  * Prevents data loss during app updates and ensures backward compatibility.
  */
 
+import { createLogger } from '@/src/utils/logger'
+
 export interface Migration {
   version: number
   description: string
@@ -75,11 +77,12 @@ export async function validateSessionsPreservation(
  */
 export function logMigration(result: MigrationResult, platform: 'native' | 'web'): void {
   if (__DEV__) {
+    const log = createLogger(`[db/${platform}]`)
     const status = result.success ? 'SUCCESS' : 'FAILED'
     const rollback = result.rolledBack ? ' (rolled back)' : ''
-    console.log(`[db/${platform}] Migration v${result.version} ${status}${rollback}`)
+    log.debug(`Migration v${result.version} ${status}${rollback}`)
     if (result.error) {
-      console.error(`[db/${platform}] Error: ${result.error}`)
+      log.error(`Error: ${result.error}`)
     }
   }
 }

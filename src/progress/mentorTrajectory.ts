@@ -23,6 +23,9 @@ import { CHROMATIC_NOTE_NAMES } from '@/src/music/noteNames'
 import type { PlayerDNA } from '@/src/music/dnaComputer'
 import type { LearningContextPayload, TasteProfilePayload } from '@/src/types'
 import { parseScoreSnapshot } from '@/src/utils/parseScoreSnapshot'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[Mentor]')
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -107,7 +110,7 @@ function buildPlanSummary(
   try {
     parsed = JSON.parse(planRaw)
   } catch (error) {
-    console.warn('[Mentor] could not parse plan_json', error)
+    log.warn('could not parse plan_json', error)
     return null
   }
   const plan = asRecord(parsed)
@@ -129,7 +132,7 @@ function buildPlanSummary(
       const value = JSON.parse(raw)
       return Array.isArray(value) ? value : []
     } catch (error) {
-      console.warn('[Mentor] could not parse plan history array', error)
+      log.warn('could not parse plan history array', error)
       return []
     }
   }

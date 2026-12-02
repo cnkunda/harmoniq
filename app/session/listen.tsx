@@ -30,6 +30,9 @@ import type { PlaybackTickContext } from '@/src/session/useSessionSmartScroll'
 import { getLessonWideChordEvents } from '@/src/utils/lessonChordTimeline'
 import { colors } from '@/src/constants/colors'
 import { Film, Headphones, Pause, Play, X } from 'lucide-react-native'
+import { createLogger } from '@/src/utils/logger'
+
+const log = createLogger('[Listen]')
 
 export default function ListenScreen() {
   const lesson = useLessonStore((s) => s.lesson)
@@ -159,7 +162,7 @@ function ListenScreenInner() {
         setOrientAnnotation(data.annotation)
         setOrientAnnotationSource(data.annotation_source ?? 'template')
       } catch (e) {
-        console.error('Failed to fetch orient clip:', e)
+        log.error('Failed to fetch orient clip:', e)
         setOrientError(e instanceof Error ? e.message : 'Failed to load orient clip')
       } finally {
         setOrientIsLoading(false)
@@ -202,7 +205,7 @@ function ListenScreenInner() {
         }
       }
     } catch (e) {
-      console.error('Orient playback error:', e)
+      log.error('Orient playback error:', e)
       setOrientError('Could not play orient clip')
     }
   }, [orientClipUrl, orientIsPlaying])
@@ -318,7 +321,7 @@ function ListenScreenInner() {
             void correctChord(jobId, idx, { chord: newChord })
               .then(() => useLessonStore.getState().requestScoreRefetch(jobId))
               .catch((e) => {
-                console.log('[Listen] chord correction sync failed', e)
+                log.debug('chord correction sync failed', e)
                 toast.error(
                   `Chord saved locally, but the score could not refresh: ${e instanceof Error ? e.message : 'unknown error'}`,
                 )
