@@ -200,8 +200,16 @@ def _normalize_track(features: np.ndarray, mode: str) -> np.ndarray:
 def load_track(npz_path: Path, *, source: str | None = None,
                overrides: dict | None = None,
                normalize: str = "none",
-               crop_window: int = 128) -> dict | None:
-    """Load one .npz window file into 170-class arrays (+ sidecar bass)."""
+               crop_window: int = 128,
+               license_class: str | None = None) -> dict | None:
+    """Load one .npz window file into 170-class arrays (+ sidecar bass).
+
+    When ``license_class`` is set (``clean`` or ``research``), the track is
+    skipped if its Commit 27 licence tag does not match. Tags come from
+    :mod:`scripts.chord_v2_tags` and are additive/backward compatible.
+    """
+    from scripts.chord_v2_tags import read_tags
+
     try:
         data = np.load(npz_path)
         if "labels170" in data.files:
@@ -217,6 +225,9 @@ def load_track(npz_path: Path, *, source: str | None = None,
             split = _decode(data["split"]) if "split" in data.files else "train"
             track_id = _decode(data["track_id"]) if "track_id" in data.files else npz_path.stem
             split = resolve_split(source, track_id, split, overrides)
+            tags = read_tags(npz_path, source=source, track_id=track_id)
+            if license_class is not None and tags["license_class"] != license_class:
+                return None
             return {
                 "features": _crop_window(
                     _normalize_track(data["features"].astype(np.float32), normalize),
@@ -235,6 +246,7 @@ def load_track(npz_path: Path, *, source: str | None = None,
                 "frame_bass": _crop_frames(
                     data["frame_bass"].astype(np.int64)
                     if "frame_bass" in data.files else None, crop_window),
+                "tags": tags,
             }
         labels277 = data["labels"].astype(np.int64)
         labels170 = _MAP_TABLE[labels277]
@@ -258,6 +270,9 @@ def load_track(npz_path: Path, *, source: str | None = None,
         split = _decode(data["split"]) if "split" in data.files else "train"
         track_id = _decode(data["track_id"]) if "track_id" in data.files else npz_path.stem
         split = resolve_split(source, track_id, split, overrides)
+        tags = read_tags(npz_path, source=source, track_id=track_id)
+        if license_class is not None and tags["license_class"] != license_class:
+            return None
         return {
             "features": _crop_window(
                 _normalize_track(data["features"].astype(np.float32), normalize),
@@ -276,6 +291,7 @@ def load_track(npz_path: Path, *, source: str | None = None,
             "frame_bass": _crop_frames(
                 data["frame_bass"].astype(np.int64)
                 if "frame_bass" in data.files else None, crop_window),
+            "tags": tags,
         }
     except Exception as exc:
         print(f"  [WARN] skipping {npz_path.name}: {exc}")
@@ -290,8 +306,13 @@ def load_dataset_dir_170(
     source: str | None = None,
     normalize: str = "none",
     crop_window: int = 128,
+    license_class: str | None = None,
 ) -> dict:
-    """Load a dataset's windows as concatenated 170-class arrays."""
+    """Load a dataset's windows as concatenated 170-class arrays.
+
+    ``license_class`` (``clean``/``research``) filters tracks using the
+    Commit 27 licence tags; ``None`` loads every track.
+    """
     features: list[np.ndarray] = []
     labels: list[np.ndarray] = []
     labels277: list[np.ndarray | None] = []
@@ -308,7 +329,8 @@ def load_dataset_dir_170(
     overrides = load_split_overrides()
     for npz_path in list_track_files(data_dir, split, source=source, overrides=overrides):
         track = load_track(npz_path, source=source, overrides=overrides,
-                           normalize=normalize, crop_window=crop_window)
+                           normalize=normalize, crop_window=crop_window,
+                           license_class=license_class)
         if track is None:
             continue
         features.append(track["features"])
