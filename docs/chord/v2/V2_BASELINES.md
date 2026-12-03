@@ -20,13 +20,17 @@ the 170 ensemble.
 | Production 25-class CRNN (`app/chord_model.keras`) | MIREX-25 | GuitarSet p05, 324 windows | **0.043** | 0.016 | Phase 0 artifact; N-biased |
 | BTC 170 (research reference) | 170 | **12-track subset** (3/source) | **0.509** | **0.289** | CC-BY-NC-SA / research-only |
 | BTC 170 | MIREX-25 | same 12-track subset | 0.618 | — | reference |
-| Best 170 two-context ensemble (report) | 170 | full DEV-TEST, 3,121 windows | **0.576** | **0.359** | s96-synth + s128; selected on this set |
-| Best 170 ensemble (report) | MIREX-25 | full DEV-TEST | 0.699 WCSR | — | bass 0.834, slash 0.266, ECE 0.0147 |
+| Best 170 two-context ensemble (local re-run) | 170 | full DEV-TEST, 3,121 windows | **0.568** | **0.359** | s96-synth + s128; exact 0.568, MIREX 0.692, bass 0.830, slash 0.238, ECE 0.0148 |
+| Best 170 ensemble (program report) | 170 | full DEV-TEST | 0.576 | 0.359 | same recipe; selection-contaminated reference |
 
-The neural ensemble re-run through `scripts/eval_chord_170.py` (two checkpoints,
-96/128 contexts) is still running locally; when it finishes it replaces the
-report row with a same-pipeline measurement. The report rows are honest but were
-used for selection, so they are DEV-TEST diagnostics, not an unbiased estimate.
+The neural ensemble was re-run locally through `scripts/eval_chord_170.py`
+(two checkpoints, 96/128 contexts) and reproduces the report: **exact 0.568,
+macro-F1 0.359 (≥10 support 0.477, ≥20 support 0.523), MIREX 0.692, bass 0.830,
+slash 0.238, ECE 0.0148** on 3,121 windows / 86 tracks. Per-source exact:
+GuitarSet 0.476, EGSet12 0.476, IDMT 0.747, RWC 0.609. The report's 0.576 exact
+is the three-context ensemble; the two-context re-run is the comparable
+measurement here. DEV-TEST was used for selection, so these remain diagnostics,
+not an unbiased estimate.
 
 ### Notes on comparability
 
@@ -47,14 +51,14 @@ used for selection, so they are DEV-TEST diagnostics, not an unbiased estimate.
 ### (i) Does "CQT is saturated" survive BTC?
 
 **Partially, and it is not overturned.** BTC 170 reaches **0.509 exact / 0.289
-macro on a 12-track subset**, while the 170 ensemble reaches 0.576 exact / 0.359
-macro on the full DEV-TEST. BTC is a strong reference but not far above the 170
-CQT models; the available evidence does not show a reference system far above
-0.36 macro / 0.58 exact on the same windows. The honest conclusion is: **the
-saturation claim is not yet refuted**, but a full same-set BTC run is required
-before Commit 28 commits to a data-only plan. If BTC on the full DEV-TEST lands
-materially above the 170 ensemble, the bottleneck is objective/representation,
-not data.
+macro on a 12-track subset**, while the 170 ensemble reaches **0.568 exact /
+0.359 macro on the full DEV-TEST**. The subset is not the same set, so the
+comparison is directional: BTC is a strong reference but not far above the 170
+CQT models, and no reference system is shown far above 0.36 macro / 0.58 exact
+on the same windows. The honest conclusion is: **the saturation claim is not yet
+refuted**, but a full same-set BTC run is required before Commit 28 commits to a
+data-only plan. If BTC on the full DEV-TEST lands materially above the 170
+ensemble, the bottleneck is objective/representation, not data.
 
 ### (ii) Does MT3-on-mix beat plain chroma for chords?
 
@@ -99,8 +103,9 @@ cd backend
 
 ## 4. Limitations
 
-- The 170 ensemble number is the program-report value; a same-pipeline re-run is
-  in progress.
+- The 170 ensemble number is the local two-checkpoint re-run (matches the
+  program-report recipe); the 0.576 exact report value is the three-context
+  ensemble.
 - BTC is a 12-track subset; no CIs are claimed for it yet.
 - Reference systems other than BTC are not measured locally.
 - The DEV-TEST was used for selection; none of these numbers is a locked-test
