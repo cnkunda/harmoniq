@@ -52,9 +52,11 @@ not present locally.
   `backend/data/chord170/v2_staging/slakh_fine_cqt`.
 - Slakh-redux is **16 kHz band-limited**; `prepare_slakh.py` loads at 16 kHz.
   This is now tagged `sr=16000` and must not be treated as 44.1 kHz parity.
-- `slakh_balanced` on the Modal volume is **dangling** (hardlinks do not survive);
-  the balanced subset must be rebuilt locally from `slakh_fine` with
-  `scripts/build_slakh_subset.py` logic when needed.
+- `slakh_balanced` on the Modal volume is **dangling** (hardlinks do not survive).
+  Rebuilt locally from `slakh_fine` with `scripts/build_slakh_subset.py`:
+  **400 tracks / 62,835 windows**, 320/40/40 split, **115/170 classes**, inversion
+  coverage 5 classes, N rate 21.65%. Report:
+  `docs/audit/amt/chord_v2_slakh_balanced_rebuild.json`.
 
 ## 4. Existing-source re-validation
 
