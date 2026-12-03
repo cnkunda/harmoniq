@@ -1,0 +1,789 @@
+{
+  "counts": {
+    "egset12": 3,
+    "guitarset": 60,
+    "idmt_smt_guitar": 13,
+    "rwc": 10
+  },
+  "dataset_sha256": "0eb1ec605af6373fe85a609017240cf33226a9d58fb3824583ed41d38f2382c0",
+  "frozen": true,
+  "name": "dev_test",
+  "selection_history": "Used for model/ensemble selection across dozens of configs before Commit 27. Regression and diagnostic only; never a locked test.",
+  "total_windows": 3121,
+  "tracks": [
+    {
+      "file": "fine/guitarset/cqt/05_BN1-129-Eb_comp.npz",
+      "performance_id": "05_BN1-129-Eb_comp",
+      "sha256": "b85eca3f6641ac3ec67608c05981f4ebb1aa628c701bd952198a66b52794810b",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_BN1-129-Eb_comp",
+      "windows": 14
+    },
+    {
+      "file": "fine/guitarset/cqt/05_BN1-129-Eb_solo.npz",
+      "performance_id": "05_BN1-129-Eb_solo",
+      "sha256": "a3671eea1fd56f542b5b6c98162a1f9239f04c4cddf726c4a24de8491e8721de",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_BN1-129-Eb_solo",
+      "windows": 14
+    },
+    {
+      "file": "fine/guitarset/cqt/05_BN1-147-Gb_comp.npz",
+      "performance_id": "05_BN1-147-Gb_comp",
+      "sha256": "659b7eecefb8ed190913a40e2d9ca961dd07259467cfe72bdffa0adcc765c4c9",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_BN1-147-Gb_comp",
+      "windows": 13
+    },
+    {
+      "file": "fine/guitarset/cqt/05_BN1-147-Gb_solo.npz",
+      "performance_id": "05_BN1-147-Gb_solo",
+      "sha256": "de531228a587662010450a3d620efe8ac9ffb42519013df2126dd0b0b8e9c56b",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_BN1-147-Gb_solo",
+      "windows": 13
+    },
+    {
+      "file": "fine/guitarset/cqt/05_BN2-131-B_comp.npz",
+      "performance_id": "05_BN2-131-B_comp",
+      "sha256": "8246c35de775e9ae196e0948b9625f8a2d3de6f321ad26b6ad71097f982b7d04",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_BN2-131-B_comp",
+      "windows": 19
+    },
+    {
+      "file": "fine/guitarset/cqt/05_BN2-131-B_solo.npz",
+      "performance_id": "05_BN2-131-B_solo",
+      "sha256": "b51a32e953801fbef9f8b9b1f208eaad6dc57336313a9867a975e30f4dbc5949",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_BN2-131-B_solo",
+      "windows": 19
+    },
+    {
+      "file": "fine/guitarset/cqt/05_BN2-166-Ab_comp.npz",
+      "performance_id": "05_BN2-166-Ab_comp",
+      "sha256": "e6c7824cf46be8404b5c81a2528c4ae82bf5d80cc44b6d39a4f7bab6317a79e5",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_BN2-166-Ab_comp",
+      "windows": 15
+    },
+    {
+      "file": "fine/guitarset/cqt/05_BN2-166-Ab_solo.npz",
+      "performance_id": "05_BN2-166-Ab_solo",
+      "sha256": "492a98aae1c78a5afd736b8304a88b895a4b08a5797e3e50421b0b49939f361f",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_BN2-166-Ab_solo",
+      "windows": 15
+    },
+    {
+      "file": "fine/guitarset/cqt/05_BN3-119-G_comp.npz",
+      "performance_id": "05_BN3-119-G_comp",
+      "sha256": "b31269d5f8dd538efdca410aec9f72135f80aafa696842fff42bdacc98c5a290",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_BN3-119-G_comp",
+      "windows": 21
+    },
+    {
+      "file": "fine/guitarset/cqt/05_BN3-119-G_solo.npz",
+      "performance_id": "05_BN3-119-G_solo",
+      "sha256": "85cf4e46ae3c6120a3ba80c7dbf74bfbadff7667951187de8a5994d174e806fe",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_BN3-119-G_solo",
+      "windows": 21
+    },
+    {
+      "file": "fine/guitarset/cqt/05_BN3-154-E_comp.npz",
+      "performance_id": "05_BN3-154-E_comp",
+      "sha256": "083181b53179385c6f1ff951af3e1f8914b04b6f8f3fd4a8d5551065437524c3",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_BN3-154-E_comp",
+      "windows": 16
+    },
+    {
+      "file": "fine/guitarset/cqt/05_BN3-154-E_solo.npz",
+      "performance_id": "05_BN3-154-E_solo",
+      "sha256": "9a4d5f08325deafbadd4e6a757df29106418e7e86da1dd8777f8fea8d9dbc341",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_BN3-154-E_solo",
+      "windows": 16
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Funk1-114-Ab_comp.npz",
+      "performance_id": "05_Funk1-114-Ab_comp",
+      "sha256": "ffc78d8a2b1245ed518e88e6dc6bd264facf42c2211ffc250cf356af955fa9ad",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Funk1-114-Ab_comp",
+      "windows": 16
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Funk1-114-Ab_solo.npz",
+      "performance_id": "05_Funk1-114-Ab_solo",
+      "sha256": "f17d74e3c8185c8f426ed48bffabff925445ef43fea734cebc4d0374c002f7a5",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Funk1-114-Ab_solo",
+      "windows": 16
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Funk1-97-C_comp.npz",
+      "performance_id": "05_Funk1-97-C_comp",
+      "sha256": "f133ca71c65c53d4e618811b66cb5f925260ca1f5321846d90cab5976411f57d",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Funk1-97-C_comp",
+      "windows": 19
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Funk1-97-C_solo.npz",
+      "performance_id": "05_Funk1-97-C_solo",
+      "sha256": "10e3287ebc31d3c63fea9589d4517d736cf0f2e6429f46a59453f610e46f6715",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Funk1-97-C_solo",
+      "windows": 19
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Funk2-108-Eb_comp.npz",
+      "performance_id": "05_Funk2-108-Eb_comp",
+      "sha256": "a63ab2e92e0708e2150ccd2a7e4971f0234457b3c28520f2c50ddd554a920236",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Funk2-108-Eb_comp",
+      "windows": 23
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Funk2-108-Eb_solo.npz",
+      "performance_id": "05_Funk2-108-Eb_solo",
+      "sha256": "e4052f35bf1d8eb07b6e2e89e64236dcde6adb7fdb06de9ab124d26b79462b25",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Funk2-108-Eb_solo",
+      "windows": 23
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Funk2-119-G_comp.npz",
+      "performance_id": "05_Funk2-119-G_comp",
+      "sha256": "a2c9146501832abf881d8306ed13cb118d25bec72d24b710d5f892c982671eef",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Funk2-119-G_comp",
+      "windows": 21
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Funk2-119-G_solo.npz",
+      "performance_id": "05_Funk2-119-G_solo",
+      "sha256": "b84a6cd88a647c845755cf1071a1e450fb12b9dba1014692eace09a77f90abd7",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Funk2-119-G_solo",
+      "windows": 21
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Funk3-112-C#_comp.npz",
+      "performance_id": "05_Funk3-112-C#_comp",
+      "sha256": "d9ac759bbb098aa124fe5efd2cc5abbe8bebf0dc8ddd8f94d733ae09357e0bf1",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Funk3-112-C#_comp",
+      "windows": 22
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Funk3-112-C#_solo.npz",
+      "performance_id": "05_Funk3-112-C#_solo",
+      "sha256": "6fce396e2264f0159c718881e5c7bde4163ab17b3c3dfc10e0a246691ad1a9ce",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Funk3-112-C#_solo",
+      "windows": 22
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Funk3-98-A_comp.npz",
+      "performance_id": "05_Funk3-98-A_comp",
+      "sha256": "03206fc05a6bebc376b2c4caaa0a6afe0c6e7600d86f57d5bf435585eef23764",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Funk3-98-A_comp",
+      "windows": 25
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Funk3-98-A_solo.npz",
+      "performance_id": "05_Funk3-98-A_solo",
+      "sha256": "698c5eb8e6dec9ae0e93b33315523ca887e9d106bf6ad6f1864feb81116265e9",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Funk3-98-A_solo",
+      "windows": 25
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Jazz1-130-D_comp.npz",
+      "performance_id": "05_Jazz1-130-D_comp",
+      "sha256": "0cd1e324ad199029a83b7e0f1ef9773768ab892d763527fbfb11f5caaafcb9f0",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Jazz1-130-D_comp",
+      "windows": 14
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Jazz1-130-D_solo.npz",
+      "performance_id": "05_Jazz1-130-D_solo",
+      "sha256": "20a5152c2fe1a5b47451b0395f85283e0fa43a8231a170ae0e3a670b2710efcd",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Jazz1-130-D_solo",
+      "windows": 14
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Jazz1-200-B_comp.npz",
+      "performance_id": "05_Jazz1-200-B_comp",
+      "sha256": "fdb4e7dea4d334df3fd14cddb63525e0aea51f83775cede75e45e488e67d92f5",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Jazz1-200-B_comp",
+      "windows": 10
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Jazz1-200-B_solo.npz",
+      "performance_id": "05_Jazz1-200-B_solo",
+      "sha256": "7210fb80c1c994e19089b5f41a92fb4d18926007f3c041a7e1076236d03ed6b2",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Jazz1-200-B_solo",
+      "windows": 10
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Jazz2-110-Bb_comp.npz",
+      "performance_id": "05_Jazz2-110-Bb_comp",
+      "sha256": "bf517f449e301873a3914f9420caf4e63b5be415c258284479f7099ef327e5b0",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Jazz2-110-Bb_comp",
+      "windows": 22
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Jazz2-110-Bb_solo.npz",
+      "performance_id": "05_Jazz2-110-Bb_solo",
+      "sha256": "dcc5ec99cdbd00e58ca46015c7da52c3fe538e08122c41c8835bbf513f473a41",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Jazz2-110-Bb_solo",
+      "windows": 22
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Jazz2-187-F#_comp.npz",
+      "performance_id": "05_Jazz2-187-F#_comp",
+      "sha256": "5a7da861cbb7da7e634c4c875d9ac66afc0ec8aeae2e9acc1050d943dcb3a077",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Jazz2-187-F#_comp",
+      "windows": 13
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Jazz2-187-F#_solo.npz",
+      "performance_id": "05_Jazz2-187-F#_solo",
+      "sha256": "2830cf01d6cfe966c3703e5e2589955a761660781a7c390d725936315f4d6230",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Jazz2-187-F#_solo",
+      "windows": 13
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Jazz3-137-Eb_comp.npz",
+      "performance_id": "05_Jazz3-137-Eb_comp",
+      "sha256": "a5a2ca81644e8e7789f656827059a08199c71f62e8476563f53081cb9d960780",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Jazz3-137-Eb_comp",
+      "windows": 18
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Jazz3-137-Eb_solo.npz",
+      "performance_id": "05_Jazz3-137-Eb_solo",
+      "sha256": "71445a27f6eb28a1dbdaf5286de7bb8c3049c9f2bd9e1c649c253fb4df954523",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Jazz3-137-Eb_solo",
+      "windows": 18
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Jazz3-150-C_comp.npz",
+      "performance_id": "05_Jazz3-150-C_comp",
+      "sha256": "b21950ed3fd6db7fe335d6eb3b2f76337c179730542925ff4bcf2e2fa8ae9b23",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Jazz3-150-C_comp",
+      "windows": 17
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Jazz3-150-C_solo.npz",
+      "performance_id": "05_Jazz3-150-C_solo",
+      "sha256": "445e5ccf6ee989b91f65090e7b7e423180fc477c19dccb977422e861d44bfaa9",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Jazz3-150-C_solo",
+      "windows": 17
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Rock1-130-A_comp.npz",
+      "performance_id": "05_Rock1-130-A_comp",
+      "sha256": "9cc00434c391d6172f8056c6ac23fff46d6f5da8e8c3369a39a50ae480d86a30",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Rock1-130-A_comp",
+      "windows": 14
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Rock1-130-A_solo.npz",
+      "performance_id": "05_Rock1-130-A_solo",
+      "sha256": "a34c4d0f9fa6664faa56a4f42db1050612676fa284138340186f4c169bd3eb9f",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Rock1-130-A_solo",
+      "windows": 14
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Rock1-90-C#_comp.npz",
+      "performance_id": "05_Rock1-90-C#_comp",
+      "sha256": "1f3417bd53ac1382832eb2b5ad5cd6ed12003da4ced7ad0957fb4a4222d49817",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Rock1-90-C#_comp",
+      "windows": 21
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Rock1-90-C#_solo.npz",
+      "performance_id": "05_Rock1-90-C#_solo",
+      "sha256": "255a510650577df21cd84c0ffff74c3c3643f45cd5866b682fe786c9125a167c",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Rock1-90-C#_solo",
+      "windows": 21
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Rock2-142-D_comp.npz",
+      "performance_id": "05_Rock2-142-D_comp",
+      "sha256": "25a483144eaa6dc483dae74a422f2c05911593d34b691cb5f7bfe0b13a43e90f",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Rock2-142-D_comp",
+      "windows": 17
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Rock2-142-D_solo.npz",
+      "performance_id": "05_Rock2-142-D_solo",
+      "sha256": "588f75c3e2df23b57fcbde661b302c0e98e94419e16483762653110194e9b469",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Rock2-142-D_solo",
+      "windows": 17
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Rock2-85-F_comp.npz",
+      "performance_id": "05_Rock2-85-F_comp",
+      "sha256": "c8b7b4468720bc74be99c99005179abdee141f5c550c47353a21610b6b547e5a",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Rock2-85-F_comp",
+      "windows": 29
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Rock2-85-F_solo.npz",
+      "performance_id": "05_Rock2-85-F_solo",
+      "sha256": "9cff93a5bb5235f5c587e679b205cbae36df4e3fd601adf69af587b223cffa41",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Rock2-85-F_solo",
+      "windows": 29
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Rock3-117-Bb_comp.npz",
+      "performance_id": "05_Rock3-117-Bb_comp",
+      "sha256": "98eff003b62bca45294f906348404e7fc03116a2f6fae87219c8683a8a3468fe",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Rock3-117-Bb_comp",
+      "windows": 21
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Rock3-117-Bb_solo.npz",
+      "performance_id": "05_Rock3-117-Bb_solo",
+      "sha256": "781d8d575804e1c0c28bdd7a3572551da684ea3153a5626915f99999a246d3a1",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Rock3-117-Bb_solo",
+      "windows": 21
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Rock3-148-C_comp.npz",
+      "performance_id": "05_Rock3-148-C_comp",
+      "sha256": "2e9db173326d1a897c7fccec81a23115ab5260f9222e59e56ccb30a3eface2e6",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Rock3-148-C_comp",
+      "windows": 17
+    },
+    {
+      "file": "fine/guitarset/cqt/05_Rock3-148-C_solo.npz",
+      "performance_id": "05_Rock3-148-C_solo",
+      "sha256": "4fd59edaeeee4a1ba9046096c9dd72d825541d005f0b5f50cfaa4054374781ac",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_Rock3-148-C_solo",
+      "windows": 17
+    },
+    {
+      "file": "fine/guitarset/cqt/05_SS1-100-C#_comp.npz",
+      "performance_id": "05_SS1-100-C#_comp",
+      "sha256": "a24b6b8830da039d5b72b9821934705b9a3657b59f952304c5a8f2e949d1a5d9",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_SS1-100-C#_comp",
+      "windows": 19
+    },
+    {
+      "file": "fine/guitarset/cqt/05_SS1-100-C#_solo.npz",
+      "performance_id": "05_SS1-100-C#_solo",
+      "sha256": "e9c26a3a21ec9684def9af95f6523807304c2017cecfc3af6b7a9c2a29691456",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_SS1-100-C#_solo",
+      "windows": 19
+    },
+    {
+      "file": "fine/guitarset/cqt/05_SS1-68-E_comp.npz",
+      "performance_id": "05_SS1-68-E_comp",
+      "sha256": "78d962ab61168ce11e22bba0e689acdc3a8c396e8fb05cfff1b147fcf8bb6e85",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_SS1-68-E_comp",
+      "windows": 27
+    },
+    {
+      "file": "fine/guitarset/cqt/05_SS1-68-E_solo.npz",
+      "performance_id": "05_SS1-68-E_solo",
+      "sha256": "a390e1d6862c5cba8b1132f233c825f8405e1a204f0ab5162d1de9c09a85b9fe",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_SS1-68-E_solo",
+      "windows": 27
+    },
+    {
+      "file": "fine/guitarset/cqt/05_SS2-107-Ab_comp.npz",
+      "performance_id": "05_SS2-107-Ab_comp",
+      "sha256": "c4d534e4b858db9aa0a3b59934608b33b28071829878ea09a15f083b14ceb52d",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_SS2-107-Ab_comp",
+      "windows": 23
+    },
+    {
+      "file": "fine/guitarset/cqt/05_SS2-107-Ab_solo.npz",
+      "performance_id": "05_SS2-107-Ab_solo",
+      "sha256": "43323e600cca08ac522b28fe2faa366f1b8e44760d10b853100d28b2f7ae6ffb",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_SS2-107-Ab_solo",
+      "windows": 23
+    },
+    {
+      "file": "fine/guitarset/cqt/05_SS2-88-F_comp.npz",
+      "performance_id": "05_SS2-88-F_comp",
+      "sha256": "d3ef71067ef3c7ef42f145836ac6c57f9ce98c7f6978a91f8fc4c538bfacd444",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_SS2-88-F_comp",
+      "windows": 28
+    },
+    {
+      "file": "fine/guitarset/cqt/05_SS2-88-F_solo.npz",
+      "performance_id": "05_SS2-88-F_solo",
+      "sha256": "9cb96d396907b511e54d90ff30285859bd0bc1b884562a76528c9d8ea08910b2",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_SS2-88-F_solo",
+      "windows": 28
+    },
+    {
+      "file": "fine/guitarset/cqt/05_SS3-84-Bb_comp.npz",
+      "performance_id": "05_SS3-84-Bb_comp",
+      "sha256": "50bfb3e4258fd180048db10b228081637cd188c3adb72723982db6b840fea94d",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_SS3-84-Bb_comp",
+      "windows": 29
+    },
+    {
+      "file": "fine/guitarset/cqt/05_SS3-84-Bb_solo.npz",
+      "performance_id": "05_SS3-84-Bb_solo",
+      "sha256": "52df2e440841becfaae452c7f463090bf8dd152d6d6a54fe32ca4b018543183a",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_SS3-84-Bb_solo",
+      "windows": 29
+    },
+    {
+      "file": "fine/guitarset/cqt/05_SS3-98-C_comp.npz",
+      "performance_id": "05_SS3-98-C_comp",
+      "sha256": "09f9f23078f4c5377a30242d2bdfa77c5fb7aacce57256ffc45dc30e97e17d96",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_SS3-98-C_comp",
+      "windows": 25
+    },
+    {
+      "file": "fine/guitarset/cqt/05_SS3-98-C_solo.npz",
+      "performance_id": "05_SS3-98-C_solo",
+      "sha256": "fcfea46728902bf0899dbe401ade340cf89bb0e3366dc50b5646f679be9d47b1",
+      "source": "guitarset",
+      "split": "test",
+      "track_id": "05_SS3-98-C_solo",
+      "windows": 25
+    },
+    {
+      "file": "fine/egset12/cqt/03.npz",
+      "performance_id": "03",
+      "sha256": "6d959cdfef600f3b5bd0d860de116c76bcccfb410983e615348e7dbcaf52ccc8",
+      "source": "egset12",
+      "split": "test",
+      "track_id": "03",
+      "windows": 23
+    },
+    {
+      "file": "fine/egset12/cqt/07.npz",
+      "performance_id": "07",
+      "sha256": "9202aa856286d8211e324192e9879099faa8c8dc4e00c22c0c1f0d1482db4142",
+      "source": "egset12",
+      "split": "test",
+      "track_id": "07",
+      "windows": 20
+    },
+    {
+      "file": "fine/egset12/cqt/11.npz",
+      "performance_id": "11",
+      "sha256": "79f5a96a9169ff013b85314ff9871cfbb907e5c26cf2ccc14fcce2e8769dafca",
+      "source": "egset12",
+      "split": "test",
+      "track_id": "11",
+      "windows": 20
+    },
+    {
+      "file": "fine/idmt_smt_guitar/cqt/classical_classical_4_80BPM.npz",
+      "performance_id": "classical_classical_4_80BPM",
+      "sha256": "9adde37faae99470a91035cd400dfc39b2315e75144077fd795c4c195e126eb9",
+      "source": "idmt_smt_guitar",
+      "split": "test",
+      "track_id": "classical_classical_4_80BPM",
+      "windows": 17
+    },
+    {
+      "file": "fine/idmt_smt_guitar/cqt/country_folk_country_4_100BPM.npz",
+      "performance_id": "country_folk_country_4_100BPM",
+      "sha256": "a8ac87ed640b0ad14c3fed00e7612c9fb63d5e590de9866ff9e262e29e0546ef",
+      "source": "idmt_smt_guitar",
+      "split": "test",
+      "track_id": "country_folk_country_4_100BPM",
+      "windows": 12
+    },
+    {
+      "file": "fine/idmt_smt_guitar/cqt/country_folk_folk_2_100BPM.npz",
+      "performance_id": "country_folk_folk_2_100BPM",
+      "sha256": "a4392440929bc0f6c46370ccdb55d0e4eff7d7c06e0569a099d4b741fdf9dd4b",
+      "source": "idmt_smt_guitar",
+      "split": "test",
+      "track_id": "country_folk_folk_2_100BPM",
+      "windows": 31
+    },
+    {
+      "file": "fine/idmt_smt_guitar/cqt/country_folk_folk_3_130BPM.npz",
+      "performance_id": "country_folk_folk_3_130BPM",
+      "sha256": "bb3a0146c4c30b9ffe1bb8a7fb025c12fcd59ddef1f2d20d463aabff28d3bc1e",
+      "source": "idmt_smt_guitar",
+      "split": "test",
+      "track_id": "country_folk_folk_3_130BPM",
+      "windows": 24
+    },
+    {
+      "file": "fine/idmt_smt_guitar/cqt/jazz_jazz_4_70BPM.npz",
+      "performance_id": "jazz_jazz_4_70BPM",
+      "sha256": "fd48432b23e3cd70eb3627b04e3861bb52ced395e14465ae9aba23de2fcc5607",
+      "source": "idmt_smt_guitar",
+      "split": "test",
+      "track_id": "jazz_jazz_4_70BPM",
+      "windows": 43
+    },
+    {
+      "file": "fine/idmt_smt_guitar/cqt/latin_latin_7_130BPM.npz",
+      "performance_id": "latin_latin_7_130BPM",
+      "sha256": "4218bbdaf67ae1ed045de4bc69228145c06fb4347e3e87c9f233ef7cac65a35d",
+      "source": "idmt_smt_guitar",
+      "split": "test",
+      "track_id": "latin_latin_7_130BPM",
+      "windows": 24
+    },
+    {
+      "file": "fine/idmt_smt_guitar/cqt/metal_metal_1_180BPM.npz",
+      "performance_id": "metal_metal_1_180BPM",
+      "sha256": "5039a5a98295ece0a95fb365b46634d08b0fb9df5b2fd0360fd843de7b24d86c",
+      "source": "idmt_smt_guitar",
+      "split": "test",
+      "track_id": "metal_metal_1_180BPM",
+      "windows": 11
+    },
+    {
+      "file": "fine/idmt_smt_guitar/cqt/metal_metal_3_100BPM.npz",
+      "performance_id": "metal_metal_3_100BPM",
+      "sha256": "2e80592ba3a5f0838b5b26a02490b66c8ec75e3188364f744d6fb63c11ac3f82",
+      "source": "idmt_smt_guitar",
+      "split": "test",
+      "track_id": "metal_metal_3_100BPM",
+      "windows": 18
+    },
+    {
+      "file": "fine/idmt_smt_guitar/cqt/metal_metal_6_110BPM.npz",
+      "performance_id": "metal_metal_6_110BPM",
+      "sha256": "bb41b8641e39356135132093e1dede764caef11d39178858699aaf6edda8f39b",
+      "source": "idmt_smt_guitar",
+      "split": "test",
+      "track_id": "metal_metal_6_110BPM",
+      "windows": 16
+    },
+    {
+      "file": "fine/idmt_smt_guitar/cqt/metal_metal_8_125BPM.npz",
+      "performance_id": "metal_metal_8_125BPM",
+      "sha256": "3eb1975d81aa984d010b26b405f53c7b72935d40a10fe5dc2267e83cd0adc5f3",
+      "source": "idmt_smt_guitar",
+      "split": "test",
+      "track_id": "metal_metal_8_125BPM",
+      "windows": 13
+    },
+    {
+      "file": "fine/idmt_smt_guitar/cqt/pop_pop_8_85BPM.npz",
+      "performance_id": "pop_pop_8_85BPM",
+      "sha256": "a354b4ffc3ea5596a559ae75558d2f529622b437681dabf1426912ddf6ccc36e",
+      "source": "idmt_smt_guitar",
+      "split": "test",
+      "track_id": "pop_pop_8_85BPM",
+      "windows": 21
+    },
+    {
+      "file": "fine/idmt_smt_guitar/cqt/reggae_ska_reggae_3_100BPM.npz",
+      "performance_id": "reggae_ska_reggae_3_100BPM",
+      "sha256": "790b5b957d731b06c8328a8f944319a033a7181260ee16f342fe746f9f543cb4",
+      "source": "idmt_smt_guitar",
+      "split": "test",
+      "track_id": "reggae_ska_reggae_3_100BPM",
+      "windows": 18
+    },
+    {
+      "file": "fine/idmt_smt_guitar/cqt/rock_blues_rock_4_110BPM.npz",
+      "performance_id": "rock_blues_rock_4_110BPM",
+      "sha256": "27e3a43a8ed4774d8f504f20dea7e3d02fbe3fa53f1c4cbd253cd70312e1f4ba",
+      "source": "idmt_smt_guitar",
+      "split": "test",
+      "track_id": "rock_blues_rock_4_110BPM",
+      "windows": 17
+    },
+    {
+      "file": "fine/rwc/cqt/RWC_P004.npz",
+      "performance_id": "RWC_P004",
+      "sha256": "1c8817e4ad5c04221b7ae9ed5d800ea3c6a216be12abb72c6c7514822e9e1614",
+      "source": "rwc",
+      "split": "test",
+      "track_id": "RWC_P004",
+      "windows": 151
+    },
+    {
+      "file": "fine/rwc/cqt/RWC_P012.npz",
+      "performance_id": "RWC_P012",
+      "sha256": "8e4f08c2db50cab441c214af71c3666151260405e6904bd186574176731131e8",
+      "source": "rwc",
+      "split": "test",
+      "track_id": "RWC_P012",
+      "windows": 127
+    },
+    {
+      "file": "fine/rwc/cqt/RWC_P037.npz",
+      "performance_id": "RWC_P037",
+      "sha256": "c096fa20e25d4af86e1393b47ac3a6f3b0d4d1cbb1a77565990f1dd89c795b3a",
+      "source": "rwc",
+      "split": "test",
+      "track_id": "RWC_P037",
+      "windows": 149
+    },
+    {
+      "file": "fine/rwc/cqt/RWC_P051.npz",
+      "performance_id": "RWC_P051",
+      "sha256": "e947a93a42421715f060e49883bff539b16115709ef78ae7edcfc7ea05473b30",
+      "source": "rwc",
+      "split": "test",
+      "track_id": "RWC_P051",
+      "windows": 229
+    },
+    {
+      "file": "fine/rwc/cqt/RWC_P071.npz",
+      "performance_id": "RWC_P071",
+      "sha256": "4f45b5211e0a03860d0ffe8f48d57a140a60b7dc6ff40260afcc942dd2b8c3e3",
+      "source": "rwc",
+      "split": "test",
+      "track_id": "RWC_P071",
+      "windows": 178
+    },
+    {
+      "file": "fine/rwc/cqt/RWC_P072.npz",
+      "performance_id": "RWC_P072",
+      "sha256": "13f70facbd25764f06a41afd79dd1f013a92ad0a46029122687ae1226835402c",
+      "source": "rwc",
+      "split": "test",
+      "track_id": "RWC_P072",
+      "windows": 125
+    },
+    {
+      "file": "fine/rwc/cqt/RWC_P080.npz",
+      "performance_id": "RWC_P080",
+      "sha256": "fd0e9f20700c7d3dd1fd9bf4951045275bf1bffc49827d509ab4acbeaa9ea372",
+      "source": "rwc",
+      "split": "test",
+      "track_id": "RWC_P080",
+      "windows": 137
+    },
+    {
+      "file": "fine/rwc/cqt/RWC_P082.npz",
+      "performance_id": "RWC_P082",
+      "sha256": "b7c31407d40adf47ace227b5f9e0a54f189f7c3889a2506e2a242a29d80130e8",
+      "source": "rwc",
+      "split": "test",
+      "track_id": "RWC_P082",
+      "windows": 210
+    },
+    {
+      "file": "fine/rwc/cqt/RWC_P086.npz",
+      "performance_id": "RWC_P086",
+      "sha256": "2b9b11cafd2679337674d2f96dcf41135978585b3f0da1288ff8ea7c8963f418",
+      "source": "rwc",
+      "split": "test",
+      "track_id": "RWC_P086",
+      "windows": 160
+    },
+    {
+      "file": "fine/rwc/cqt/RWC_P097.npz",
+      "performance_id": "RWC_P097",
+      "sha256": "3617228021fe7284003d9852bc1120f5dd0feef4b7f3d664012dbf8a38f8ddcc",
+      "source": "rwc",
+      "split": "test",
+      "track_id": "RWC_P097",
+      "windows": 151
+    }
+  ]
+}

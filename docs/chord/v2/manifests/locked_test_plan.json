@@ -1,0 +1,57 @@
+{
+  "composition": [
+    {
+      "domain": [
+        "di",
+        "amp"
+      ],
+      "max_fraction": 0.35,
+      "notes": "Whole tracks held out by track id; CC BY 4.0 with BiasFX2 EULA caveat.",
+      "source": "egdb_pg_holdout",
+      "status": "pending_ws7_download"
+    },
+    {
+      "domain": [
+        "mic",
+        "amp",
+        "full_mix"
+      ],
+      "max_fraction": 0.35,
+      "notes": "20-40 target-repertoire songs, beat-aligned, separate bass; >=20% double-annotated.",
+      "source": "gold_product_set",
+      "status": "pending_owner"
+    },
+    {
+      "domain": [
+        "mic",
+        "amp"
+      ],
+      "max_fraction": 0.35,
+      "notes": "New performances, not used in GuitarSet/IDMT/RWC/Guitar-TECHS.",
+      "source": "owner_fresh_recordings",
+      "status": "pending_owner"
+    }
+  ],
+  "frozen_protocol": true,
+  "ineligible": [
+    "GuitarSet player-05 (DEV-TEST / prior selection)",
+    "EGSet12 test, IDMT test, RWC-P test (DEV-TEST / prior selection)",
+    "Guitar-TECHS chord performances (all 68 were used in training; the remaining 36 raw tracks are scales/technique, not chords)"
+  ],
+  "name": "locked_test_plan",
+  "notes": [
+    "Do not fabricate a locked set from previously used performances.",
+    "EGDB-PG and gold set are filled in WS7/P2 before Commit 28.",
+    "The access ledger lives at docs/chord/v2/locked_test_access_ledger.jsonl."
+  ],
+  "rule": "Material never used for training or selection. One corpus may not exceed 35% of locked windows. Evaluation only through the access ledger; no model/ensemble selection on this set.",
+  "status": "pending_sources",
+  "stratification": [
+    "source",
+    "domain",
+    "player",
+    "tuning",
+    "quality"
+  ],
+  "target_windows": ">=3,000 total, each measured class >=10 frames where possible"
+}
