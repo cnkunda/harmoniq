@@ -179,6 +179,11 @@ exact; at 80% coverage it is only ~0.60. The event-level (run) risk–coverage
 AURC is 0.265 with event ECE 0.039. This is the curve the fallback gate must use
 — not the legacy >80% N / <0.20 mean-confidence / MT3<0.7 heuristics.
 
+**Ensemble disagreement** (s96 vs s128 argmax) is 35.6% of windows (Wilson 95%
+[34.0%, 37.3%]). As a standalone confidence signal it is weaker than max-prob
+(risk–coverage AURC 0.365 vs 0.243); use it only in combination with
+max-prob/margin.
+
 ### Commit 28 calibration procedure (pre-registered)
 
 1. Fit **temperature only** on the calibration split; never fit priors for the

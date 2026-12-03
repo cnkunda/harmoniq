@@ -1,0 +1,11 @@
+{
+  "argmax_parity": 1.0,
+  "checkpoint": "data/chord170/v2_staging/checkpoints/context-s96-b3-s2-ft-synth/best.keras",
+  "context_frames": 96,
+  "export": "ok",
+  "export_dir": "/mnt/c/workspace/harmoniq/backend/data/chord_v2/export/context-s96-b3-s2-ft-synth",
+  "keras_4min_song_seconds": 53.94,
+  "keras_per_window_seconds": 0.3596,
+  "keras_predict_seconds_150": 53.9357,
+  "max_rss_kb": 880200
+}

@@ -13,6 +13,119 @@
       "windows": 258
     }
   },
+  "ensemble_disagreement": {
+    "rate": 0.356296058955463,
+    "risk_coverage": {
+      "aurc": 0.3649,
+      "curve": [
+        {
+          "accuracy": 0.5449,
+          "coverage": 0.05,
+          "risk": 0.4551
+        },
+        {
+          "accuracy": 0.6154,
+          "coverage": 0.1,
+          "risk": 0.3846
+        },
+        {
+          "accuracy": 0.6175,
+          "coverage": 0.15,
+          "risk": 0.3825
+        },
+        {
+          "accuracy": 0.6138,
+          "coverage": 0.2,
+          "risk": 0.3862
+        },
+        {
+          "accuracy": 0.6423,
+          "coverage": 0.25,
+          "risk": 0.3577
+        },
+        {
+          "accuracy": 0.6656,
+          "coverage": 0.3,
+          "risk": 0.3344
+        },
+        {
+          "accuracy": 0.6758,
+          "coverage": 0.35,
+          "risk": 0.3242
+        },
+        {
+          "accuracy": 0.6723,
+          "coverage": 0.4,
+          "risk": 0.3277
+        },
+        {
+          "accuracy": 0.6823,
+          "coverage": 0.45,
+          "risk": 0.3177
+        },
+        {
+          "accuracy": 0.6853,
+          "coverage": 0.5,
+          "risk": 0.3147
+        },
+        {
+          "accuracy": 0.6849,
+          "coverage": 0.55,
+          "risk": 0.3151
+        },
+        {
+          "accuracy": 0.6941,
+          "coverage": 0.6,
+          "risk": 0.3059
+        },
+        {
+          "accuracy": 0.6915,
+          "coverage": 0.65,
+          "risk": 0.3085
+        },
+        {
+          "accuracy": 0.665,
+          "coverage": 0.7,
+          "risk": 0.335
+        },
+        {
+          "accuracy": 0.6361,
+          "coverage": 0.75,
+          "risk": 0.3639
+        },
+        {
+          "accuracy": 0.6131,
+          "coverage": 0.8,
+          "risk": 0.3869
+        },
+        {
+          "accuracy": 0.5978,
+          "coverage": 0.85,
+          "risk": 0.4022
+        },
+        {
+          "accuracy": 0.5803,
+          "coverage": 0.9,
+          "risk": 0.4197
+        },
+        {
+          "accuracy": 0.5693,
+          "coverage": 0.95,
+          "risk": 0.4307
+        },
+        {
+          "accuracy": 0.555,
+          "coverage": 1.0,
+          "risk": 0.445
+        }
+      ],
+      "threshold_at_80_coverage": 0.0
+    },
+    "wilson_ci": [
+      0.33968055216458587,
+      0.37326488464534263
+    ]
+  },
   "event_level": {
     "accuracy": 0.5309734513274337,
     "ece": 0.039372330176375765,

@@ -35,17 +35,22 @@ estimated from the training labels, not the 25-class production matrix.
 Over-segmentation: **1.052** predicted changes per true change (1,960 true,
 2,061 predicted) — close to the truth, not a flicker problem at 1.6 s.
 
-## 3. CPU latency
+## 3. CPU latency and export
 
-The s96 context cache ran **3,121 windows in 1,135 s** (~0.364 s/window,
-including context construction and all 170-class heads). Extrapolated:
+| Measurement | Value |
+| --- | ---: |
+| s96 cache, 3,121 windows | 1,135 s (0.364 s/window) |
+| s128 cache, 3,121 windows | 2,545 s (0.815 s/window) |
+| Export spike, 150 contexts (s96) | **53.94 s** |
+| Export spike per window | 0.360 s |
+| Two-model ensemble extrapolation (4-min song) | **≈177 s** |
+| Peak RSS (export spike) | 880 MB |
+| SavedModel argmax parity | **1.0** |
 
-- 4-minute song (150 windows): **≈54.6 s** for one model.
-- Two-model ensemble: **≈109 s**.
-
-The single model is at the edge of the 60 s target; the two-model ensemble must
-be distilled or served with batching/optimization to meet it. This is a
-Commit 28/29 constraint, not a training decision.
+The single s96 model is at the 60 s target for a 4-minute song; the s128 model
+and the two-model ensemble are far over budget and need distillation/batching.
+SavedModel export succeeded with **100% argmax parity** on a random batch; the
+exported directory is under `backend/data/chord_v2/export/` (not committed).
 
 ## 4. Tuning compensation and TTA
 
@@ -68,10 +73,11 @@ not wired into `app/`.
 
 ## 6. Export spike
 
-Pending. The intended check is SavedModel and/or ONNX export with argmax parity
-on DEV-TEST and CPU latency/memory. `research/chord_v2/export_spike.py` implements
-the SavedModel attempt and the 150-context latency measurement; it is run after
-the probability cache finishes to avoid CPU contention.
+Done for the s96 checkpoint: SavedModel export succeeded, argmax parity **1.0**,
+150-context CPU latency **53.94 s**, peak RSS **880 MB**. The script is
+`research/chord_v2/export_spike.py`; the artifact is
+`docs/audit/amt/chord_v2_export_spike.json`. ONNX was not attempted (not
+installed); SavedModel is the fallback path for Commit 28/29.
 
 ## 7. Decision summary
 
@@ -80,7 +86,11 @@ the probability cache finishes to avoid CPU contention.
 - Do **not** add tuning compensation.
 - Single-model latency is borderline (~55 s per 4-min song); ensemble latency is
   over budget and needs distillation/batching.
-- TTA, full-frame stitching, and export parity remain to be measured before the
+- Ensemble disagreement (s96 vs s128) is **35.6%** of windows (Wilson 95%
+  [34.0%, 37.3%]); as a standalone confidence signal it is weaker than
+  max-prob (risk-coverage AURC 0.365 vs 0.243). It is useful only combined with
+  max-prob/margin.
+- TTA and full-frame (0.1 s) stitching remain to be measured before the
   READY_FOR_TRAINING gate.
 
 ## 8. Reproduce
