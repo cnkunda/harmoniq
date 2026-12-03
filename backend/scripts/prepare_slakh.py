@@ -207,14 +207,17 @@ def _process_track(track_dir: Path, out_dir: Path, splits_path: Path | None = No
         half = window // 2
         padded = np.concatenate([np.zeros((half, NUM_BINS), dtype=np.float32), feats,
                                  np.zeros((half, NUM_BINS), dtype=np.float32)], axis=0)
-        n_windows = max(1, int(np.ceil(n_frames / hop_frames)))
+        # Cover the final partial window (symmetric pad; old ceil dropped
+        # the last `half` frames). See WS6 parity.
+        n_windows = max(1, (n_frames + half - 1) // hop_frames + 1)
         windows = np.zeros((n_windows, window, NUM_BINS), dtype=np.float32)
         centres = np.arange(n_windows, dtype=np.float64) * hop_frames * HOP_SEC
         labels = np.full(n_windows, N_IDX_170, dtype=np.int64)
         bass = np.full(n_windows, 12, dtype=np.int64)  # BASS_X_IDX
         for index, centre in enumerate(centres):
             start = index * hop_frames
-            windows[index] = padded[start:start + window]
+            segment = padded[start:start + window]
+            windows[index, :segment.shape[0]] = segment
             active = [pitch for (s, e, pitch) in notes if s <= centre < e]
             if not active:
                 continue

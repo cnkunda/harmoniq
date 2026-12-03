@@ -45,7 +45,7 @@ VALID_DOMAINS = frozenset(
 
 #: Conservative source defaults. Anything not listed is ``research``.
 #: ``clean`` means the primary record says CC BY / owned / consented only.
-SOURCE_DEFAULTS: dict[str, dict[str, str]] = {
+SOURCE_DEFAULTS: dict[str, dict[str, Any]] = {
     # CC BY 4.0, performed acoustic guitar (GuitarSet provides mic + hex;
     # this cache is the mono mix).
     "guitarset": {"license_class": LICENSE_CLEAN, "domain": "mic"},
@@ -67,9 +67,9 @@ SOURCE_DEFAULTS: dict[str, dict[str, str]] = {
     # Slakh is nominally CC BY 4.0, but the underlying MIDI/compositions and
     # mirrors are ambiguous; keep it CLEAN only with the caveat recorded in
     # LICENCE_TRACKS.md. The audio is rendered, not recorded.
-    "slakh": {"license_class": LICENSE_CLEAN, "domain": "synthetic"},
-    "slakh_fine": {"license_class": LICENSE_CLEAN, "domain": "synthetic"},
-    "slakh_balanced": {"license_class": LICENSE_CLEAN, "domain": "synthetic"},
+    "slakh": {"license_class": LICENSE_CLEAN, "domain": "synthetic", "sr": 16000},
+    "slakh_fine": {"license_class": LICENSE_CLEAN, "domain": "synthetic", "sr": 16000},
+    "slakh_balanced": {"license_class": LICENSE_CLEAN, "domain": "synthetic", "sr": 16000},
     # Generated locally from NC annotations (JAAH) -> research.
     "synthetic_guitar": {"license_class": LICENSE_RESEARCH, "domain": "synthetic"},
     "vst_synthetic": {"license_class": LICENSE_RESEARCH, "domain": "synthetic"},
@@ -142,7 +142,7 @@ def default_tags(
         "track_id": str(track_id),
         "performance_id": performance_id or default_performance_id(source, track_id),
         "domain": domain,
-        "sr": DEFAULT_SR,
+        "sr": int(base.get("sr", DEFAULT_SR)),
         "feature_version": FEATURE_VERSION,
     }
 

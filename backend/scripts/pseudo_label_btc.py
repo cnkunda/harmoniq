@@ -78,11 +78,14 @@ def _cqt_windows(audio_path: Path) -> tuple[np.ndarray, np.ndarray]:
     half = WINDOW // 2
     padded = np.concatenate([np.zeros((half, NUM_BINS), dtype=np.float32), feats,
                              np.zeros((half, NUM_BINS), dtype=np.float32)], axis=0)
-    n_windows = max(1, int(np.ceil(len(feats) / HOP_FRAMES)))
+    # Cover the final partial window (symmetric pad; old ceil dropped the
+    # last `half` frames). See WS6 parity.
+    n_windows = max(1, (len(feats) + half - 1) // HOP_FRAMES + 1)
     windows = np.zeros((n_windows, WINDOW, NUM_BINS), dtype=np.float32)
     for k in range(n_windows):
         start = k * HOP_FRAMES
-        windows[k] = padded[start:start + WINDOW]
+        segment = padded[start:start + WINDOW]
+        windows[k, :segment.shape[0]] = segment
     centres = np.arange(n_windows, dtype=np.float64) * HOP_FRAMES * HOP_SEC
     return windows, centres
 

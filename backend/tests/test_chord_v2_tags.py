@@ -68,15 +68,21 @@ def _write_npz(
         ("pseudo_btc", LICENSE_RESEARCH),
         ("youtube_crawl", LICENSE_RESEARCH),
         ("muq", LICENSE_RESEARCH),
+        ("slakh_fine", LICENSE_CLEAN),
         ("unknown_source", LICENSE_RESEARCH),
     ],
 )
 def test_default_license_class(source: str, expected: str) -> None:
     tags = default_tags(source, "track-1")
     assert tags["license_class"] == expected
-    assert tags["sr"] == DEFAULT_SR
+    assert tags["sr"] == (16000 if "slakh" in source else DEFAULT_SR)
     assert tags["feature_version"] == FEATURE_VERSION
     assert is_clean(tags) is (expected == LICENSE_CLEAN)
+
+
+def test_slakh_bandlimited_sample_rate() -> None:
+    assert default_tags("slakh_fine", "Track1")["sr"] == 16000
+    assert default_tags("guitarset_fine", "t")["sr"] == 44100
 
 
 def test_unknown_source_fails_closed_to_research() -> None:

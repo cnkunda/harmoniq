@@ -1,0 +1,100 @@
+{
+  "window": 16,
+  "hop": 16,
+  "datasets": {
+    "guitarset": {
+      "tracks": 360,
+      "tracks_ok": 360,
+      "windows": 7200,
+      "n_windows": 168,
+      "bass_known": 5253,
+      "splits": {
+        "train": 240,
+        "val": 60,
+        "test": 60
+      },
+      "qualities": {
+        "maj": 4464,
+        "min": 1656,
+        "7": 612,
+        "dim7": 300
+      },
+      "errors": []
+    },
+    "egset12": {
+      "tracks": 12,
+      "tracks_ok": 12,
+      "windows": 244,
+      "n_windows": 157,
+      "bass_known": 164,
+      "splits": {
+        "train": 9,
+        "val": 0,
+        "test": 3
+      },
+      "qualities": {
+        "maj6": 3,
+        "maj": 13,
+        "min6": 1,
+        "min": 9,
+        "sus2": 5,
+        "sus4": 9,
+        "min7": 9,
+        "7": 22,
+        "maj7": 14,
+        "aug": 2
+      },
+      "errors": []
+    },
+    "idmt_smt_guitar": {
+      "tracks": 129,
+      "tracks_ok": 129,
+      "windows": 2631,
+      "n_windows": 819,
+      "bass_known": 1712,
+      "splits": {
+        "train": 103,
+        "val": 13,
+        "test": 13
+      },
+      "qualities": {
+        "maj": 1115,
+        "7": 204,
+        "min": 275,
+        "sus4": 9,
+        "dim": 27,
+        "maj7": 71,
+        "min7": 103,
+        "dim7": 8
+      },
+      "errors": []
+    },
+    "rwc": {
+      "tracks": 100,
+      "tracks_ok": 100,
+      "windows": 15238,
+      "n_windows": 394,
+      "bass_known": 14844,
+      "splits": {
+        "train": 100,
+        "val": 0,
+        "test": 0
+      },
+      "qualities": {
+        "min": 2225,
+        "maj": 6858,
+        "maj6": 362,
+        "dim": 128,
+        "min7": 2197,
+        "7": 1157,
+        "maj7": 1255,
+        "sus4": 383,
+        "dim7": 72,
+        "aug": 64,
+        "min6": 44,
+        "sus2": 99
+      },
+      "errors": []
+    }
+  }
+}

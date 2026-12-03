@@ -1,0 +1,17 @@
+{
+  "sequence": {
+    "batch_size": 128,
+    "batches": 10,
+    "examples_per_second": 194920.23,
+    "name": "ChordSequence",
+    "seconds": 0.0066
+  },
+  "tf_data": {
+    "batch_size": 128,
+    "batches": 10,
+    "examples_per_second": 86317.86,
+    "name": "tf.data",
+    "seconds": 0.0148
+  },
+  "windows": 2000
+}
