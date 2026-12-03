@@ -1,0 +1,1865 @@
+{
+  "by_source": {
+    "egset12": 3,
+    "guitarset": 3,
+    "idmt_smt_guitar": 3,
+    "rwc": 3
+  },
+  "licence": "research-only (see LICENCE_TRACKS.md)",
+  "overall_170": {
+    "exact": 0.5093062605752962,
+    "exact_non_n": 0.5221579961464354,
+    "frames": 591,
+    "macro_full": 0.28940276376771723,
+    "macro_min_support": 0.48773785396996927,
+    "n_rate": 0.1218274111675127,
+    "per_class": {
+      "0": {
+        "f1": 0.7272727272727273,
+        "precision": 0.7,
+        "recall": 0.7567567567567568,
+        "support": 37
+      },
+      "1": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "2": {
+        "f1": 0.5,
+        "precision": 0.47058823529411764,
+        "recall": 0.5333333333333333,
+        "support": 15
+      },
+      "3": {
+        "f1": 0.1935483870967742,
+        "precision": 0.3333333333333333,
+        "recall": 0.13636363636363635,
+        "support": 22
+      },
+      "4": {
+        "f1": 0.3448275862068966,
+        "precision": 0.3125,
+        "recall": 0.38461538461538464,
+        "support": 13
+      },
+      "5": {
+        "f1": 0.75,
+        "precision": 0.7,
+        "recall": 0.8076923076923077,
+        "support": 26
+      },
+      "6": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 11
+      },
+      "7": {
+        "f1": 0.8073394495412844,
+        "precision": 0.7857142857142857,
+        "recall": 0.8301886792452831,
+        "support": 53
+      },
+      "8": {
+        "f1": 0.4444444444444444,
+        "precision": 0.6666666666666666,
+        "recall": 0.3333333333333333,
+        "support": 6
+      },
+      "9": {
+        "f1": 0.5333333333333333,
+        "precision": 0.5714285714285714,
+        "recall": 0.5,
+        "support": 16
+      },
+      "10": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 3
+      },
+      "11": {
+        "f1": 0.16666666666666666,
+        "precision": 0.14285714285714285,
+        "recall": 0.2,
+        "support": 5
+      },
+      "12": {
+        "f1": 0.25,
+        "precision": 0.2,
+        "recall": 0.3333333333333333,
+        "support": 3
+      },
+      "14": {
+        "f1": 0.7222222222222222,
+        "precision": 0.65,
+        "recall": 0.8125,
+        "support": 16
+      },
+      "15": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 0
+      },
+      "16": {
+        "f1": 0.2857142857142857,
+        "precision": 0.5,
+        "recall": 0.2,
+        "support": 5
+      },
+      "17": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 6
+      },
+      "18": {
+        "f1": 0.42857142857142855,
+        "precision": 0.75,
+        "recall": 0.3,
+        "support": 10
+      },
+      "19": {
+        "f1": 0.2,
+        "precision": 0.14814814814814814,
+        "recall": 0.3076923076923077,
+        "support": 13
+      },
+      "21": {
+        "f1": 0.5714285714285714,
+        "precision": 0.4444444444444444,
+        "recall": 0.8,
+        "support": 5
+      },
+      "23": {
+        "f1": 0.8155339805825242,
+        "precision": 0.8076923076923077,
+        "recall": 0.8235294117647058,
+        "support": 51
+      },
+      "26": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "31": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 0
+      },
+      "32": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 3
+      },
+      "35": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 0
+      },
+      "37": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "38": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 2
+      },
+      "41": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 5
+      },
+      "42": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 0
+      },
+      "43": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "45": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 0
+      },
+      "50": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 0
+      },
+      "53": {
+        "f1": 0.16666666666666666,
+        "precision": 0.09090909090909091,
+        "recall": 1.0,
+        "support": 1
+      },
+      "55": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 0
+      },
+      "60": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 2
+      },
+      "65": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 2
+      },
+      "70": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 4
+      },
+      "72": {
+        "f1": 0.8,
+        "precision": 0.8571428571428571,
+        "recall": 0.75,
+        "support": 8
+      },
+      "73": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 0
+      },
+      "74": {
+        "f1": 0.7,
+        "precision": 0.6363636363636364,
+        "recall": 0.7777777777777778,
+        "support": 18
+      },
+      "76": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 0
+      },
+      "77": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 0
+      },
+      "78": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 7
+      },
+      "79": {
+        "f1": 0.6363636363636364,
+        "precision": 0.8,
+        "recall": 0.5283018867924528,
+        "support": 53
+      },
+      "81": {
+        "f1": 0.42857142857142855,
+        "precision": 0.42857142857142855,
+        "recall": 0.42857142857142855,
+        "support": 7
+      },
+      "96": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "99": {
+        "f1": 0.5142857142857142,
+        "precision": 0.4090909090909091,
+        "recall": 0.6923076923076923,
+        "support": 13
+      },
+      "101": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "103": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "support": 1
+      },
+      "106": {
+        "f1": 0.35294117647058826,
+        "precision": 0.375,
+        "recall": 0.3333333333333333,
+        "support": 9
+      },
+      "108": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 3
+      },
+      "109": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 0
+      },
+      "110": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "111": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 0
+      },
+      "112": {
+        "f1": 0.2857142857142857,
+        "precision": 0.16666666666666666,
+        "recall": 1.0,
+        "support": 1
+      },
+      "113": {
+        "f1": 0.3333333333333333,
+        "precision": 0.2,
+        "recall": 1.0,
+        "support": 1
+      },
+      "114": {
+        "f1": 0.2857142857142857,
+        "precision": 0.3333333333333333,
+        "recall": 0.25,
+        "support": 4
+      },
+      "115": {
+        "f1": 0.4444444444444444,
+        "precision": 0.4444444444444444,
+        "recall": 0.4444444444444444,
+        "support": 18
+      },
+      "116": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 0
+      },
+      "117": {
+        "f1": 0.7272727272727273,
+        "precision": 0.5714285714285714,
+        "recall": 1.0,
+        "support": 4
+      },
+      "118": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 0
+      },
+      "119": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 2
+      },
+      "122": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 3
+      },
+      "124": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 18
+      },
+      "136": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 0
+      },
+      "158": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 2
+      },
+      "162": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "163": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 0
+      },
+      "165": {
+        "f1": 0.75,
+        "precision": 0.75,
+        "recall": 0.75,
+        "support": 4
+      },
+      "166": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 0
+      },
+      "168": {
+        "f1": 0.46153846153846156,
+        "precision": 0.5172413793103449,
+        "recall": 0.4166666666666667,
+        "support": 72
+      }
+    },
+    "support": {
+      "0": 37,
+      "1": 1,
+      "2": 15,
+      "3": 22,
+      "4": 13,
+      "5": 26,
+      "6": 11,
+      "7": 53,
+      "8": 6,
+      "9": 16,
+      "10": 3,
+      "11": 5,
+      "12": 3,
+      "14": 16,
+      "16": 5,
+      "17": 6,
+      "18": 10,
+      "19": 13,
+      "21": 5,
+      "23": 51,
+      "26": 1,
+      "32": 3,
+      "37": 1,
+      "38": 2,
+      "41": 5,
+      "43": 1,
+      "53": 1,
+      "60": 2,
+      "65": 2,
+      "70": 4,
+      "72": 8,
+      "74": 18,
+      "78": 7,
+      "79": 53,
+      "81": 7,
+      "96": 1,
+      "99": 13,
+      "101": 1,
+      "103": 1,
+      "106": 9,
+      "108": 3,
+      "110": 1,
+      "112": 1,
+      "113": 1,
+      "114": 4,
+      "115": 18,
+      "117": 4,
+      "119": 2,
+      "122": 3,
+      "124": 18,
+      "158": 2,
+      "162": 1,
+      "165": 4,
+      "168": 72
+    }
+  },
+  "overall_mirex25": {
+    "exact": 0.6175972927241963,
+    "exact_non_n": 0.6175972927241963,
+    "frames": 591,
+    "macro_full": 0.4880598459206941,
+    "macro_min_support": 0.57442567613676,
+    "n_rate": 0.0,
+    "per_class": {
+      "0": {
+        "f1": 0.8,
+        "precision": 0.8095238095238095,
+        "recall": 0.7906976744186046,
+        "support": 43
+      },
+      "1": {
+        "f1": 0.2,
+        "precision": 0.1111111111111111,
+        "recall": 1.0,
+        "support": 1
+      },
+      "2": {
+        "f1": 0.5555555555555556,
+        "precision": 0.5555555555555556,
+        "recall": 0.5555555555555556,
+        "support": 18
+      },
+      "3": {
+        "f1": 0.417910447761194,
+        "precision": 0.4375,
+        "recall": 0.4,
+        "support": 35
+      },
+      "4": {
+        "f1": 0.3888888888888889,
+        "precision": 0.3181818181818182,
+        "recall": 0.5,
+        "support": 14
+      },
+      "5": {
+        "f1": 0.7076923076923077,
+        "precision": 0.6571428571428571,
+        "recall": 0.7666666666666667,
+        "support": 30
+      },
+      "6": {
+        "f1": 0.09090909090909091,
+        "precision": 0.16666666666666666,
+        "recall": 0.0625,
+        "support": 16
+      },
+      "7": {
+        "f1": 0.8108108108108109,
+        "precision": 0.7894736842105263,
+        "recall": 0.8333333333333334,
+        "support": 72
+      },
+      "8": {
+        "f1": 0.4,
+        "precision": 0.5,
+        "recall": 0.3333333333333333,
+        "support": 6
+      },
+      "9": {
+        "f1": 0.6938775510204082,
+        "precision": 0.68,
+        "recall": 0.7083333333333334,
+        "support": 24
+      },
+      "10": {
+        "f1": 0.34146341463414637,
+        "precision": 0.28,
+        "recall": 0.4375,
+        "support": 16
+      },
+      "11": {
+        "f1": 0.2857142857142857,
+        "precision": 0.2857142857142857,
+        "recall": 0.2857142857142857,
+        "support": 7
+      },
+      "12": {
+        "f1": 0.782608695652174,
+        "precision": 0.75,
+        "recall": 0.8181818181818182,
+        "support": 11
+      },
+      "13": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 1
+      },
+      "14": {
+        "f1": 0.6746987951807228,
+        "precision": 0.6511627906976745,
+        "recall": 0.7,
+        "support": 40
+      },
+      "15": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 0
+      },
+      "16": {
+        "f1": 0.6111111111111112,
+        "precision": 0.8461538461538461,
+        "recall": 0.4782608695652174,
+        "support": 23
+      },
+      "17": {
+        "f1": 0.48,
+        "precision": 0.46153846153846156,
+        "recall": 0.5,
+        "support": 12
+      },
+      "18": {
+        "f1": 0.3076923076923077,
+        "precision": 0.4444444444444444,
+        "recall": 0.23529411764705882,
+        "support": 17
+      },
+      "19": {
+        "f1": 0.7175572519083969,
+        "precision": 0.734375,
+        "recall": 0.7014925373134329,
+        "support": 67
+      },
+      "20": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 3
+      },
+      "21": {
+        "f1": 0.6896551724137931,
+        "precision": 0.5882352941176471,
+        "recall": 0.8333333333333334,
+        "support": 12
+      },
+      "23": {
+        "f1": 0.8076923076923077,
+        "precision": 0.7924528301886793,
+        "recall": 0.8235294117647058,
+        "support": 51
+      },
+      "24": {
+        "f1": 0.46153846153846156,
+        "precision": 0.5172413793103449,
+        "recall": 0.4166666666666667,
+        "support": 72
+      }
+    },
+    "support": {
+      "0": 43,
+      "1": 1,
+      "2": 18,
+      "3": 35,
+      "4": 14,
+      "5": 30,
+      "6": 16,
+      "7": 72,
+      "8": 6,
+      "9": 24,
+      "10": 16,
+      "11": 7,
+      "12": 11,
+      "13": 1,
+      "14": 40,
+      "16": 23,
+      "17": 12,
+      "18": 17,
+      "19": 67,
+      "20": 3,
+      "21": 12,
+      "23": 51,
+      "24": 72
+    }
+  },
+  "per_track": [
+    {
+      "exact": 0.35714285714285715,
+      "exact_non_n": 0.35714285714285715,
+      "frames": 14,
+      "macro_full": 0.4205128205128205,
+      "macro_min_support": 0.46153846153846156,
+      "n_rate": 0.0,
+      "per_class": {
+        "3": {
+          "f1": 0.46153846153846156,
+          "precision": 1.0,
+          "recall": 0.3,
+          "support": 10
+        },
+        "8": {
+          "f1": 0.8,
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "support": 3
+        },
+        "10": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1
+        },
+        "12": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "77": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "108": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "116": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "118": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        }
+      },
+      "source": "guitarset",
+      "support": {
+        "3": 10,
+        "8": 3,
+        "10": 1
+      },
+      "track_id": "05_BN1-129-Eb_comp"
+    },
+    {
+      "exact": 0.0,
+      "exact_non_n": 0.0,
+      "frames": 14,
+      "macro_full": 0.0,
+      "macro_min_support": 0.0,
+      "n_rate": 0.0,
+      "per_class": {
+        "3": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 10
+        },
+        "8": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3
+        },
+        "10": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1
+        },
+        "168": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        }
+      },
+      "source": "guitarset",
+      "support": {
+        "3": 10,
+        "8": 3,
+        "10": 1
+      },
+      "track_id": "05_BN1-129-Eb_solo"
+    },
+    {
+      "exact": 0.07692307692307693,
+      "exact_non_n": 0.07692307692307693,
+      "frames": 13,
+      "macro_full": 0.16666666666666666,
+      "macro_min_support": 0.0,
+      "n_rate": 0.0,
+      "per_class": {
+        "1": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1
+        },
+        "4": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "6": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 9
+        },
+        "11": {
+          "f1": 0.5,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "support": 3
+        },
+        "15": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "73": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "109": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        }
+      },
+      "source": "guitarset",
+      "support": {
+        "1": 1,
+        "6": 9,
+        "11": 3
+      },
+      "track_id": "05_BN1-147-Gb_comp"
+    },
+    {
+      "exact": 0.08695652173913043,
+      "exact_non_n": 0.125,
+      "frames": 23,
+      "macro_full": 0.13636363636363635,
+      "macro_min_support": 0.0,
+      "n_rate": 0.30434782608695654,
+      "per_class": {
+        "0": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1
+        },
+        "2": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "3": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "5": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "7": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "21": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "31": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "37": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1
+        },
+        "42": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "45": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "60": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "72": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1
+        },
+        "96": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1
+        },
+        "103": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1
+        },
+        "106": {
+          "f1": 0.5,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "support": 3
+        },
+        "108": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3
+        },
+        "114": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "115": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1
+        },
+        "117": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "168": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 7
+        }
+      },
+      "source": "egset12",
+      "support": {
+        "0": 1,
+        "2": 2,
+        "37": 1,
+        "60": 2,
+        "72": 1,
+        "96": 1,
+        "103": 1,
+        "106": 3,
+        "108": 3,
+        "115": 1,
+        "168": 7
+      },
+      "track_id": "03"
+    },
+    {
+      "exact": 0.15,
+      "exact_non_n": 0.25,
+      "frames": 20,
+      "macro_full": 0.2962962962962963,
+      "macro_min_support": 0.2222222222222222,
+      "n_rate": 0.8,
+      "per_class": {
+        "3": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "12": {
+          "f1": 0.6666666666666666,
+          "precision": 1.0,
+          "recall": 0.5,
+          "support": 2
+        },
+        "14": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "19": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "35": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "109": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "111": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "115": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "118": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "168": {
+          "f1": 0.2222222222222222,
+          "precision": 1.0,
+          "recall": 0.125,
+          "support": 16
+        }
+      },
+      "source": "egset12",
+      "support": {
+        "12": 2,
+        "14": 2,
+        "168": 16
+      },
+      "track_id": "07"
+    },
+    {
+      "exact": 0.5,
+      "exact_non_n": 1.0,
+      "frames": 20,
+      "macro_full": 0.6547619047619048,
+      "macro_min_support": 0.6428571428571429,
+      "n_rate": 0.95,
+      "per_class": {
+        "0": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "1": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "4": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "8": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "11": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "21": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "109": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "112": {
+          "f1": 0.6666666666666666,
+          "precision": 0.5,
+          "recall": 1.0,
+          "support": 1
+        },
+        "168": {
+          "f1": 0.6428571428571429,
+          "precision": 1.0,
+          "recall": 0.47368421052631576,
+          "support": 19
+        }
+      },
+      "source": "egset12",
+      "support": {
+        "112": 1,
+        "168": 19
+      },
+      "track_id": "11"
+    },
+    {
+      "exact": 0.4117647058823529,
+      "exact_non_n": 0.18181818181818182,
+      "frames": 17,
+      "macro_full": 0.25,
+      "macro_min_support": 0.0,
+      "n_rate": 0.35294117647058826,
+      "per_class": {
+        "4": {
+          "f1": 0.6666666666666666,
+          "precision": 0.5,
+          "recall": 1.0,
+          "support": 1
+        },
+        "7": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "11": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "23": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1
+        },
+        "114": {
+          "f1": 0.5,
+          "precision": 0.5,
+          "recall": 0.5,
+          "support": 2
+        },
+        "115": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "119": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "162": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1
+        },
+        "168": {
+          "f1": 0.8333333333333334,
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "support": 6
+        }
+      },
+      "source": "idmt_smt_guitar",
+      "support": {
+        "4": 1,
+        "11": 2,
+        "23": 1,
+        "114": 2,
+        "115": 2,
+        "119": 2,
+        "162": 1,
+        "168": 6
+      },
+      "track_id": "classical_classical_4_80BPM"
+    },
+    {
+      "exact": 0.4166666666666667,
+      "exact_non_n": 0.0,
+      "frames": 12,
+      "macro_full": 0.29411764705882354,
+      "macro_min_support": 0.5882352941176471,
+      "n_rate": 0.9166666666666666,
+      "per_class": {
+        "4": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1
+        },
+        "168": {
+          "f1": 0.5882352941176471,
+          "precision": 0.8333333333333334,
+          "recall": 0.45454545454545453,
+          "support": 11
+        }
+      },
+      "source": "idmt_smt_guitar",
+      "support": {
+        "4": 1,
+        "168": 11
+      },
+      "track_id": "country_folk_country_4_100BPM"
+    },
+    {
+      "exact": 0.8387096774193549,
+      "exact_non_n": 0.84,
+      "frames": 31,
+      "macro_full": 0.7479437229437229,
+      "macro_min_support": 0.0,
+      "n_rate": 0.1935483870967742,
+      "per_class": {
+        "0": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 6
+        },
+        "2": {
+          "f1": 0.7272727272727273,
+          "precision": 0.5714285714285714,
+          "recall": 1.0,
+          "support": 4
+        },
+        "7": {
+          "f1": 0.875,
+          "precision": 1.0,
+          "recall": 0.7777777777777778,
+          "support": 9
+        },
+        "14": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 2
+        },
+        "23": {
+          "f1": 0.8,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "support": 2
+        },
+        "158": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "168": {
+          "f1": 0.8333333333333334,
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "support": 6
+        }
+      },
+      "source": "idmt_smt_guitar",
+      "support": {
+        "0": 6,
+        "2": 4,
+        "7": 9,
+        "14": 2,
+        "23": 2,
+        "158": 2,
+        "168": 6
+      },
+      "track_id": "country_folk_folk_2_100BPM"
+    },
+    {
+      "exact": 0.4304635761589404,
+      "exact_non_n": 0.42567567567567566,
+      "frames": 151,
+      "macro_full": 0.23015652804826822,
+      "macro_min_support": 0.46377591934929546,
+      "n_rate": 0.019867549668874173,
+      "per_class": {
+        "0": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "2": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3
+        },
+        "3": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "4": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "5": {
+          "f1": 0.375,
+          "precision": 0.3,
+          "recall": 0.5,
+          "support": 6
+        },
+        "10": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1
+        },
+        "12": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1
+        },
+        "14": {
+          "f1": 0.6666666666666666,
+          "precision": 0.5,
+          "recall": 1.0,
+          "support": 2
+        },
+        "19": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3
+        },
+        "21": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1
+        },
+        "38": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "41": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 5
+        },
+        "43": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1
+        },
+        "70": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "72": {
+          "f1": 0.8571428571428571,
+          "precision": 0.8571428571428571,
+          "recall": 0.8571428571428571,
+          "support": 7
+        },
+        "74": {
+          "f1": 0.6896551724137931,
+          "precision": 0.625,
+          "recall": 0.7692307692307693,
+          "support": 13
+        },
+        "76": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "77": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "79": {
+          "f1": 0.6511627906976745,
+          "precision": 0.8484848484848485,
+          "recall": 0.5283018867924528,
+          "support": 53
+        },
+        "81": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "99": {
+          "f1": 0.5142857142857142,
+          "precision": 0.4090909090909091,
+          "recall": 0.6923076923076923,
+          "support": 13
+        },
+        "101": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1
+        },
+        "106": {
+          "f1": 0.3333333333333333,
+          "precision": 0.3333333333333333,
+          "recall": 0.3333333333333333,
+          "support": 6
+        },
+        "110": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1
+        },
+        "113": {
+          "f1": 0.3333333333333333,
+          "precision": 0.2,
+          "recall": 1.0,
+          "support": 1
+        },
+        "115": {
+          "f1": 0.6666666666666666,
+          "precision": 0.5,
+          "recall": 1.0,
+          "support": 2
+        },
+        "124": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 18
+        },
+        "136": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "166": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "168": {
+          "f1": 0.6666666666666666,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "support": 3
+        }
+      },
+      "source": "rwc",
+      "support": {
+        "0": 2,
+        "2": 3,
+        "3": 2,
+        "4": 2,
+        "5": 6,
+        "10": 1,
+        "12": 1,
+        "14": 2,
+        "19": 3,
+        "21": 1,
+        "38": 2,
+        "41": 5,
+        "43": 1,
+        "70": 2,
+        "72": 7,
+        "74": 13,
+        "79": 53,
+        "99": 13,
+        "101": 1,
+        "106": 6,
+        "110": 1,
+        "113": 1,
+        "115": 2,
+        "124": 18,
+        "168": 3
+      },
+      "track_id": "RWC_P004"
+    },
+    {
+      "exact": 0.5984251968503937,
+      "exact_non_n": 0.6,
+      "frames": 127,
+      "macro_full": 0.46381559360865793,
+      "macro_min_support": 0.6418118511666152,
+      "n_rate": 0.015748031496062992,
+      "per_class": {
+        "0": {
+          "f1": 0.851063829787234,
+          "precision": 0.8695652173913043,
+          "recall": 0.8333333333333334,
+          "support": 24
+        },
+        "2": {
+          "f1": 0.8,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "support": 4
+        },
+        "3": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "4": {
+          "f1": 0.6666666666666666,
+          "precision": 1.0,
+          "recall": 0.5,
+          "support": 6
+        },
+        "5": {
+          "f1": 0.9090909090909091,
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "support": 6
+        },
+        "7": {
+          "f1": 0.8235294117647058,
+          "precision": 0.875,
+          "recall": 0.7777777777777778,
+          "support": 9
+        },
+        "10": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "14": {
+          "f1": 0.75,
+          "precision": 0.6428571428571429,
+          "recall": 0.9,
+          "support": 10
+        },
+        "16": {
+          "f1": 0.2857142857142857,
+          "precision": 0.5,
+          "recall": 0.2,
+          "support": 5
+        },
+        "17": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 6
+        },
+        "19": {
+          "f1": 0.4444444444444444,
+          "precision": 0.5,
+          "recall": 0.4,
+          "support": 10
+        },
+        "21": {
+          "f1": 0.7272727272727273,
+          "precision": 0.5714285714285714,
+          "recall": 1.0,
+          "support": 4
+        },
+        "26": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 1
+        },
+        "32": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3
+        },
+        "50": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "53": {
+          "f1": 0.16666666666666666,
+          "precision": 0.09090909090909091,
+          "recall": 1.0,
+          "support": 1
+        },
+        "55": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "65": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "70": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "74": {
+          "f1": 0.7272727272727273,
+          "precision": 0.6666666666666666,
+          "recall": 0.8,
+          "support": 5
+        },
+        "76": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "79": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "81": {
+          "f1": 0.6,
+          "precision": 1.0,
+          "recall": 0.42857142857142855,
+          "support": 7
+        },
+        "106": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "112": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "115": {
+          "f1": 0.5217391304347826,
+          "precision": 0.6,
+          "recall": 0.46153846153846156,
+          "support": 13
+        },
+        "117": {
+          "f1": 0.8,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "support": 4
+        },
+        "122": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 3
+        },
+        "163": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "168": {
+          "f1": 0.6666666666666666,
+          "precision": 1.0,
+          "recall": 0.5,
+          "support": 2
+        }
+      },
+      "source": "rwc",
+      "support": {
+        "0": 24,
+        "2": 4,
+        "4": 6,
+        "5": 6,
+        "7": 9,
+        "14": 10,
+        "16": 5,
+        "17": 6,
+        "19": 10,
+        "21": 4,
+        "26": 1,
+        "32": 3,
+        "53": 1,
+        "65": 2,
+        "70": 2,
+        "74": 5,
+        "81": 7,
+        "115": 13,
+        "117": 4,
+        "122": 3,
+        "168": 2
+      },
+      "track_id": "RWC_P012"
+    },
+    {
+      "exact": 0.6778523489932886,
+      "exact_non_n": 0.6802721088435374,
+      "frames": 149,
+      "macro_full": 0.42697166822561977,
+      "macro_min_support": 0.7160237732840472,
+      "n_rate": 0.013422818791946308,
+      "per_class": {
+        "0": {
+          "f1": 0.6666666666666666,
+          "precision": 1.0,
+          "recall": 0.5,
+          "support": 4
+        },
+        "2": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "4": {
+          "f1": 0.4,
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "support": 3
+        },
+        "5": {
+          "f1": 0.9629629629629629,
+          "precision": 1.0,
+          "recall": 0.9285714285714286,
+          "support": 14
+        },
+        "6": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "7": {
+          "f1": 0.821917808219178,
+          "precision": 0.7894736842105263,
+          "recall": 0.8571428571428571,
+          "support": 35
+        },
+        "9": {
+          "f1": 0.5333333333333333,
+          "precision": 0.5714285714285714,
+          "recall": 0.5,
+          "support": 16
+        },
+        "11": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "18": {
+          "f1": 0.42857142857142855,
+          "precision": 0.75,
+          "recall": 0.3,
+          "support": 10
+        },
+        "23": {
+          "f1": 0.8333333333333334,
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "support": 48
+        },
+        "42": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "78": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 7
+        },
+        "114": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 2
+        },
+        "115": {
+          "f1": 0.0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "support": 0
+        },
+        "165": {
+          "f1": 0.75,
+          "precision": 0.75,
+          "recall": 0.75,
+          "support": 4
+        },
+        "168": {
+          "f1": 0.15384615384615385,
+          "precision": 0.09090909090909091,
+          "recall": 0.5,
+          "support": 2
+        }
+      },
+      "source": "rwc",
+      "support": {
+        "0": 4,
+        "2": 2,
+        "4": 3,
+        "5": 14,
+        "6": 2,
+        "7": 35,
+        "9": 16,
+        "18": 10,
+        "23": 48,
+        "78": 7,
+        "114": 2,
+        "165": 4,
+        "168": 2
+      },
+      "track_id": "RWC_P037"
+    }
+  ],
+  "system": "btc_170",
+  "tracks": 12
+}
