@@ -1,0 +1,2037 @@
+{
+  "btc_cached_tracks": 12,
+  "notes": [
+    "High priority = chroma and BTC agree with each other against the label.",
+    "BTC is cached for a 12-track subset only; most low-priority flags are chroma-only.",
+    "No labels were changed."
+  ],
+  "per_source": {
+    "egset12": {
+      "high": 1,
+      "low": 58,
+      "tracks_with_flags": 3,
+      "windows": 63
+    },
+    "guitarset": {
+      "high": 5,
+      "low": 1125,
+      "tracks_with_flags": 60,
+      "windows": 1176
+    },
+    "idmt_smt_guitar": {
+      "high": 0,
+      "low": 245,
+      "tracks_with_flags": 13,
+      "windows": 265
+    },
+    "rwc": {
+      "high": 8,
+      "low": 1499,
+      "tracks_with_flags": 10,
+      "windows": 1617
+    }
+  },
+  "review_queue": [
+    {
+      "btc": "G:maj",
+      "chroma": "G:maj",
+      "label": "G:7",
+      "priority": "high",
+      "reason": "chroma+btc_agree_vs_label",
+      "source": "egset12",
+      "track_id": "03",
+      "window": 13
+    },
+    {
+      "btc": "C:7",
+      "chroma": "C:7",
+      "label": "D#:maj",
+      "priority": "high",
+      "reason": "chroma+btc_agree_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_comp",
+      "window": 8
+    },
+    {
+      "btc": "D#:min",
+      "chroma": "D#:min",
+      "label": "F#:maj",
+      "priority": "high",
+      "reason": "chroma+btc_agree_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_comp",
+      "window": 0
+    },
+    {
+      "btc": "C#:7",
+      "chroma": "C#:7",
+      "label": "F#:maj",
+      "priority": "high",
+      "reason": "chroma+btc_agree_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_comp",
+      "window": 8
+    },
+    {
+      "btc": "D#:min",
+      "chroma": "D#:min",
+      "label": "F#:maj",
+      "priority": "high",
+      "reason": "chroma+btc_agree_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_comp",
+      "window": 11
+    },
+    {
+      "btc": "D#:min",
+      "chroma": "D#:min",
+      "label": "F#:maj",
+      "priority": "high",
+      "reason": "chroma+btc_agree_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_comp",
+      "window": 12
+    },
+    {
+      "btc": "D#:maj7",
+      "chroma": "D#:maj7",
+      "label": "D#:maj",
+      "priority": "high",
+      "reason": "chroma+btc_agree_vs_label",
+      "source": "rwc",
+      "track_id": "RWC_P004",
+      "window": 4
+    },
+    {
+      "btc": "D:7",
+      "chroma": "D:7",
+      "label": "C:maj",
+      "priority": "high",
+      "reason": "chroma+btc_agree_vs_label",
+      "source": "rwc",
+      "track_id": "RWC_P004",
+      "window": 41
+    },
+    {
+      "btc": "A#:maj7",
+      "chroma": "A#:maj7",
+      "label": "A:min",
+      "priority": "high",
+      "reason": "chroma+btc_agree_vs_label",
+      "source": "rwc",
+      "track_id": "RWC_P004",
+      "window": 45
+    },
+    {
+      "btc": "D#:maj7",
+      "chroma": "D#:maj7",
+      "label": "E:dim7",
+      "priority": "high",
+      "reason": "chroma+btc_agree_vs_label",
+      "source": "rwc",
+      "track_id": "RWC_P004",
+      "window": 115
+    },
+    {
+      "btc": "F:min6",
+      "chroma": "F:min6",
+      "label": "D:dim7",
+      "priority": "high",
+      "reason": "chroma+btc_agree_vs_label",
+      "source": "rwc",
+      "track_id": "RWC_P012",
+      "window": 18
+    },
+    {
+      "btc": "A:7",
+      "chroma": "A:7",
+      "label": "A#:maj6",
+      "priority": "high",
+      "reason": "chroma+btc_agree_vs_label",
+      "source": "rwc",
+      "track_id": "RWC_P012",
+      "window": 45
+    },
+    {
+      "btc": "G:7",
+      "chroma": "G:7",
+      "label": "D:dim7",
+      "priority": "high",
+      "reason": "chroma+btc_agree_vs_label",
+      "source": "rwc",
+      "track_id": "RWC_P012",
+      "window": 70
+    },
+    {
+      "btc": "G:min6",
+      "chroma": "G:min6",
+      "label": "G:min",
+      "priority": "high",
+      "reason": "chroma+btc_agree_vs_label",
+      "source": "rwc",
+      "track_id": "RWC_P012",
+      "window": 96
+    },
+    {
+      "btc": "F#:aug",
+      "chroma": "A#:maj7",
+      "label": "D:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "03",
+      "window": 0
+    },
+    {
+      "btc": "F#:aug",
+      "chroma": "A#:maj7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "03",
+      "window": 1
+    },
+    {
+      "btc": "C:maj",
+      "chroma": "C:maj7",
+      "label": "C:maj6",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "03",
+      "window": 2
+    },
+    {
+      "btc": "F#:7",
+      "chroma": "D:maj7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "03",
+      "window": 4
+    },
+    {
+      "btc": "A:aug",
+      "chroma": "A#:minmaj7",
+      "label": "C#:aug",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "03",
+      "window": 5
+    },
+    {
+      "btc": "C#:aug",
+      "chroma": "C#:maj7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "03",
+      "window": 6
+    },
+    {
+      "btc": "D#:maj",
+      "chroma": "D#:maj6",
+      "label": "C:min7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "03",
+      "window": 7
+    },
+    {
+      "btc": "A:min",
+      "chroma": "F:maj7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "03",
+      "window": 9
+    },
+    {
+      "btc": "D#:maj",
+      "chroma": "C:maj7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "03",
+      "window": 10
+    },
+    {
+      "btc": "D#:maj",
+      "chroma": "F#:maj7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "03",
+      "window": 11
+    },
+    {
+      "btc": "A:7",
+      "chroma": "A#:minmaj7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "03",
+      "window": 12
+    },
+    {
+      "btc": "F:maj",
+      "chroma": "A#:sus2",
+      "label": "A#:maj7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "03",
+      "window": 15
+    },
+    {
+      "btc": "F:maj",
+      "chroma": "A#:minmaj7",
+      "label": "A#:maj7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "03",
+      "window": 16
+    },
+    {
+      "btc": "G:dim",
+      "chroma": "C#:dim",
+      "label": "C:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "03",
+      "window": 17
+    },
+    {
+      "btc": "F#:aug",
+      "chroma": "D:aug",
+      "label": "D:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "03",
+      "window": 18
+    },
+    {
+      "btc": "C:maj",
+      "chroma": "C:maj7",
+      "label": "C:7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "03",
+      "window": 20
+    },
+    {
+      "btc": "C:maj",
+      "chroma": "C:sus2",
+      "label": "C:7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "03",
+      "window": 21
+    },
+    {
+      "btc": "C:maj",
+      "chroma": "C:sus2",
+      "label": "C:7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "03",
+      "window": 22
+    },
+    {
+      "btc": "G:min",
+      "chroma": "A#:maj6",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "07",
+      "window": 0
+    },
+    {
+      "btc": "G:min",
+      "chroma": "G:minmaj7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "07",
+      "window": 1
+    },
+    {
+      "btc": "G:min",
+      "chroma": "A#:maj6",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "07",
+      "window": 2
+    },
+    {
+      "btc": "G:min",
+      "chroma": "A#:maj6",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "07",
+      "window": 3
+    },
+    {
+      "btc": "G:min",
+      "chroma": "A#:maj7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "07",
+      "window": 4
+    },
+    {
+      "btc": "G:min",
+      "chroma": "A#:maj7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "07",
+      "window": 5
+    },
+    {
+      "btc": "G:min",
+      "chroma": "A#:sus2",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "07",
+      "window": 6
+    },
+    {
+      "btc": "D#:maj",
+      "chroma": "G:maj7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "07",
+      "window": 7
+    },
+    {
+      "btc": "A#:7",
+      "chroma": "A#:maj6",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "07",
+      "window": 8
+    },
+    {
+      "btc": "A#:7",
+      "chroma": "F:sus2",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "07",
+      "window": 9
+    },
+    {
+      "btc": "D#:maj",
+      "chroma": "G:maj7",
+      "label": "C:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "07",
+      "window": 10
+    },
+    {
+      "btc": "C:min",
+      "chroma": "D#:maj6",
+      "label": "C:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "07",
+      "window": 11
+    },
+    {
+      "btc": "D#:7",
+      "chroma": "C#:maj7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "07",
+      "window": 12
+    },
+    {
+      "btc": "A#:7",
+      "chroma": "D:maj7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "07",
+      "window": 13
+    },
+    {
+      "btc": "C#:7",
+      "chroma": "F:sus2",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "07",
+      "window": 14
+    },
+    {
+      "btc": "N",
+      "chroma": "F:maj",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "07",
+      "window": 15
+    },
+    {
+      "btc": "C#:7",
+      "chroma": "C#:maj",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "07",
+      "window": 16
+    },
+    {
+      "btc": "G:7",
+      "chroma": "F:maj6",
+      "label": "D:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "07",
+      "window": 17
+    },
+    {
+      "btc": "B:dim",
+      "chroma": "F:maj6",
+      "label": "D:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "07",
+      "window": 18
+    },
+    {
+      "btc": "N",
+      "chroma": "F:maj6",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "07",
+      "window": 19
+    },
+    {
+      "btc": "C#:7",
+      "chroma": "F:minmaj7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "11",
+      "window": 0
+    },
+    {
+      "btc": "C#:7",
+      "chroma": "D#:sus2",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "11",
+      "window": 1
+    },
+    {
+      "btc": "N",
+      "chroma": "C#:sus2",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "11",
+      "window": 2
+    },
+    {
+      "btc": "N",
+      "chroma": "B:minmaj7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "11",
+      "window": 3
+    },
+    {
+      "btc": "A:min",
+      "chroma": "A:minmaj7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "11",
+      "window": 4
+    },
+    {
+      "btc": "C:maj",
+      "chroma": "F:sus2",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "11",
+      "window": 5
+    },
+    {
+      "btc": "G#:maj",
+      "chroma": "D#:sus2",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "11",
+      "window": 6
+    },
+    {
+      "btc": "C#:maj",
+      "chroma": "C#:sus2",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "11",
+      "window": 7
+    },
+    {
+      "btc": "B:maj",
+      "chroma": "B:maj7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "11",
+      "window": 8
+    },
+    {
+      "btc": "E:7",
+      "chroma": "G#:minmaj7",
+      "label": "E:7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "11",
+      "window": 9
+    },
+    {
+      "btc": "E:7",
+      "chroma": "F:7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "11",
+      "window": 10
+    },
+    {
+      "btc": "N",
+      "chroma": "F:7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "11",
+      "window": 11
+    },
+    {
+      "btc": "N",
+      "chroma": "F:7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "11",
+      "window": 12
+    },
+    {
+      "btc": "N",
+      "chroma": "C:7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "11",
+      "window": 13
+    },
+    {
+      "btc": "N",
+      "chroma": "D:7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "11",
+      "window": 14
+    },
+    {
+      "btc": "N",
+      "chroma": "C:7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "11",
+      "window": 15
+    },
+    {
+      "btc": "N",
+      "chroma": "C:maj7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "11",
+      "window": 16
+    },
+    {
+      "btc": "E:maj",
+      "chroma": "E:maj7",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "11",
+      "window": 17
+    },
+    {
+      "btc": "E:maj",
+      "chroma": "E:maj6",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "11",
+      "window": 18
+    },
+    {
+      "btc": "N",
+      "chroma": "E:maj6",
+      "label": "N",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "egset12",
+      "track_id": "11",
+      "window": 19
+    },
+    {
+      "btc": "D#:maj",
+      "chroma": "D#:minmaj7",
+      "label": "D#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_comp",
+      "window": 0
+    },
+    {
+      "btc": "A#:maj",
+      "chroma": "D#:sus2",
+      "label": "D#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_comp",
+      "window": 1
+    },
+    {
+      "btc": "A#:maj",
+      "chroma": "D#:sus2",
+      "label": "D#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_comp",
+      "window": 2
+    },
+    {
+      "btc": "A#:maj",
+      "chroma": "D#:maj7",
+      "label": "D#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_comp",
+      "window": 3
+    },
+    {
+      "btc": "C:min",
+      "chroma": "D#:maj7",
+      "label": "D#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_comp",
+      "window": 4
+    },
+    {
+      "btc": "G#:maj",
+      "chroma": "G#:maj6",
+      "label": "G#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_comp",
+      "window": 5
+    },
+    {
+      "btc": "G#:maj",
+      "chroma": "G#:7",
+      "label": "G#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_comp",
+      "window": 6
+    },
+    {
+      "btc": "G#:7",
+      "chroma": "D#:maj7",
+      "label": "D#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_comp",
+      "window": 7
+    },
+    {
+      "btc": "C:7",
+      "chroma": "C#:minmaj7",
+      "label": "D#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_comp",
+      "window": 9
+    },
+    {
+      "btc": "F:min7",
+      "chroma": "F:minmaj7",
+      "label": "A#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_comp",
+      "window": 10
+    },
+    {
+      "btc": "A#:7",
+      "chroma": "G:minmaj7",
+      "label": "G#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_comp",
+      "window": 11
+    },
+    {
+      "btc": "D#:maj",
+      "chroma": "D#:maj7",
+      "label": "D#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_comp",
+      "window": 12
+    },
+    {
+      "btc": "D#:maj",
+      "chroma": "D#:maj7",
+      "label": "D#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_comp",
+      "window": 13
+    },
+    {
+      "btc": "N",
+      "chroma": "D#:maj7",
+      "label": "D#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_solo",
+      "window": 0
+    },
+    {
+      "btc": "N",
+      "chroma": "D#:sus2",
+      "label": "D#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_solo",
+      "window": 1
+    },
+    {
+      "btc": "N",
+      "chroma": "A#:maj6",
+      "label": "D#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_solo",
+      "window": 2
+    },
+    {
+      "btc": "N",
+      "chroma": "F:sus2",
+      "label": "D#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_solo",
+      "window": 3
+    },
+    {
+      "btc": "N",
+      "chroma": "G#:maj7",
+      "label": "D#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_solo",
+      "window": 4
+    },
+    {
+      "btc": "N",
+      "chroma": "D#:maj6",
+      "label": "G#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_solo",
+      "window": 5
+    },
+    {
+      "btc": "N",
+      "chroma": "A#:maj7",
+      "label": "G#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_solo",
+      "window": 6
+    },
+    {
+      "btc": "N",
+      "chroma": "G:minmaj7",
+      "label": "D#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_solo",
+      "window": 7
+    },
+    {
+      "btc": "N",
+      "chroma": "A#:maj6",
+      "label": "D#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_solo",
+      "window": 8
+    },
+    {
+      "btc": "N",
+      "chroma": "G#:maj7",
+      "label": "D#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_solo",
+      "window": 9
+    },
+    {
+      "btc": "N",
+      "chroma": "A#:maj6",
+      "label": "A#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_solo",
+      "window": 10
+    },
+    {
+      "btc": "N",
+      "chroma": "F:minmaj7",
+      "label": "G#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_solo",
+      "window": 11
+    },
+    {
+      "btc": "N",
+      "chroma": "G:minmaj7",
+      "label": "D#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_solo",
+      "window": 12
+    },
+    {
+      "btc": "N",
+      "chroma": "D:maj7",
+      "label": "D#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-129-Eb_solo",
+      "window": 13
+    },
+    {
+      "btc": "E:maj",
+      "chroma": "G#:min6",
+      "label": "F#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_comp",
+      "window": 1
+    },
+    {
+      "btc": "D#:min",
+      "chroma": "B:maj6",
+      "label": "F#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_comp",
+      "window": 2
+    },
+    {
+      "btc": "C#:7",
+      "chroma": "B:maj6",
+      "label": "F#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_comp",
+      "window": 3
+    },
+    {
+      "btc": "C#:7",
+      "chroma": "F:dim",
+      "label": "F#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_comp",
+      "window": 4
+    },
+    {
+      "btc": "C#:min7",
+      "chroma": "E:maj6",
+      "label": "B:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_comp",
+      "window": 5
+    },
+    {
+      "btc": "B:maj",
+      "chroma": "B:maj7",
+      "label": "B:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_comp",
+      "window": 6
+    },
+    {
+      "btc": "D#:min",
+      "chroma": "F#:maj7",
+      "label": "F#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_comp",
+      "window": 7
+    },
+    {
+      "btc": "C#:7",
+      "chroma": "B:sus2",
+      "label": "C#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_comp",
+      "window": 9
+    },
+    {
+      "btc": "D#:min",
+      "chroma": "B:maj7",
+      "label": "B:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_comp",
+      "window": 10
+    },
+    {
+      "btc": null,
+      "chroma": "D#:min6",
+      "label": "F#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_solo",
+      "window": 0
+    },
+    {
+      "btc": null,
+      "chroma": "F#:minmaj7",
+      "label": "F#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_solo",
+      "window": 1
+    },
+    {
+      "btc": null,
+      "chroma": "G#:maj7",
+      "label": "F#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_solo",
+      "window": 2
+    },
+    {
+      "btc": null,
+      "chroma": "G#:maj7",
+      "label": "F#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_solo",
+      "window": 3
+    },
+    {
+      "btc": null,
+      "chroma": "A#:maj7",
+      "label": "F#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_solo",
+      "window": 4
+    },
+    {
+      "btc": null,
+      "chroma": "B:minmaj7",
+      "label": "B:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_solo",
+      "window": 5
+    },
+    {
+      "btc": null,
+      "chroma": "C#:maj6",
+      "label": "B:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_solo",
+      "window": 6
+    },
+    {
+      "btc": null,
+      "chroma": "F#:maj7",
+      "label": "F#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_solo",
+      "window": 7
+    },
+    {
+      "btc": null,
+      "chroma": "C#:minmaj7",
+      "label": "F#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_solo",
+      "window": 8
+    },
+    {
+      "btc": null,
+      "chroma": "C#:7",
+      "label": "C#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_solo",
+      "window": 9
+    },
+    {
+      "btc": null,
+      "chroma": "B:maj7",
+      "label": "B:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_solo",
+      "window": 10
+    },
+    {
+      "btc": null,
+      "chroma": "B:minmaj7",
+      "label": "F#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_solo",
+      "window": 11
+    },
+    {
+      "btc": null,
+      "chroma": "B:minmaj7",
+      "label": "F#:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN1-147-Gb_solo",
+      "window": 12
+    },
+    {
+      "btc": null,
+      "chroma": "E:minmaj7",
+      "label": "E:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_comp",
+      "window": 0
+    },
+    {
+      "btc": null,
+      "chroma": "A:maj6",
+      "label": "E:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_comp",
+      "window": 1
+    },
+    {
+      "btc": null,
+      "chroma": "D:maj7",
+      "label": "A:7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_comp",
+      "window": 2
+    },
+    {
+      "btc": null,
+      "chroma": "D:maj7",
+      "label": "D:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_comp",
+      "window": 3
+    },
+    {
+      "btc": null,
+      "chroma": "G:maj7",
+      "label": "G:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_comp",
+      "window": 4
+    },
+    {
+      "btc": null,
+      "chroma": "C#:minmaj7",
+      "label": "C#:dim7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_comp",
+      "window": 5
+    },
+    {
+      "btc": null,
+      "chroma": "B:minmaj7",
+      "label": "B:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_comp",
+      "window": 7
+    },
+    {
+      "btc": null,
+      "chroma": "B:minmaj7",
+      "label": "B:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_comp",
+      "window": 8
+    },
+    {
+      "btc": null,
+      "chroma": "E:minmaj7",
+      "label": "B:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_comp",
+      "window": 9
+    },
+    {
+      "btc": null,
+      "chroma": "A:maj6",
+      "label": "E:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_comp",
+      "window": 10
+    },
+    {
+      "btc": null,
+      "chroma": "D:maj7",
+      "label": "A:7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_comp",
+      "window": 11
+    },
+    {
+      "btc": null,
+      "chroma": "B:min",
+      "label": "D:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_comp",
+      "window": 12
+    },
+    {
+      "btc": null,
+      "chroma": "E:min",
+      "label": "G:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_comp",
+      "window": 13
+    },
+    {
+      "btc": null,
+      "chroma": "C#:minmaj7",
+      "label": "C#:dim7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_comp",
+      "window": 14
+    },
+    {
+      "btc": null,
+      "chroma": "B:minmaj7",
+      "label": "F#:7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_comp",
+      "window": 16
+    },
+    {
+      "btc": null,
+      "chroma": "B:minmaj7",
+      "label": "B:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_comp",
+      "window": 17
+    },
+    {
+      "btc": null,
+      "chroma": "G:maj",
+      "label": "B:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_comp",
+      "window": 18
+    },
+    {
+      "btc": null,
+      "chroma": "F#:maj7",
+      "label": "E:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_solo",
+      "window": 0
+    },
+    {
+      "btc": null,
+      "chroma": "C#:minmaj7",
+      "label": "E:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_solo",
+      "window": 1
+    },
+    {
+      "btc": null,
+      "chroma": "E:maj6",
+      "label": "A:7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_solo",
+      "window": 2
+    },
+    {
+      "btc": null,
+      "chroma": "E:minmaj7",
+      "label": "D:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_solo",
+      "window": 3
+    },
+    {
+      "btc": null,
+      "chroma": "D:maj7",
+      "label": "G:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_solo",
+      "window": 4
+    },
+    {
+      "btc": null,
+      "chroma": "D:maj7",
+      "label": "C#:dim7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_solo",
+      "window": 5
+    },
+    {
+      "btc": null,
+      "chroma": "F#:maj7",
+      "label": "F#:7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_solo",
+      "window": 6
+    },
+    {
+      "btc": null,
+      "chroma": "A#:dim",
+      "label": "B:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_solo",
+      "window": 7
+    },
+    {
+      "btc": null,
+      "chroma": "F#:7",
+      "label": "B:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_solo",
+      "window": 8
+    },
+    {
+      "btc": null,
+      "chroma": "D:minmaj7",
+      "label": "B:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_solo",
+      "window": 9
+    },
+    {
+      "btc": null,
+      "chroma": "D:maj7",
+      "label": "E:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_solo",
+      "window": 10
+    },
+    {
+      "btc": null,
+      "chroma": "E:maj6",
+      "label": "A:7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_solo",
+      "window": 11
+    },
+    {
+      "btc": null,
+      "chroma": "D:maj7",
+      "label": "D:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_solo",
+      "window": 12
+    },
+    {
+      "btc": null,
+      "chroma": "G:maj6",
+      "label": "G:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_solo",
+      "window": 13
+    },
+    {
+      "btc": null,
+      "chroma": "C#:minmaj7",
+      "label": "C#:dim7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_solo",
+      "window": 14
+    },
+    {
+      "btc": null,
+      "chroma": "A#:minmaj7",
+      "label": "F#:7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_solo",
+      "window": 15
+    },
+    {
+      "btc": null,
+      "chroma": "B:minmaj7",
+      "label": "F#:7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_solo",
+      "window": 16
+    },
+    {
+      "btc": null,
+      "chroma": "B:maj7",
+      "label": "B:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_solo",
+      "window": 17
+    },
+    {
+      "btc": null,
+      "chroma": "B:maj7",
+      "label": "B:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-131-B_solo",
+      "window": 18
+    },
+    {
+      "btc": null,
+      "chroma": "C#:minmaj7",
+      "label": "C#:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_comp",
+      "window": 0
+    },
+    {
+      "btc": null,
+      "chroma": "E:maj7",
+      "label": "F#:7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_comp",
+      "window": 1
+    },
+    {
+      "btc": null,
+      "chroma": "B:maj7",
+      "label": "B:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_comp",
+      "window": 2
+    },
+    {
+      "btc": null,
+      "chroma": "G#:min",
+      "label": "E:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_comp",
+      "window": 3
+    },
+    {
+      "btc": null,
+      "chroma": "C#:min6",
+      "label": "A#:dim7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_comp",
+      "window": 4
+    },
+    {
+      "btc": null,
+      "chroma": "D#:maj7",
+      "label": "D#:7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_comp",
+      "window": 5
+    },
+    {
+      "btc": null,
+      "chroma": "G#:min6",
+      "label": "G#:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_comp",
+      "window": 6
+    },
+    {
+      "btc": null,
+      "chroma": "C#:minmaj7",
+      "label": "G#:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_comp",
+      "window": 7
+    },
+    {
+      "btc": null,
+      "chroma": "F#:7",
+      "label": "C#:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_comp",
+      "window": 8
+    },
+    {
+      "btc": null,
+      "chroma": "B:maj7",
+      "label": "F#:7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_comp",
+      "window": 9
+    },
+    {
+      "btc": null,
+      "chroma": "E:maj7",
+      "label": "E:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_comp",
+      "window": 10
+    },
+    {
+      "btc": null,
+      "chroma": "C#:min6",
+      "label": "A#:dim7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_comp",
+      "window": 11
+    },
+    {
+      "btc": null,
+      "chroma": "G#:min6",
+      "label": "G#:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_comp",
+      "window": 13
+    },
+    {
+      "btc": null,
+      "chroma": "G#:min6",
+      "label": "G#:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_comp",
+      "window": 14
+    },
+    {
+      "btc": null,
+      "chroma": "E:maj7",
+      "label": "C#:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_solo",
+      "window": 0
+    },
+    {
+      "btc": null,
+      "chroma": "C#:minmaj7",
+      "label": "F#:7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_solo",
+      "window": 1
+    },
+    {
+      "btc": null,
+      "chroma": "C#:sus2",
+      "label": "B:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_solo",
+      "window": 2
+    },
+    {
+      "btc": null,
+      "chroma": "C:minmaj7",
+      "label": "E:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_solo",
+      "window": 3
+    },
+    {
+      "btc": null,
+      "chroma": "C#:maj7",
+      "label": "A#:dim7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_solo",
+      "window": 4
+    },
+    {
+      "btc": null,
+      "chroma": "C#:7",
+      "label": "D#:7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_solo",
+      "window": 5
+    },
+    {
+      "btc": null,
+      "chroma": "B:maj7",
+      "label": "G#:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_solo",
+      "window": 6
+    },
+    {
+      "btc": null,
+      "chroma": "F#:7",
+      "label": "G#:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_solo",
+      "window": 7
+    },
+    {
+      "btc": null,
+      "chroma": "G#:7",
+      "label": "C#:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_solo",
+      "window": 8
+    },
+    {
+      "btc": null,
+      "chroma": "A#:minmaj7",
+      "label": "F#:7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_solo",
+      "window": 9
+    },
+    {
+      "btc": null,
+      "chroma": "F#:sus2",
+      "label": "E:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_solo",
+      "window": 10
+    },
+    {
+      "btc": null,
+      "chroma": "D#:minmaj7",
+      "label": "A#:dim7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_solo",
+      "window": 11
+    },
+    {
+      "btc": null,
+      "chroma": "E:minmaj7",
+      "label": "D#:7",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_solo",
+      "window": 12
+    },
+    {
+      "btc": null,
+      "chroma": "F#:maj6",
+      "label": "G#:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_solo",
+      "window": 13
+    },
+    {
+      "btc": null,
+      "chroma": "G#:minmaj7",
+      "label": "G#:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN2-166-Ab_solo",
+      "window": 14
+    },
+    {
+      "btc": null,
+      "chroma": "G:maj7",
+      "label": "G:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN3-119-G_comp",
+      "window": 0
+    },
+    {
+      "btc": null,
+      "chroma": "G:maj6",
+      "label": "G:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN3-119-G_comp",
+      "window": 1
+    },
+    {
+      "btc": null,
+      "chroma": "G:maj6",
+      "label": "D:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN3-119-G_comp",
+      "window": 2
+    },
+    {
+      "btc": null,
+      "chroma": "B:minmaj7",
+      "label": "E:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN3-119-G_comp",
+      "window": 3
+    },
+    {
+      "btc": null,
+      "chroma": "G:maj7",
+      "label": "B:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN3-119-G_comp",
+      "window": 4
+    },
+    {
+      "btc": null,
+      "chroma": "C:maj7",
+      "label": "B:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN3-119-G_comp",
+      "window": 5
+    },
+    {
+      "btc": null,
+      "chroma": "C:maj7",
+      "label": "C:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN3-119-G_comp",
+      "window": 6
+    },
+    {
+      "btc": null,
+      "chroma": "G:maj7",
+      "label": "G:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN3-119-G_comp",
+      "window": 7
+    },
+    {
+      "btc": null,
+      "chroma": "C:maj7",
+      "label": "C:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN3-119-G_comp",
+      "window": 8
+    },
+    {
+      "btc": null,
+      "chroma": "D:maj7",
+      "label": "D:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN3-119-G_comp",
+      "window": 9
+    },
+    {
+      "btc": null,
+      "chroma": "D#:maj7",
+      "label": "D:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN3-119-G_comp",
+      "window": 10
+    },
+    {
+      "btc": null,
+      "chroma": "G:maj6",
+      "label": "G:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN3-119-G_comp",
+      "window": 11
+    },
+    {
+      "btc": null,
+      "chroma": "B:min",
+      "label": "D:maj",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN3-119-G_comp",
+      "window": 12
+    },
+    {
+      "btc": null,
+      "chroma": "E:minmaj7",
+      "label": "E:min",
+      "priority": "low",
+      "reason": "chroma_vs_label",
+      "source": "guitarset",
+      "track_id": "05_BN3-119-G_comp",
+      "window": 13
+    }
+  ],
+  "tracks": 86
+}

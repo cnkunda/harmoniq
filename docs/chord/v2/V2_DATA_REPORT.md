@@ -21,10 +21,14 @@ Local raw inventory:
 chord performance is already in the training/validation split. It can still be
 used for multi-perspective training (DI + micamp) and for alignment audits.
 
-**Pending:** inter-perspective offset estimation (≤100 ms) by onset-envelope
-cross-correlation, performance_id tagging, and label derivation for micamp. The
-alignment report will include residual offsets and the number of tracks that
-fail alignment (`>100 ms`).
+**Alignment (measured):** 56 DI/micamp chord pairs were cross-correlated on
+onset-strength envelopes (22.05 kHz, hop 256, search ±200 ms). All **56/56**
+pairs are aligned at **0.0 ms** (within one frame); mean/std/min/max = 0.0,
+p95 |offset| = 0.0 ms. The earlier "≤100 ms misalignment" was a bound, not an
+observed offset on these files. No correction is needed before mixing DI and
+micamp; the report is
+`docs/audit/amt/chord_v2_guitar_techs_alignment.json`. Ego/exo perspectives are
+not present locally.
 
 ## 2. EGDB-PG
 
@@ -63,22 +67,26 @@ fail alignment (`>100 ms`).
 - **Label vocabulary:** 89.94% exact / 8.57% collapsed / 1.49% unrepresentable
   by the 170 vocabulary; 15.49% slash. See `V2_VOCAB_DECISION.md`.
 
-## 5. Label-noise / alignment audit (not yet run)
+## 5. Label-noise audit (first pass, measured)
 
-Planned, cheap, high-value:
+`scripts/chord_v2_label_audit.py` compares every DEV-TEST window's dataset label
+with the 170-class chroma templates and, where cached, BTC 170. A **high-priority**
+review window is one where chroma and BTC agree with each other against the
+label.
 
-1. For each source, compare dataset labels against independent systems on fine
-   windows (BTC where cached, chroma templates, and production CRNN/chroma).
-2. Rank a review queue where ≥2 independent systems agree with each other
-   against the dataset label.
-3. Report alignment residuals for GuitarSet lead-sheet vs note-derived
-   boundaries and Slakh MIDI-derived boundaries.
-4. Do not silently relabel; propose changes with evidence.
+| Source | Windows | High priority | Low (chroma-only) | Tracks flagged |
+| --- | ---: | ---: | ---: | ---: |
+| GuitarSet | 1,176 | 5 | 1,125 | 60 |
+| EGSet12 | 63 | 1 | 58 | 3 |
+| IDMT | 265 | 0 | 245 | 13 |
+| RWC | 1,617 | 8 | 1,499 | 10 |
 
-Current inputs available for the audit: the chroma baseline predictions
-(`chord_v2_chroma_baseline.json`), the 12-track BTC subset cache, and the W5
-per-track MT3 artifacts. A full BTC audit would cost ~4–6 h locally; it is
-queued, not claimed.
+Only 12 tracks have BTC cached, so the high-priority queue is small (14
+windows) and the low-priority counts are dominated by the weak 170-chroma
+system. Nothing was relabelled. The queue is in
+`docs/audit/amt/chord_v2_label_audit.json`; a full BTC pass would cost ~4–6 h
+locally and is queued. Alignment residuals: Guitar-TECHS is 0 ms (above);
+GuitarSet/Slakh boundary audits still need note-derived timelines.
 
 ## 6. WS8 status (partial)
 
@@ -101,7 +109,11 @@ robustness lever. The full study is in
 
 - Demucs `htdemucs_6s` is ~0.15×RT locally; the planned bed-variant subset is
   capped at ~3–4 h of audio (~24 h wall). No Demucs variants have been built.
-- Codec (AAC/Opus/MP3) variants are not built.
+- **Codec variants (measured):** 8 files × {AAC 128k, Opus 96k, MP3 128k}.
+  Mean absolute CQT difference: AAC `1.46e-4`, Opus `3.02e-4`, MP3 `8.6e-5`;
+  mean cosine >0.9994. Codec round-trips are a mild domain perturbation, not a
+  representation break. Artifact: `docs/audit/amt/chord_v2_codec_variants.json`.
+- Demucs pilot: running (3 clips); result pending.
 - EGFxSet/GOAT: not downloaded; access-request text for GOAT is pending owner
   action (research-only).
 

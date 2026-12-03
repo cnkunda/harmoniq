@@ -1,0 +1,573 @@
+{
+  "offset_ms": {
+    "max": 0.0,
+    "mean": 0.0,
+    "min": 0.0,
+    "p95_abs": 0.0,
+    "std": 0.0
+  },
+  "pairs": 56,
+  "results": [
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Drop3_7.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Drop3_7.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4717,
+      "performance_id": "P1_chords_Drop3_7",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Drop3_Maj7.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Drop3_Maj7.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4805,
+      "performance_id": "P1_chords_Drop3_Maj7",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Drop3_m7.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Drop3_m7.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4761,
+      "performance_id": "P1_chords_Drop3_m7",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Drop3_m7b5.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Drop3_m7b5.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4828,
+      "performance_id": "P1_chords_Drop3_m7b5",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Set1_7.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Set1_7.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4854,
+      "performance_id": "P1_chords_Set1_7",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Set1_Maj7.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Set1_Maj7.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4872,
+      "performance_id": "P1_chords_Set1_Maj7",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Set1_aug.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Set1_aug.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4873,
+      "performance_id": "P1_chords_Set1_aug",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Set1_dim.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Set1_dim.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4862,
+      "performance_id": "P1_chords_Set1_dim",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Set1_m7.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Set1_m7.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4841,
+      "performance_id": "P1_chords_Set1_m7",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Set1_m7b5.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Set1_m7b5.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4798,
+      "performance_id": "P1_chords_Set1_m7b5",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Set1_maj.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Set1_maj.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4814,
+      "performance_id": "P1_chords_Set1_maj",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Set1_min.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Set1_min.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4836,
+      "performance_id": "P1_chords_Set1_min",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Set2_7.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Set2_7.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4885,
+      "performance_id": "P1_chords_Set2_7",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Set2_Maj7.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Set2_Maj7.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4829,
+      "performance_id": "P1_chords_Set2_Maj7",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Set2_aug.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Set2_aug.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4807,
+      "performance_id": "P1_chords_Set2_aug",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Set2_dim.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Set2_dim.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4856,
+      "performance_id": "P1_chords_Set2_dim",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Set2_m7.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Set2_m7.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4889,
+      "performance_id": "P1_chords_Set2_m7",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Set2_m7b5.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Set2_m7b5.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4879,
+      "performance_id": "P1_chords_Set2_m7b5",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Set2_maj.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Set2_maj.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4763,
+      "performance_id": "P1_chords_Set2_maj",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Set2_min.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Set2_min.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4818,
+      "performance_id": "P1_chords_Set2_min",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Set3_aug.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Set3_aug.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4695,
+      "performance_id": "P1_chords_Set3_aug",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Set3_dim.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Set3_dim.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4684,
+      "performance_id": "P1_chords_Set3_dim",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Set3_maj.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Set3_maj.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4794,
+      "performance_id": "P1_chords_Set3_maj",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Set3_min.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Set3_min.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4654,
+      "performance_id": "P1_chords_Set3_min",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Set4_aug.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Set4_aug.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4494,
+      "performance_id": "P1_chords_Set4_aug",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Set4_dim.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Set4_dim.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4689,
+      "performance_id": "P1_chords_Set4_dim",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Set4_maj.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Set4_maj.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4711,
+      "performance_id": "P1_chords_Set4_maj",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P1_chords/audio/directinput/directinput_Set4_min.wav",
+      "micamp": "data/guitar_techs/raw/P1_chords/audio/micamp/micamp_Set4_min.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4733,
+      "performance_id": "P1_chords_Set4_min",
+      "set": "P1_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Drop3_7.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Drop3_7.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4834,
+      "performance_id": "P2_chords_Drop3_7",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Drop3_Maj7.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Drop3_Maj7.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4849,
+      "performance_id": "P2_chords_Drop3_Maj7",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Drop3_m7.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Drop3_m7.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4817,
+      "performance_id": "P2_chords_Drop3_m7",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Drop3_m7b5.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Drop3_m7b5.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4804,
+      "performance_id": "P2_chords_Drop3_m7b5",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Set1_7.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Set1_7.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4436,
+      "performance_id": "P2_chords_Set1_7",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Set1_Maj7.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Set1_Maj7.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4595,
+      "performance_id": "P2_chords_Set1_Maj7",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Set1_aug.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Set1_aug.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4914,
+      "performance_id": "P2_chords_Set1_aug",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Set1_dim.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Set1_dim.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4847,
+      "performance_id": "P2_chords_Set1_dim",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Set1_m7.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Set1_m7.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4624,
+      "performance_id": "P2_chords_Set1_m7",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Set1_m7b5.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Set1_m7b5.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4687,
+      "performance_id": "P2_chords_Set1_m7b5",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Set1_maj.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Set1_maj.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4905,
+      "performance_id": "P2_chords_Set1_maj",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Set1_min.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Set1_min.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4901,
+      "performance_id": "P2_chords_Set1_min",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Set2_7.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Set2_7.wav",
+      "offset_ms": 0.0,
+      "peak": 0.483,
+      "performance_id": "P2_chords_Set2_7",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Set2_Maj7.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Set2_Maj7.wav",
+      "offset_ms": 0.0,
+      "peak": 0.477,
+      "performance_id": "P2_chords_Set2_Maj7",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Set2_aug.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Set2_aug.wav",
+      "offset_ms": 0.0,
+      "peak": 0.482,
+      "performance_id": "P2_chords_Set2_aug",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Set2_dim.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Set2_dim.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4909,
+      "performance_id": "P2_chords_Set2_dim",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Set2_m7.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Set2_m7.wav",
+      "offset_ms": 0.0,
+      "peak": 0.481,
+      "performance_id": "P2_chords_Set2_m7",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Set2_m7b5.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Set2_m7b5.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4812,
+      "performance_id": "P2_chords_Set2_m7b5",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Set2_maj.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Set2_maj.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4902,
+      "performance_id": "P2_chords_Set2_maj",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Set2_min.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Set2_min.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4899,
+      "performance_id": "P2_chords_Set2_min",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Set3_aug.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Set3_aug.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4916,
+      "performance_id": "P2_chords_Set3_aug",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Set3_dim.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Set3_dim.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4887,
+      "performance_id": "P2_chords_Set3_dim",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Set3_maj.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Set3_maj.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4877,
+      "performance_id": "P2_chords_Set3_maj",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Set3_min.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Set3_min.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4827,
+      "performance_id": "P2_chords_Set3_min",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Set4_aug.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Set4_aug.wav",
+      "offset_ms": 0.0,
+      "peak": 0.479,
+      "performance_id": "P2_chords_Set4_aug",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Set4_dim.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Set4_dim.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4671,
+      "performance_id": "P2_chords_Set4_dim",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Set4_maj.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Set4_maj.wav",
+      "offset_ms": 0.0,
+      "peak": 0.4786,
+      "performance_id": "P2_chords_Set4_maj",
+      "set": "P2_chords",
+      "within_100ms": true
+    },
+    {
+      "abs_offset_ms": 0.0,
+      "directinput": "data/guitar_techs/raw/P2_chords/audio/directinput/directinput_Set4_min.wav",
+      "micamp": "data/guitar_techs/raw/P2_chords/audio/micamp/micamp_Set4_min.wav",
+      "offset_ms": 0.0,
+      "peak": 0.476,
+      "performance_id": "P2_chords_Set4_min",
+      "set": "P2_chords",
+      "within_100ms": true
+    }
+  ],
+  "within_100ms": 56
+}

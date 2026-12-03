@@ -1,0 +1,241 @@
+{
+  "per_source": 2,
+  "results": [
+    {
+      "codec": "aac_128k",
+      "cosine": 0.9999313354492188,
+      "file": "data/guitarset/raw/audio_mono-mix/00_BN1-129-Eb_comp_mix.wav",
+      "frames": 224,
+      "max_abs_diff": 0.0021561402827501297,
+      "mean_abs_diff": 0.00012288772268220782,
+      "source": "guitarset"
+    },
+    {
+      "codec": "opus_96k",
+      "cosine": 0.9994903206825256,
+      "file": "data/guitarset/raw/audio_mono-mix/00_BN1-129-Eb_comp_mix.wav",
+      "frames": 224,
+      "max_abs_diff": 0.01035378873348236,
+      "mean_abs_diff": 0.00028561477665789425,
+      "source": "guitarset"
+    },
+    {
+      "codec": "mp3_128k",
+      "cosine": 0.9999958872795105,
+      "file": "data/guitarset/raw/audio_mono-mix/00_BN1-129-Eb_comp_mix.wav",
+      "frames": 224,
+      "max_abs_diff": 0.0010959934443235397,
+      "mean_abs_diff": 2.894882891268935e-05,
+      "source": "guitarset"
+    },
+    {
+      "codec": "aac_128k",
+      "cosine": 0.9999314546585083,
+      "file": "data/guitarset/raw/audio_mono-mix/00_BN1-129-Eb_solo_mix.wav",
+      "frames": 224,
+      "max_abs_diff": 0.003354117274284363,
+      "mean_abs_diff": 0.00013636017683893442,
+      "source": "guitarset"
+    },
+    {
+      "codec": "opus_96k",
+      "cosine": 0.9998888373374939,
+      "file": "data/guitarset/raw/audio_mono-mix/00_BN1-129-Eb_solo_mix.wav",
+      "frames": 224,
+      "max_abs_diff": 0.006985455751419067,
+      "mean_abs_diff": 0.00019614431948866695,
+      "source": "guitarset"
+    },
+    {
+      "codec": "mp3_128k",
+      "cosine": 0.9999919533729553,
+      "file": "data/guitarset/raw/audio_mono-mix/00_BN1-129-Eb_solo_mix.wav",
+      "frames": 224,
+      "max_abs_diff": 0.001755671575665474,
+      "mean_abs_diff": 4.693031951319426e-05,
+      "source": "guitarset"
+    },
+    {
+      "codec": "aac_128k",
+      "cosine": 0.9999977946281433,
+      "file": "data/egset12/raw/01.wav",
+      "frames": 301,
+      "max_abs_diff": 0.000446125864982605,
+      "mean_abs_diff": 2.7199492251384072e-05,
+      "source": "egset12"
+    },
+    {
+      "codec": "opus_96k",
+      "cosine": 0.9998252987861633,
+      "file": "data/egset12/raw/01.wav",
+      "frames": 301,
+      "max_abs_diff": 0.006766125559806824,
+      "mean_abs_diff": 0.0002250938705401495,
+      "source": "egset12"
+    },
+    {
+      "codec": "mp3_128k",
+      "cosine": 0.9999976754188538,
+      "file": "data/egset12/raw/01.wav",
+      "frames": 301,
+      "max_abs_diff": 0.003957346081733704,
+      "mean_abs_diff": 2.051788760581985e-05,
+      "source": "egset12"
+    },
+    {
+      "codec": "aac_128k",
+      "cosine": 0.9999608397483826,
+      "file": "data/egset12/raw/02.wav",
+      "frames": 301,
+      "max_abs_diff": 0.0021915878169238567,
+      "mean_abs_diff": 5.9377067373134196e-05,
+      "source": "egset12"
+    },
+    {
+      "codec": "opus_96k",
+      "cosine": 0.9994130730628967,
+      "file": "data/egset12/raw/02.wav",
+      "frames": 301,
+      "max_abs_diff": 0.01053529977798462,
+      "mean_abs_diff": 0.00029781361809000373,
+      "source": "egset12"
+    },
+    {
+      "codec": "mp3_128k",
+      "cosine": 0.9999915957450867,
+      "file": "data/egset12/raw/02.wav",
+      "frames": 301,
+      "max_abs_diff": 0.001675717532634735,
+      "mean_abs_diff": 2.5941610147128813e-05,
+      "source": "egset12"
+    },
+    {
+      "codec": "aac_128k",
+      "cosine": 0.9999496936798096,
+      "file": "data/idmt_smt_guitar/raw/audio/dataset4/Career SG/fast/classical/audio/classical_1_80BPM.wav",
+      "frames": 301,
+      "max_abs_diff": 0.004750385880470276,
+      "mean_abs_diff": 5.690852412953973e-05,
+      "source": "idmt_smt_guitar"
+    },
+    {
+      "codec": "opus_96k",
+      "cosine": 0.9995458126068115,
+      "file": "data/idmt_smt_guitar/raw/audio/dataset4/Career SG/fast/classical/audio/classical_1_80BPM.wav",
+      "frames": 301,
+      "max_abs_diff": 0.012845207937061787,
+      "mean_abs_diff": 0.00027776346541941166,
+      "source": "idmt_smt_guitar"
+    },
+    {
+      "codec": "mp3_128k",
+      "cosine": 0.9999940991401672,
+      "file": "data/idmt_smt_guitar/raw/audio/dataset4/Career SG/fast/classical/audio/classical_1_80BPM.wav",
+      "frames": 301,
+      "max_abs_diff": 0.0013895481824874878,
+      "mean_abs_diff": 2.2842423277324997e-05,
+      "source": "idmt_smt_guitar"
+    },
+    {
+      "codec": "aac_128k",
+      "cosine": 0.9998896718025208,
+      "file": "data/idmt_smt_guitar/raw/audio/dataset4/Career SG/fast/classical/audio/classical_2_60BPM.wav",
+      "frames": 301,
+      "max_abs_diff": 0.004424849525094032,
+      "mean_abs_diff": 9.573974966770038e-05,
+      "source": "idmt_smt_guitar"
+    },
+    {
+      "codec": "opus_96k",
+      "cosine": 0.9990847706794739,
+      "file": "data/idmt_smt_guitar/raw/audio/dataset4/Career SG/fast/classical/audio/classical_2_60BPM.wav",
+      "frames": 301,
+      "max_abs_diff": 0.026462681591510773,
+      "mean_abs_diff": 0.0003061765746679157,
+      "source": "idmt_smt_guitar"
+    },
+    {
+      "codec": "mp3_128k",
+      "cosine": 0.9999848008155823,
+      "file": "data/idmt_smt_guitar/raw/audio/dataset4/Career SG/fast/classical/audio/classical_2_60BPM.wav",
+      "frames": 301,
+      "max_abs_diff": 0.0015455037355422974,
+      "mean_abs_diff": 4.160520256846212e-05,
+      "source": "idmt_smt_guitar"
+    },
+    {
+      "codec": "aac_128k",
+      "cosine": 0.9993463754653931,
+      "file": "data/rwc/raw/audio/RWC-P/RWC_P001.wav",
+      "frames": 301,
+      "max_abs_diff": 0.008128555491566658,
+      "mean_abs_diff": 0.0002921830746345222,
+      "source": "rwc"
+    },
+    {
+      "codec": "opus_96k",
+      "cosine": 0.9987612366676331,
+      "file": "data/rwc/raw/audio/RWC-P/RWC_P001.wav",
+      "frames": 301,
+      "max_abs_diff": 0.0113890515640378,
+      "mean_abs_diff": 0.000411453889682889,
+      "source": "rwc"
+    },
+    {
+      "codec": "mp3_128k",
+      "cosine": 0.9996217489242554,
+      "file": "data/rwc/raw/audio/RWC-P/RWC_P001.wav",
+      "frames": 301,
+      "max_abs_diff": 0.00329032726585865,
+      "mean_abs_diff": 0.00022229825844988227,
+      "source": "rwc"
+    },
+    {
+      "codec": "aac_128k",
+      "cosine": 0.9991831183433533,
+      "file": "data/rwc/raw/audio/RWC-P/RWC_P002.wav",
+      "frames": 301,
+      "max_abs_diff": 0.027848154306411743,
+      "mean_abs_diff": 0.0003811735368799418,
+      "source": "rwc"
+    },
+    {
+      "codec": "opus_96k",
+      "cosine": 0.9994431734085083,
+      "file": "data/rwc/raw/audio/RWC-P/RWC_P002.wav",
+      "frames": 301,
+      "max_abs_diff": 0.018898040056228638,
+      "mean_abs_diff": 0.0004128827713429928,
+      "source": "rwc"
+    },
+    {
+      "codec": "mp3_128k",
+      "cosine": 0.9997126460075378,
+      "file": "data/rwc/raw/audio/RWC-P/RWC_P002.wav",
+      "frames": 301,
+      "max_abs_diff": 0.015147536993026733,
+      "mean_abs_diff": 0.00027535841218195856,
+      "source": "rwc"
+    }
+  ],
+  "summary": {
+    "aac_128k": {
+      "files": 8,
+      "max_abs_diff": 0.027848,
+      "mean_abs_diff": 0.000146,
+      "mean_cosine": 0.999774
+    },
+    "mp3_128k": {
+      "files": 8,
+      "max_abs_diff": 0.015148,
+      "mean_abs_diff": 8.6e-05,
+      "mean_cosine": 0.999911
+    },
+    "opus_96k": {
+      "files": 8,
+      "max_abs_diff": 0.026463,
+      "mean_abs_diff": 0.000302,
+      "mean_cosine": 0.999432
+    }
+  }
+}
