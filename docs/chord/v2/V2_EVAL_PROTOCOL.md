@@ -160,6 +160,43 @@ silent.
 
 ---
 
+## 7. Confidence and risk–coverage (WS11)
+
+Measured on the cached s96 DEV-TEST probabilities
+(`docs/audit/amt/chord_v2_inference_levers.json`); no model was re-run for this
+table.
+
+### Candidate confidence signals (window level, after stitching)
+
+| Signal | AURC | Threshold at 80% coverage | Accuracy at 80% coverage |
+| --- | ---: | ---: | ---: |
+| max-prob | **0.243** | 0.340 | ~0.60 |
+| margin (top1 − top2) | 0.245 | 0.114 | ~0.60 |
+| 1 − normalised entropy | 0.249 | 0.527 | ~0.60 |
+
+`max-prob` is the best (slightly) of the three. At 5% coverage it reaches ~0.94
+exact; at 80% coverage it is only ~0.60. The event-level (run) risk–coverage
+AURC is 0.265 with event ECE 0.039. This is the curve the fallback gate must use
+— not the legacy >80% N / <0.20 mean-confidence / MT3<0.7 heuristics.
+
+### Commit 28 calibration procedure (pre-registered)
+
+1. Fit **temperature only** on the calibration split; never fit priors for the
+   macro decision (prior calibration overfit in the 170 program).
+2. Report temperature, event-level ECE, and the risk–coverage curve on the
+   calibration split.
+3. Choose fallback thresholds by target **coverage and accuracy**, not by a
+   fixed confidence magic number. The current evidence supports reporting
+   `max-prob` at 80% coverage with a ~0.60 accuracy floor; the exact gate is a
+   Commit 28 decision once the calibrated model exists.
+4. Ensemble disagreement is an additional signal when two models are cached
+   (`s96` + `s128`); it is evaluated in the same risk–coverage framework.
+5. Do not claim event-level calibration from a window-level fit; re-fit/verify
+   at the event level after stitching.
+
+
+---
+
 ## 4. What is frozen now vs pending
 
 | Item | Status |
