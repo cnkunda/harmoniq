@@ -1,6 +1,6 @@
 # Commit 27: Chord Model v2 — Pretraining Readiness
 
-**Status:** ready (draft — not yet added to `PRIORITIES.md`)
+**Status:** in progress — added to `PRIORITIES.md` as Commit 27
 **Priority:** P0
 **Depends on:** owner go-ahead; `modal volume get` for existing checkpoints/fine
 features; WS3 vocabulary decision; WS4 metric/locked-test approval; licence
