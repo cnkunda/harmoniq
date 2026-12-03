@@ -148,8 +148,9 @@ No Part 3 draft exists. Moving it after Commit 1 means the post can cite measure
 
 ## Commit 27: Chord Model v2 — Pretraining Readiness
 
-**Status:** **in progress** — P0/P1/P2 largely complete; WS7/WS8 tails, WS9
-scale-up, WS14, and WS15 remain; EGDB-PG download is pending.
+**Status:** **in progress** — gate written (`docs/chord/v2/READY_FOR_TRAINING.md`);
+**NOT READY** for the full Commit 28 run because EGDB-PG/locked test and the
+$30 budget decision are pending. Control + T0 profiling can start.
 **Priority:** P0
 **Depends on:** owner decisions (vocab, metrics, licence); local WSL CPU/GPU;
 `modal volume get` for existing checkpoints/features (no Modal jobs)
@@ -287,6 +288,35 @@ Train, on Modal GPUs only, a neural chord model that becomes Branch A's primary 
 - The production chord path measures ~0.20 (W5) on a different manifest. No identical-window comparison existed before Commit 27.
 - Training so far ran on a single A10G with sequential sweeps and a Keras `Sequence` loader. Throughput and the cheapest adequate GPU class are unmeasured.
 - Checkpoints depend on tf_keras 2.20 and custom layers. Export parity and CPU latency are measured in Commit 27 WS10.
+
+### Measured inputs from Commit 27 (2026-12-02)
+
+Append-only update; the original placeholders above remain for traceability.
+
+- DEV-TEST two-context 170 ensemble: **exact 0.568, macro 0.359 (≥10 0.477 /
+  ≥20 0.523), MIREX 0.692, bass 0.830, slash 0.238, ECE 0.0148** (3,121
+  windows / 86 tracks). Production chroma floor: **0.457 exact / 0.377 macro
+  (MIREX-25)**. BTC subset: 0.509 exact / 0.289 macro (170).
+- Vocabulary: **keep 170** (owner-approved); power/add9 are aliases/flags.
+- Snapshot: `0dfea801…202bd1`, **293,717 windows / 2,379 files**, 93.9% CLEAN /
+  6.1% RESEARCH, float16 materialized. Feature tail bug fixed and real corpora
+  re-extracted.
+- Lever: data-estimated 170×170 Viterbi improves exact 0.555→0.582 and
+  min-support macro 0.469→0.493.
+- Latency/export: s96 0.364 s/window (~54 s per 4-min song), s128 0.815 s/window
+  (~122 s), SavedModel parity 1.0. Single model is at the 60 s target; the
+  two-model ensemble is over budget and needs distillation/batching.
+- Risk–coverage: max-prob AURC 0.243; ~0.60 accuracy at 80% coverage; ensemble
+  disagreement is weaker alone (AURC 0.365).
+- Teacher agreement pilot: BTC + s96 agreement, max-prob ≥0.5 → **36.7% yield
+  at 84.3% precision** on 12 tracks.
+- **Cost (critical):** local CPU step 96/3 = 38.1 examples/s; projected R =
+  **3.57–10.71 GPU-hours** under 5–15× speedup. The 54R plan is ≈193–578
+  GPU-hours (≈$212–$636 at $1.10/h), so the **$30 cap cannot fund the full
+  plan** without a much faster measured GPU step. Commit 28 T0 must profile
+  T4/L4/A10G first; a $30-scoped plan is T0 + control + one data arm.
+- Pending external blockers: EGDB-PG download/curation and the completed locked
+  test. `READY_FOR_TRAINING.md` is therefore **not yet fully PASS**.
 
 ### Prior art
 

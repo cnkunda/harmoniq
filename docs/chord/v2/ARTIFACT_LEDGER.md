@@ -120,3 +120,27 @@ are for reproducibility only.
 - Any future artifact (snapshot manifest, ONNX export, eval JSON) gets a row
   here or in the WS6 snapshot manifest with sha256, size, licence class, and
   purpose.
+
+---
+
+## 7. Commit 27 generated artifacts (update 2026-12-02)
+
+| Artifact | Location | Licence/class | Purpose |
+| --- | --- | :---: | --- |
+| Snapshot manifest + card | `docs/chord/v2/snapshots/0dfea801…202bd1/` | derived features | 293,717 windows; hash + dataset card |
+| Materialized float16 features | `backend/data/chord_v2/snapshots/0dfea801…/features/` | derived | 2,311 feature files; no raw audio |
+| Corrected fine caches | `backend/data/chord170/fine/{guitarset,egset12,idmt_smt_guitar,rwc}` | mixed (see tags) | tail-bug-fixed re-extraction |
+| Slakh fine | `backend/data/chord170/v2_staging/slakh_fine_cqt` | CLEAN* | 1,710 files / 2.2 GB |
+| Rebuilt Slakh balanced | `backend/data/chord170/slakh_balanced/processed/cqt` | CLEAN* | 400 tracks / 62,835 windows |
+| EGDB-PG target | `backend/data/egdb_pg/` | pending | empty until owner download |
+
+Audit JSONs (all under `docs/audit/amt/`): `chord_v2_parity.json`,
+`chord_v2_chroma_baseline.json`, `chord_v2_btc_baseline_subset.json`,
+`chord_v2_baseline_ensemble_96_128.json`, `chord_v2_loader_profile.json`,
+`chord_v2_inference_levers.json`, `chord_v2_export_spike.json`,
+`chord_v2_teacher_pilot.json`, `chord_v2_frame_stitching.json`,
+`chord_v2_transposition_tta.json`, `chord_v2_tuning_study.json`,
+`chord_v2_codec_variants.json`, `chord_v2_demucs_variants.json`,
+`chord_v2_guitar_techs_alignment.json`, `chord_v2_label_audit.json`,
+`chord_v2_slakh_balanced_rebuild.json`, `chord_v2_train_step_profile.json`,
+`chord_v2_vocab_stats.json`, `chord_v2_reextract_report.json`.
