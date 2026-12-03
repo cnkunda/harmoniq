@@ -80,12 +80,28 @@ Current inputs available for the audit: the chroma baseline predictions
 per-track MT3 artifacts. A full BTC audit would cost ~4–6 h locally; it is
 queued, not claimed.
 
-## 6. WS8 status (not run yet)
+## 6. WS8 status (partial)
+
+**Tuning study (measured):** 8 files per source (GuitarSet, EGSet12, IDMT,
+RWC, YouTube), `librosa.estimate_tuning` × 100 → cents:
+
+| Source | mean | p95 | max | abs >25 cents |
+| --- | ---: | ---: | ---: | ---: |
+| GuitarSet | 7.4 | 14.9 | 18.0 | 0% |
+| EGSet12 | 2.8 | 7.0 | 8.0 | 0% |
+| IDMT | 1.8 | 3.0 | 3.0 | 0% |
+| RWC | 1.0 | 6.0 | 7.0 | 0% |
+| YouTube | 2.9 | 6.3 | 7.0 | 0% |
+| **Overall** | **3.2** | **9.0** | **18.0** | **0%** |
+
+Recommendation: **do not apply tuning compensation at inference** on this
+evidence; keep sub-semitone augmentation (±25/50 cents) as a training
+robustness lever. The full study is in
+`docs/audit/amt/chord_v2_tuning_study.json`.
 
 - Demucs `htdemucs_6s` is ~0.15×RT locally; the planned bed-variant subset is
   capped at ~3–4 h of audio (~24 h wall). No Demucs variants have been built.
-- Codec (AAC/Opus/MP3) and sub-semitone tuning variants are not built.
-- Tuning study (`librosa.estimate_tuning` on a stratified subset) is not run.
+- Codec (AAC/Opus/MP3) variants are not built.
 - EGFxSet/GOAT: not downloaded; access-request text for GOAT is pending owner
   action (research-only).
 
