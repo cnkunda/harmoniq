@@ -1,6 +1,6 @@
 # Solo Model v2 — Pretraining Kickoff (Commit 33)
 
-**Status:** draft for owner approval
+**Status:** approved 2026-12-02
 **Date:** 2026-12-02
 **Source brief:** [`docs/chord/v2/SOLO_PROMPT.md`](../../chord/v2/SOLO_PROMPT.md)
 **Full spec:** [`COMMIT_33_SPEC.md`](COMMIT_33_SPEC.md)

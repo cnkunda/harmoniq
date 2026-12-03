@@ -72,7 +72,7 @@ Numbering is local; archived commits keep their original numbers.
 | 30 | A | planned | On-device Live Mic student |
 | 31 | B | planned | Solo fallback hotfix (Basic Pitch path; can ship early) |
 | 32 | Shared | planned | Corrections schema v2 design/implementation |
-| 33 | B | planned | Solo v2 pretraining (`READY_FOR_TRAINING_SOLO`) |
+| 33 | B | approved | Solo v2 pretraining (`READY_FOR_TRAINING_SOLO`); kickoff approved 2026-12-02 |
 | 34 | B | planned | Solo model v2 training on Modal |
 | 35 | B | planned | Solo production integration (timing/confidence/technique/schema) |
 | 36 | Shared / A+B | planned | Joint branch regression, shared-backbone arm, combined latency/export |
@@ -155,11 +155,14 @@ $30 budget decision are pending. Control + T0 profiling can start.
 **Depends on:** owner decisions (vocab, metrics, licence); local WSL CPU/GPU;
 `modal volume get` for existing checkpoints/features (no Modal jobs)
 **Evidence:** full spec and artifacts in [`docs/chord/v2/`](docs/chord/v2/):
-`PRETRAIN_KICKOFF.md`, `COMMIT_27_SPEC.md`, `DOC_DRIFT.md`,
-`DOWNSTREAM_CONTRACT.md`, `LICENCE_TRACKS.md`, `V2_VOCAB_DECISION.md`,
-`V2_EVAL_PROTOCOL.md`, `V2_FEATURE_DATA.md`,
-`V2_BASELINES.md`, `V2_INFERENCE_LEVERS.md`, `V2_DATA_REPORT.md`,
-`V2_SOLO_BRANCH_PLAN.md`, plus `docs/audit/amt/chord_v2_*.json`.
+`PRETRAIN_KICKOFF.md`, `COMMIT_27_SPEC.md`, `LOCAL_COMPUTE_PLAN.md`,
+`ARTIFACT_LEDGER.md`, `DOC_DRIFT.md`, `DOWNSTREAM_CONTRACT.md`,
+`LICENCE_TRACKS.md`, `V2_VOCAB_DECISION.md`, `TARGET_REPERTOIRE.md`,
+`V2_EVAL_PROTOCOL.md`, `V2_FEATURE_DATA.md`, `V2_BASELINES.md`,
+`V2_INFERENCE_LEVERS.md`, `V2_DATA_REPORT.md`, `V2_TEACHER_PLAN.md`,
+`V2_CORRECTIONS_SCHEMA.md`, `V2_TRAIN_INFRA_READINESS.md`,
+`V2_SOLO_BRANCH_PLAN.md`, `READY_FOR_TRAINING.md`, plus
+`docs/audit/amt/chord_v2_*.json` and the snapshot manifests.
 
 **Goal:** Produce the `READY_FOR_TRAINING` gate and measured numbers that replace
 the placeholders in Commit 28: licences, vocabulary, metrics, locked test,
@@ -343,11 +346,11 @@ Append-only update; the original placeholders above remain for traceability.
 - Modal is used for training, k-fold, calibration fits and teacher inference at scale only. Data acquisition, feature building, baselines and smoke tests stay local (Commit 27).
 - Upload features only. No raw audio, no commercial audio, ever.
 - GPU class chosen by the Commit 27 profiling procedure (T4/L4/A10G). Seeds and arms run in parallel (`Function.map`/`spawn`), jobs use `modal run --detach`, resumable checkpoints, retries, and a hard timeout.
-- **Budget:** planning unit **R** = one full-schedule run of the 96/3 model. Commit 27 WS14 replaces the placeholder R ≈ 2 A10G-hours (≈ $2.2 at ≈ $1.10/h; verify current Modal pricing) with a measured value. Spend is reported at every 25% of the cap; stop and ask at the cap.
+- **Budget:** planning unit **R** = one full-schedule run of the 96/3 model. Commit 27 WS14 measured **R = 3.57–10.71 GPU-hours** (5–15× speedup assumption), so the 54R plan is ≈$212–$636 and **exceeds the $30 cap**. T0 profiling must replace the projection before T1; a $30-scoped plan is T0 + control + one data arm. Spend is reported at every 25% of the cap; stop and ask at the cap.
 
 ### Workstreams
 
-**T0 — Gate check (no GPU).** Verify every item of `READY_FOR_TRAINING.md` is PASS. Fail closed.
+**T0 — Gate check + GPU profiling.** Verify every item of `READY_FOR_TRAINING.md`; full training fails closed, but T4/L4/A10G profiling is allowed while the locked test is pending. Record the measured GPU step and re-cost before T1.
 
 **T1 — Control re-baseline (≈ 6R).**
 Retrain the best known recipe (96-frame/3-block, guitar + balanced Slakh → guitar/synthetic fine-tune as applicable) on the new snapshot and vocabulary, 3 seeds × {RESEARCH, CLEAN}, with k-fold CV.
@@ -639,7 +642,7 @@ minimisation, explicit consent, gold QA, and deletion tests.
 
 ## Commit 33: Solo Model v2 — Pretraining Readiness
 
-**Status:** planned — blocked on owner approval of the solo kickoff
+**Status:** ready — kickoff approved 2026-12-02; P0 execution not started
 **Priority:** P0
 **Depends on:** Commit 27 shared infrastructure (licence tags, access ledger,
 snapshot format, loader, export/confidence); Commit 31 fallback baseline

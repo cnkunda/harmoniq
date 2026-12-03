@@ -1,6 +1,6 @@
 # Commit 33: Solo Model v2 — Pretraining Readiness
 
-**Status:** planned — blocked on owner approval of the solo kickoff
+**Status:** ready — kickoff approved 2026-12-02; P0 execution not started
 **Priority:** P0
 **Depends on:** Commit 27 shared infrastructure (licence tags, access ledger,
 snapshot format, loader profile, export parity, confidence/risk-coverage);
