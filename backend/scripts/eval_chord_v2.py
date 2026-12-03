@@ -181,6 +181,56 @@ def bass_slash_metrics(
     }
 
 
+
+
+DEFAULT_WEIGHTS_PATH = (
+    _BACKEND_DIR.parent / "docs" / "chord" / "v2" / "manifests" / "product_frequency_weights.json"
+)
+
+
+def load_product_weights(path: Path | str | None = None) -> dict[str, float]:
+    """Load the frozen quality-family weights (WS3/TARGET_REPERTOIRE)."""
+    import json
+
+    target = Path(path) if path is not None else DEFAULT_WEIGHTS_PATH
+    payload = json.loads(target.read_text(encoding="utf-8"))
+    weights = payload.get("quality_weights", {})
+    if not weights:
+        raise ValueError(f"{target}: no quality_weights")
+    return {str(key): float(value) for key, value in weights.items()}
+
+
+def _quality_of(chord_idx: int) -> str:
+    if int(chord_idx) >= N_IDX_170:
+        return "N"
+    return QUALITIES_14[int(chord_idx) // 12]
+
+
+def product_weighted_metrics(
+    truth: np.ndarray,
+    pred: np.ndarray,
+    weights: dict[str, float] | None = None,
+) -> dict:
+    """Product-frequency-weighted exact and macro-F1 (secondary view)."""
+    weights = weights or load_product_weights()
+    truth = np.asarray(truth, dtype=np.int64)
+    pred = np.asarray(pred, dtype=np.int64)
+    if truth.size == 0:
+        return {"weighted_exact": 0.0, "weighted_macro": 0.0}
+    frame_weights = np.array([weights.get(_quality_of(c), 0.0) for c in truth], dtype=np.float64)
+    total = float(frame_weights.sum())
+    weighted_exact = (
+        float(frame_weights[truth == pred].sum() / total) if total > 0 else 0.0
+    )
+    per_class = frame_metrics(truth, pred)["per_class"]
+    supported = [cls for cls, value in per_class.items() if value["support"] > 0]
+    class_weights = np.array([weights.get(_quality_of(cls), 0.0) for cls in supported], dtype=np.float64)
+    class_f1 = np.array([per_class[cls]["f1"] for cls in supported], dtype=np.float64)
+    denom = float(class_weights.sum())
+    weighted_macro = float((class_weights * class_f1).sum() / denom) if denom > 0 else 0.0
+    return {"weighted_exact": weighted_exact, "weighted_macro": weighted_macro}
+
+
 def wcsr_metrics(truth_labels: list[str], pred_labels: list[str], hop_sec: float = HOP_SEC) -> dict:
     """Run mir_eval WCSR on frame sequences. Returns {} when undefined."""
     try:

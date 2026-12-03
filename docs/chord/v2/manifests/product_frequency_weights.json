@@ -1,0 +1,25 @@
+{
+  "name": "product_frequency_weights",
+  "frozen": true,
+  "approved_by": "owner (Q3: make up the list)",
+  "date": "2026-12-02",
+  "repertoire_doc": "docs/chord/v2/TARGET_REPERTOIRE.md",
+  "note": "Proxy weights for the secondary product-weighted view. Headline metrics are unweighted. Power 5 and extended 9/11/13 are collapsed as in the 170 vocabulary.",
+  "quality_weights": {
+    "maj": 0.3,
+    "min": 0.2,
+    "7": 0.12,
+    "maj7": 0.07,
+    "min7": 0.1,
+    "maj6": 0.03,
+    "min6": 0.02,
+    "sus2": 0.02,
+    "sus4": 0.02,
+    "dim": 0.02,
+    "dim7": 0.02,
+    "hdim7": 0.02,
+    "minmaj7": 0.01,
+    "aug": 0.01,
+    "N": 0.04
+  }
+}

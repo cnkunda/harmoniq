@@ -13,6 +13,8 @@ if str(_BACKEND_DIR) not in sys.path:
 
 from scripts.eval_chord_v2 import (  # noqa: E402
     bass_slash_metrics,
+    load_product_weights,
+    product_weighted_metrics,
     check_all_labels,
     cluster_bootstrap,
     event_ece,
@@ -128,3 +130,18 @@ def test_wilson_ci() -> None:
     lower, upper = wilson_ci(8, 10)
     assert 0.0 <= lower < 0.8 < upper <= 1.0
     assert wilson_ci(0, 0) == (0.0, 0.0)
+
+
+def test_product_frequency_weights_are_frozen_and_sum_to_one() -> None:
+    weights = load_product_weights()
+    assert abs(sum(weights.values()) - 1.0) < 1e-9
+    assert weights["maj"] == 0.30
+    assert weights["N"] == 0.04
+
+
+def test_product_weighted_metrics() -> None:
+    truth = np.array([0, 0, 14], dtype=np.int64)
+    pred = np.array([0, 14, 14], dtype=np.int64)
+    metrics = product_weighted_metrics(truth, pred)
+    assert abs(metrics["weighted_exact"] - 0.625) < 1e-9
+    assert abs(metrics["weighted_macro"] - (2 / 3)) < 1e-9

@@ -82,12 +82,12 @@ until Commit 28.
    chord metric.
 2. **Frame-level exact accuracy** (all frames; non-N exact reported separately).
 
-**Product-frequency weighting:** the product-frequency weights are the
-target-repertoire family frequencies from WS3 (proxy until the owner supplies
-the 30–50 song list). Apply as a secondary weighted view; the headline is
-unweighted so it cannot be tuned by reweighting. The owner must freeze the song
-list and the weights before Commit 28's locked-test release candidate; no
-weighting is changed after seeing locked results.
+**Product-frequency weighting:** the owner approved a 40-song proxy repertoire
+(`TARGET_REPERTOIRE.md`) and froze the quality-family weights in
+`manifests/product_frequency_weights.json` (2026-12-02). Apply as a secondary
+weighted view (`product_weighted_metrics`); the headline is unweighted so it
+cannot be tuned by reweighting. No weighting is changed after seeing locked
+results.
 
 ### Secondary
 
