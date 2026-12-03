@@ -1,0 +1,43 @@
+{
+  "architectures": [
+    {
+      "batch_size": 8,
+      "blocks": 3,
+      "context_frames": 96,
+      "examples_per_second": 38.1,
+      "params": 1082980,
+      "projected_gpu_hours_25ep": {
+        "high": 3.57,
+        "low": 10.71,
+        "mid": 5.35
+      },
+      "seconds": 0.63,
+      "seconds_per_step": 0.21,
+      "steps": 3
+    },
+    {
+      "batch_size": 8,
+      "blocks": 4,
+      "context_frames": 128,
+      "examples_per_second": 29.18,
+      "params": 1380004,
+      "projected_gpu_hours_25ep": {
+        "high": 4.66,
+        "low": 13.98,
+        "mid": 6.99
+      },
+      "seconds": 0.823,
+      "seconds_per_step": 0.2742,
+      "steps": 3
+    }
+  ],
+  "gpu_speedup_assumption": {
+    "high": 15.0,
+    "low": 5.0,
+    "mid": 10.0
+  },
+  "schedule_examples": {
+    "25_epochs_294k": 7342925,
+    "40_epochs_294k": 11748680
+  }
+}
