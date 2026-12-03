@@ -1,0 +1,306 @@
+{
+  "agreement_0_5_per_quality": {
+    "7": {
+      "precision": 1.0,
+      "retained": 3
+    },
+    "maj": {
+      "precision": 0.8938053097345132,
+      "retained": 113
+    },
+    "maj7": {
+      "precision": 0.6666666666666666,
+      "retained": 3
+    },
+    "min": {
+      "precision": 0.7457627118644068,
+      "retained": 59
+    },
+    "min7": {
+      "precision": 0.8823529411764706,
+      "retained": 17
+    }
+  },
+  "btc_precision": 0.5093062605752962,
+  "by_source": {
+    "egset12": 63,
+    "guitarset": 41,
+    "idmt_smt_guitar": 60,
+    "rwc": 427
+  },
+  "curves": {
+    "agreement": [
+      {
+        "n_rate": 0.1003584229390681,
+        "precision": 0.7777777777777778,
+        "retained": 279,
+        "threshold": 0.0,
+        "yield": 0.4720812182741117
+      },
+      {
+        "n_rate": 0.10256410256410256,
+        "precision": 0.7875457875457875,
+        "retained": 273,
+        "threshold": 0.2,
+        "yield": 0.4619289340101523
+      },
+      {
+        "n_rate": 0.09615384615384616,
+        "precision": 0.8115384615384615,
+        "retained": 260,
+        "threshold": 0.3,
+        "yield": 0.43993231810490696
+      },
+      {
+        "n_rate": 0.10138248847926268,
+        "precision": 0.8433179723502304,
+        "retained": 217,
+        "threshold": 0.5,
+        "yield": 0.36717428087986465
+      },
+      {
+        "n_rate": 0.13496932515337423,
+        "precision": 0.852760736196319,
+        "retained": 163,
+        "threshold": 0.7,
+        "yield": 0.27580372250423013
+      },
+      {
+        "n_rate": 0.06666666666666667,
+        "precision": 0.8833333333333333,
+        "retained": 60,
+        "threshold": 0.9,
+        "yield": 0.10152284263959391
+      }
+    ],
+    "agreement_no_n": [
+      {
+        "n_rate": 0.0,
+        "precision": 0.7768924302788844,
+        "retained": 251,
+        "threshold": 0.0,
+        "yield": 0.42470389170896783
+      },
+      {
+        "n_rate": 0.0,
+        "precision": 0.7877551020408163,
+        "retained": 245,
+        "threshold": 0.2,
+        "yield": 0.41455160744500846
+      },
+      {
+        "n_rate": 0.0,
+        "precision": 0.8127659574468085,
+        "retained": 235,
+        "threshold": 0.3,
+        "yield": 0.3976311336717428
+      },
+      {
+        "n_rate": 0.0,
+        "precision": 0.8461538461538461,
+        "retained": 195,
+        "threshold": 0.5,
+        "yield": 0.3299492385786802
+      },
+      {
+        "n_rate": 0.0,
+        "precision": 0.8581560283687943,
+        "retained": 141,
+        "threshold": 0.7,
+        "yield": 0.23857868020304568
+      },
+      {
+        "n_rate": 0.0,
+        "precision": 0.875,
+        "retained": 56,
+        "threshold": 0.9,
+        "yield": 0.09475465313028765
+      }
+    ],
+    "btc": [
+      {
+        "n_rate": 0.1065989847715736,
+        "precision": 0.47715736040609136,
+        "retained": 591,
+        "threshold": 0.0,
+        "yield": 1.0
+      },
+      {
+        "n_rate": 0.1065989847715736,
+        "precision": 0.47715736040609136,
+        "retained": 591,
+        "threshold": 0.2,
+        "yield": 1.0
+      },
+      {
+        "n_rate": 0.1065989847715736,
+        "precision": 0.47715736040609136,
+        "retained": 591,
+        "threshold": 0.3,
+        "yield": 1.0
+      },
+      {
+        "n_rate": 0.1065989847715736,
+        "precision": 0.47715736040609136,
+        "retained": 591,
+        "threshold": 0.5,
+        "yield": 1.0
+      },
+      {
+        "n_rate": 0.1065989847715736,
+        "precision": 0.47715736040609136,
+        "retained": 591,
+        "threshold": 0.7,
+        "yield": 1.0
+      },
+      {
+        "n_rate": 0.1065989847715736,
+        "precision": 0.47715736040609136,
+        "retained": 591,
+        "threshold": 0.9,
+        "yield": 1.0
+      }
+    ],
+    "btc_no_n": [
+      {
+        "n_rate": 0.0,
+        "precision": 0.45075757575757575,
+        "retained": 528,
+        "threshold": 0.0,
+        "yield": 0.8934010152284264
+      },
+      {
+        "n_rate": 0.0,
+        "precision": 0.45075757575757575,
+        "retained": 528,
+        "threshold": 0.2,
+        "yield": 0.8934010152284264
+      },
+      {
+        "n_rate": 0.0,
+        "precision": 0.45075757575757575,
+        "retained": 528,
+        "threshold": 0.3,
+        "yield": 0.8934010152284264
+      },
+      {
+        "n_rate": 0.0,
+        "precision": 0.45075757575757575,
+        "retained": 528,
+        "threshold": 0.5,
+        "yield": 0.8934010152284264
+      },
+      {
+        "n_rate": 0.0,
+        "precision": 0.45075757575757575,
+        "retained": 528,
+        "threshold": 0.7,
+        "yield": 0.8934010152284264
+      },
+      {
+        "n_rate": 0.0,
+        "precision": 0.45075757575757575,
+        "retained": 528,
+        "threshold": 0.9,
+        "yield": 0.8934010152284264
+      }
+    ],
+    "ensemble": [
+      {
+        "n_rate": 0.1065989847715736,
+        "precision": 0.47715736040609136,
+        "retained": 591,
+        "threshold": 0.0,
+        "yield": 1.0
+      },
+      {
+        "n_rate": 0.11231884057971014,
+        "precision": 0.5036231884057971,
+        "retained": 552,
+        "threshold": 0.2,
+        "yield": 0.934010152284264
+      },
+      {
+        "n_rate": 0.1125,
+        "precision": 0.55625,
+        "retained": 480,
+        "threshold": 0.3,
+        "yield": 0.8121827411167513
+      },
+      {
+        "n_rate": 0.1264705882352941,
+        "precision": 0.6558823529411765,
+        "retained": 340,
+        "threshold": 0.5,
+        "yield": 0.5752961082910322
+      },
+      {
+        "n_rate": 0.14903846153846154,
+        "precision": 0.7548076923076923,
+        "retained": 208,
+        "threshold": 0.7,
+        "yield": 0.35194585448392557
+      },
+      {
+        "n_rate": 0.07575757575757576,
+        "precision": 0.8333333333333334,
+        "retained": 66,
+        "threshold": 0.9,
+        "yield": 0.1116751269035533
+      }
+    ],
+    "ensemble_no_n": [
+      {
+        "n_rate": 0.0,
+        "precision": 0.45075757575757575,
+        "retained": 528,
+        "threshold": 0.0,
+        "yield": 0.8934010152284264
+      },
+      {
+        "n_rate": 0.0,
+        "precision": 0.4775510204081633,
+        "retained": 490,
+        "threshold": 0.2,
+        "yield": 0.8291032148900169
+      },
+      {
+        "n_rate": 0.0,
+        "precision": 0.5328638497652582,
+        "retained": 426,
+        "threshold": 0.3,
+        "yield": 0.7208121827411168
+      },
+      {
+        "n_rate": 0.0,
+        "precision": 0.6397306397306397,
+        "retained": 297,
+        "threshold": 0.5,
+        "yield": 0.5025380710659898
+      },
+      {
+        "n_rate": 0.0,
+        "precision": 0.7457627118644068,
+        "retained": 177,
+        "threshold": 0.7,
+        "yield": 0.29949238578680204
+      },
+      {
+        "n_rate": 0.0,
+        "precision": 0.819672131147541,
+        "retained": 61,
+        "threshold": 0.9,
+        "yield": 0.10321489001692047
+      }
+    ]
+  },
+  "ensemble_precision": 0.47715736040609136,
+  "notes": [
+    "Pilot uses the 12 DEV-TEST tracks with cached BTC predictions.",
+    "BTC cache stores argmax only; BTC confidence filtering is not evaluated.",
+    "Yield is retained windows / pilot windows; precision is exact 170-label agreement with truth."
+  ],
+  "tracks": 12,
+  "truth_n_rate": 0.1218274111675127,
+  "windows": 591
+}
