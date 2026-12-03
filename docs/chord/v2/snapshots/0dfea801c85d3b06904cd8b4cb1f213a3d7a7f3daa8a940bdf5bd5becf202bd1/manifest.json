@@ -49741,6 +49741,8 @@
     }
   ],
   "feature_version": "cqt144-hop0.1-l1-v1",
+  "materialized_features": 2311,
+  "materialized_root": "data/chord_v2/snapshots/0dfea801c85d3b06904cd8b4cb1f213a3d7a7f3daa8a940bdf5bd5becf202bd1",
   "name": "chord_v2_snapshot",
   "snapshot_hash": "0dfea801c85d3b06904cd8b4cb1f213a3d7a7f3daa8a940bdf5bd5becf202bd1"
 }
