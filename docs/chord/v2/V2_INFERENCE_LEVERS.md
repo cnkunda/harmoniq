@@ -57,19 +57,33 @@ exported directory is under `backend/data/chord_v2/export/` (not committed).
 - **Tuning:** the WS8 study (40 files) shows mean +3.2 cents, p95 9 cents, max
   18 cents, **0% >25 cents**. Recommendation: **do not apply inference tuning
   compensation** on this evidence. Keep ±25/50-cent augmentation in training.
-- **Transposition TTA:** not run yet. It requires re-running the model on
-  bin-rolled CQT features for each k; at ~19 min per full pass, a small
-  stratified subset is the practical first test. The code path is understood
-  (roll bins by 2 per semitone; remap chord root and bass), but no numbers are
-  claimed.
+- **Transposition TTA (measured pilot):** 120 DEV-TEST windows, shifts `-1,+1`.
+  Exact **0.3917 → 0.4000 (+0.0083)**, full macro 0.4214 → 0.4227, min-support
+  macro 0.4730 → 0.4283 (**-0.0447**). The exact gain is small and the
+  min-support macro regression is not acceptable on this sample; TTA is **not
+  adopted** from this pilot. It needs a larger, stratified run before a decision.
 
-## 5. Stitching / per-frame accuracy
+## 5. Stitching / per-frame accuracy (measured on a subset)
 
-The current cache evaluates centre predictions at 1.6 s windows. Full-track
-per-frame (0.1 s) accuracy, boundary tolerance, and sliding vs stride-16
-stitching are **not yet measured**; the edge table above is the first window-level
-proxy. The full-track stitcher will live in `backend/research/chord_v2/` and is
-not wired into `app/`.
+`research/chord_v2/frame_stitching.py` ran the s96 checkpoint on the first 6
+GuitarSet test tracks (92 windows, 1,472 frames) and extracted all 16 target
+frames per context, not only the centre.
+
+| Metric | Value |
+| --- | ---: |
+| Per-frame exact (0.1 s) | **0.397** |
+| Centre-frame exact (current 1.6 s eval) | 0.380 |
+| First frame of window | 0.359 |
+| Last frame of window | 0.402 |
+| Edge frames (first+last) | 0.380 |
+| Interior frames | 0.400 |
+| True changes / predicted changes | 52 / 303 |
+| Over-segmentation rate (0.1 s) | **5.83** |
+
+Per-frame accuracy is not worse than centre; edges are slightly lower. The
+0.1 s over-segmentation is much higher than the 1.6 s **1.05**, so a frame-level
+smoother/Viterbi is required before frame-rate output. This is a subset
+measurement, not a full-track gate result.
 
 ## 6. Export spike
 
@@ -90,8 +104,9 @@ installed); SavedModel is the fallback path for Commit 28/29.
   [34.0%, 37.3%]); as a standalone confidence signal it is weaker than
   max-prob (risk-coverage AURC 0.365 vs 0.243). It is useful only combined with
   max-prob/margin.
-- TTA and full-frame (0.1 s) stitching remain to be measured before the
-  READY_FOR_TRAINING gate.
+- Full-track (all 86 tracks) 0.1 s stitching and a larger TTA run remain to be
+  measured before the READY_FOR_TRAINING gate; the 6-track/120-window pilots
+  above are directional.
 
 ## 8. Reproduce
 
@@ -103,4 +118,12 @@ cd backend
 .venv-wsl/bin/python research/chord_v2/export_spike.py \
   --checkpoint data/chord170/v2_staging/checkpoints/context-s96-b3-s2-ft-synth/best.keras \
   --out ../docs/audit/amt/chord_v2_export_spike.json
+.venv-wsl/bin/python research/chord_v2/frame_stitching.py \
+  --checkpoint data/chord170/v2_staging/checkpoints/context-s96-b3-s2-ft-synth/best.keras \
+  --context-frames 96 --limit-tracks 6 \
+  --out ../docs/audit/amt/chord_v2_frame_stitching.json
+.venv-wsl/bin/python research/chord_v2/transposition_tta.py \
+  --checkpoint data/chord170/v2_staging/checkpoints/context-s96-b3-s2-ft-synth/best.keras \
+  --context-frames 96 --max-windows 120 --shifts=-1,1 \
+  --out ../docs/audit/amt/chord_v2_transposition_tta.json
 ```

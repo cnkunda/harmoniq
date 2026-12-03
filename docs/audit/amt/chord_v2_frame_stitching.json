@@ -1,0 +1,19 @@
+{
+  "checkpoint": "data/chord170/v2_staging/checkpoints/context-s96-b3-s2-ft-synth/best.keras",
+  "context_frames": 96,
+  "metrics": {
+    "centre_exact": 0.3804347826086957,
+    "edge_frames_exact": 0.3804347826086957,
+    "exact": 0.39741847826086957,
+    "first_frame_exact": 0.358695652173913,
+    "frames": 1472,
+    "interior_frames_exact": 0.3998447204968944,
+    "last_frame_exact": 0.40217391304347827,
+    "n_rate": 0.08355978260869565,
+    "over_segmentation_rate": 5.826923076923077,
+    "pred_changes": 303,
+    "true_changes": 52
+  },
+  "tracks": 6,
+  "windows": 92
+}
