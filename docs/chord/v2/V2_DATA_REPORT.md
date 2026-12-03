@@ -107,8 +107,13 @@ evidence; keep sub-semitone augmentation (±25/50 cents) as a training
 robustness lever. The full study is in
 `docs/audit/amt/chord_v2_tuning_study.json`.
 
-- Demucs `htdemucs_6s` is ~0.15×RT locally; the planned bed-variant subset is
-  capped at ~3–4 h of audio (~24 h wall). No Demucs variants have been built.
+- **Demucs harmonic-bed pilot (measured):** 3 clips (GuitarSet, EGSet12,
+  RWC) through `htdemucs_6s`; bed = bass+guitar+piano+other. Throughput
+  **0.13–0.23×RT**; CQT delta vs original: mean 5.2e-4 / 6.4e-4 / 2.9e-3,
+  cosine 0.996 / 0.991 / 0.904. The full-mix RWC bed changes the feature more
+  (expected: removing vocals/drums). The planned subset is capped at ~3–4 h of
+  audio (~24 h wall); the pilot is in
+  `docs/audit/amt/chord_v2_demucs_variants.json`.
 - **Codec variants (measured):** 8 files × {AAC 128k, Opus 96k, MP3 128k}.
   Mean absolute CQT difference: AAC `1.46e-4`, Opus `3.02e-4`, MP3 `8.6e-5`;
   mean cosine >0.9994. Codec round-trips are a mild domain perturbation, not a

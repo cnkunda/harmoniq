@@ -1,0 +1,38 @@
+{
+  "clips": 3,
+  "results": [
+    {
+      "audio_seconds": 22.32,
+      "cosine": 0.9963674545288086,
+      "demucs_seconds": 166.13,
+      "file": "data/guitarset/raw/audio_mono-mix/00_BN1-129-Eb_comp_mix.wav",
+      "frames": 224,
+      "max_abs_diff": 0.10021863877773285,
+      "mean_abs_diff": 0.0005246469518169761,
+      "realtime_factor": 0.1344,
+      "source": "guitarset"
+    },
+    {
+      "audio_seconds": 30.0,
+      "cosine": 0.9907350540161133,
+      "demucs_seconds": 140.14,
+      "file": "data/egset12/raw/01.wav",
+      "frames": 301,
+      "max_abs_diff": 0.10501644760370255,
+      "mean_abs_diff": 0.0006392229697667062,
+      "realtime_factor": 0.2141,
+      "source": "egset12"
+    },
+    {
+      "audio_seconds": 30.0,
+      "cosine": 0.904388964176178,
+      "demucs_seconds": 131.16,
+      "file": "data/rwc/raw/audio/RWC-P/RWC_P001.wav",
+      "frames": 301,
+      "max_abs_diff": 0.11191344261169434,
+      "mean_abs_diff": 0.0028530010022222996,
+      "realtime_factor": 0.2287,
+      "source": "rwc"
+    }
+  ]
+}
